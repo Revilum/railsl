@@ -22,7 +22,7 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalRailSLParser extends AbstractInternalContentAssistParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'stop'", "'Start'", "'start'", "'Set'", "'set'", "','", "'and'", "'Wait'", "'wait'", "'seconds'", "'second'", "'Turn'", "'turn'", "'Branch'", "'branch'", "'If'", "'if'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'End'", "'end'", "'Loop'", "'loop'", "'full'", "'slow'", "'straight'", "'Reach'", "'reach'", "'Pass'", "'pass'", "'first'", "'Open'", "'open'", "'Close'", "'close'", "'on'", "'off'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_JCT_0'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'", "':'", "'.'", "'track'", "'to'", "'point'", "'for'", "'contact'", "'of'", "'crossing'", "'light'", "'any'", "'is'", "'reached'", "'do'", "'reverse'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'stop'", "'Start'", "'start'", "'Set'", "'set'", "','", "'and'", "'Wait'", "'wait'", "'seconds'", "'second'", "'Turn'", "'turn'", "'Branch'", "'branch'", "'If'", "'if'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'End'", "'end'", "'Loop'", "'loop'", "'full'", "'slow'", "'straight'", "'Reach'", "'reach'", "'Pass'", "'pass'", "'first'", "'Open'", "'open'", "'Close'", "'close'", "'on'", "'off'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_JCT_0'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'", "':'", "'.'", "'track'", "'to'", "'point'", "'for'", "'contact'", "'of'", "'crossing'", "'light'", "'any'", "'is'", "'reached'", "'do'", "'reverse'"
     };
     public static final int T__50=50;
     public static final int T__59=59;
@@ -4104,13 +4104,13 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__RailSegment__Alternatives"
-    // InternalRailSL.g:1183:1: rule__RailSegment__Alternatives : ( ( ( 'IC_JCT_0' ) ) | ( ( 'IC_LN_0' ) ) | ( ( 'IC_LN_1' ) ) | ( ( 'IC_LN_2' ) ) | ( ( 'IC_LN_3' ) ) | ( ( 'IC_LN_4' ) ) | ( ( 'IC_LN_5' ) ) | ( ( 'IC_ST_0' ) ) | ( ( 'IC_ST_1' ) ) | ( ( 'IC_ST_2' ) ) | ( ( 'IC_ST_3' ) ) | ( ( 'IC_ST_4' ) ) | ( ( 'IO_LN_0' ) ) | ( ( 'IO_LN_1' ) ) | ( ( 'IO_LN_2' ) ) | ( ( 'KH_LN_0' ) ) | ( ( 'KH_LN_1' ) ) | ( ( 'KH_LN_2' ) ) | ( ( 'KH_LN_3' ) ) | ( ( 'KH_LN_4' ) ) | ( ( 'KH_LN_5' ) ) | ( ( 'KH_LN_6' ) ) | ( ( 'KH_LN_7' ) ) | ( ( 'KH_LN_8' ) ) | ( ( 'KH_ST_0' ) ) | ( ( 'KH_ST_1' ) ) | ( ( 'KH_ST_2' ) ) | ( ( 'KH_ST_3' ) ) | ( ( 'KH_ST_4' ) ) | ( ( 'KH_ST_5' ) ) | ( ( 'KH_ST_6' ) ) | ( ( 'KIO_LN_0' ) ) | ( ( 'KIO_LN_1' ) ) | ( ( 'OC_JCT_0' ) ) | ( ( 'OC_LN_0' ) ) | ( ( 'OC_LN_1' ) ) | ( ( 'OC_LN_2' ) ) | ( ( 'OC_LN_3' ) ) | ( ( 'OC_LN_4' ) ) | ( ( 'OC_LN_5' ) ) | ( ( 'OC_ST_0' ) ) | ( ( 'OC_ST_1' ) ) | ( ( 'OC_ST_2' ) ) | ( ( 'OC_ST_3' ) ) | ( ( 'OC_ST_4' ) ) | ( ( 'OI_LN_0' ) ) | ( ( 'OI_LN_1' ) ) | ( ( 'OI_LN_2' ) ) );
+    // InternalRailSL.g:1183:1: rule__RailSegment__Alternatives : ( ( ( 'KH_ST_0' ) ) | ( ( 'KH_ST_1' ) ) | ( ( 'KH_ST_2' ) ) | ( ( 'KH_ST_3' ) ) | ( ( 'KH_ST_4' ) ) | ( ( 'KH_ST_5' ) ) | ( ( 'KH_ST_6' ) ) | ( ( 'KH_LN_0' ) ) | ( ( 'KH_LN_1' ) ) | ( ( 'KH_LN_2' ) ) | ( ( 'KH_LN_3' ) ) | ( ( 'KH_LN_4' ) ) | ( ( 'KH_LN_5' ) ) | ( ( 'KH_LN_6' ) ) | ( ( 'KH_LN_7' ) ) | ( ( 'KH_LN_8' ) ) | ( ( 'KIO_LN_0' ) ) | ( ( 'KIO_LN_1' ) ) | ( ( 'OC_ST_0' ) ) | ( ( 'OC_ST_1' ) ) | ( ( 'OC_ST_2' ) ) | ( ( 'OC_ST_3' ) ) | ( ( 'OC_ST_4' ) ) | ( ( 'OC_LN_0' ) ) | ( ( 'OC_LN_1' ) ) | ( ( 'OC_LN_2' ) ) | ( ( 'OC_LN_3' ) ) | ( ( 'OC_LN_4' ) ) | ( ( 'OC_LN_5' ) ) | ( ( 'OC_JCT_0' ) ) | ( ( 'IC_JCT_0' ) ) | ( ( 'IC_LN_0' ) ) | ( ( 'IC_LN_1' ) ) | ( ( 'IC_LN_2' ) ) | ( ( 'IC_LN_3' ) ) | ( ( 'IC_LN_4' ) ) | ( ( 'IC_LN_5' ) ) | ( ( 'IC_ST_0' ) ) | ( ( 'IC_ST_1' ) ) | ( ( 'IC_ST_2' ) ) | ( ( 'IC_ST_3' ) ) | ( ( 'IC_ST_4' ) ) | ( ( 'IO_LN_0' ) ) | ( ( 'IO_LN_1' ) ) | ( ( 'IO_LN_2' ) ) | ( ( 'OI_LN_0' ) ) | ( ( 'OI_LN_1' ) ) | ( ( 'OI_LN_2' ) ) );
     public final void rule__RailSegment__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1187:1: ( ( ( 'IC_JCT_0' ) ) | ( ( 'IC_LN_0' ) ) | ( ( 'IC_LN_1' ) ) | ( ( 'IC_LN_2' ) ) | ( ( 'IC_LN_3' ) ) | ( ( 'IC_LN_4' ) ) | ( ( 'IC_LN_5' ) ) | ( ( 'IC_ST_0' ) ) | ( ( 'IC_ST_1' ) ) | ( ( 'IC_ST_2' ) ) | ( ( 'IC_ST_3' ) ) | ( ( 'IC_ST_4' ) ) | ( ( 'IO_LN_0' ) ) | ( ( 'IO_LN_1' ) ) | ( ( 'IO_LN_2' ) ) | ( ( 'KH_LN_0' ) ) | ( ( 'KH_LN_1' ) ) | ( ( 'KH_LN_2' ) ) | ( ( 'KH_LN_3' ) ) | ( ( 'KH_LN_4' ) ) | ( ( 'KH_LN_5' ) ) | ( ( 'KH_LN_6' ) ) | ( ( 'KH_LN_7' ) ) | ( ( 'KH_LN_8' ) ) | ( ( 'KH_ST_0' ) ) | ( ( 'KH_ST_1' ) ) | ( ( 'KH_ST_2' ) ) | ( ( 'KH_ST_3' ) ) | ( ( 'KH_ST_4' ) ) | ( ( 'KH_ST_5' ) ) | ( ( 'KH_ST_6' ) ) | ( ( 'KIO_LN_0' ) ) | ( ( 'KIO_LN_1' ) ) | ( ( 'OC_JCT_0' ) ) | ( ( 'OC_LN_0' ) ) | ( ( 'OC_LN_1' ) ) | ( ( 'OC_LN_2' ) ) | ( ( 'OC_LN_3' ) ) | ( ( 'OC_LN_4' ) ) | ( ( 'OC_LN_5' ) ) | ( ( 'OC_ST_0' ) ) | ( ( 'OC_ST_1' ) ) | ( ( 'OC_ST_2' ) ) | ( ( 'OC_ST_3' ) ) | ( ( 'OC_ST_4' ) ) | ( ( 'OI_LN_0' ) ) | ( ( 'OI_LN_1' ) ) | ( ( 'OI_LN_2' ) ) )
+            // InternalRailSL.g:1187:1: ( ( ( 'KH_ST_0' ) ) | ( ( 'KH_ST_1' ) ) | ( ( 'KH_ST_2' ) ) | ( ( 'KH_ST_3' ) ) | ( ( 'KH_ST_4' ) ) | ( ( 'KH_ST_5' ) ) | ( ( 'KH_ST_6' ) ) | ( ( 'KH_LN_0' ) ) | ( ( 'KH_LN_1' ) ) | ( ( 'KH_LN_2' ) ) | ( ( 'KH_LN_3' ) ) | ( ( 'KH_LN_4' ) ) | ( ( 'KH_LN_5' ) ) | ( ( 'KH_LN_6' ) ) | ( ( 'KH_LN_7' ) ) | ( ( 'KH_LN_8' ) ) | ( ( 'KIO_LN_0' ) ) | ( ( 'KIO_LN_1' ) ) | ( ( 'OC_ST_0' ) ) | ( ( 'OC_ST_1' ) ) | ( ( 'OC_ST_2' ) ) | ( ( 'OC_ST_3' ) ) | ( ( 'OC_ST_4' ) ) | ( ( 'OC_LN_0' ) ) | ( ( 'OC_LN_1' ) ) | ( ( 'OC_LN_2' ) ) | ( ( 'OC_LN_3' ) ) | ( ( 'OC_LN_4' ) ) | ( ( 'OC_LN_5' ) ) | ( ( 'OC_JCT_0' ) ) | ( ( 'IC_JCT_0' ) ) | ( ( 'IC_LN_0' ) ) | ( ( 'IC_LN_1' ) ) | ( ( 'IC_LN_2' ) ) | ( ( 'IC_LN_3' ) ) | ( ( 'IC_LN_4' ) ) | ( ( 'IC_LN_5' ) ) | ( ( 'IC_ST_0' ) ) | ( ( 'IC_ST_1' ) ) | ( ( 'IC_ST_2' ) ) | ( ( 'IC_ST_3' ) ) | ( ( 'IC_ST_4' ) ) | ( ( 'IO_LN_0' ) ) | ( ( 'IO_LN_1' ) ) | ( ( 'IO_LN_2' ) ) | ( ( 'OI_LN_0' ) ) | ( ( 'OI_LN_1' ) ) | ( ( 'OI_LN_2' ) ) )
             int alt27=48;
             switch ( input.LA(1) ) {
             case 50:
@@ -4362,20 +4362,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
             switch (alt27) {
                 case 1 :
-                    // InternalRailSL.g:1188:2: ( ( 'IC_JCT_0' ) )
+                    // InternalRailSL.g:1188:2: ( ( 'KH_ST_0' ) )
                     {
-                    // InternalRailSL.g:1188:2: ( ( 'IC_JCT_0' ) )
-                    // InternalRailSL.g:1189:3: ( 'IC_JCT_0' )
+                    // InternalRailSL.g:1188:2: ( ( 'KH_ST_0' ) )
+                    // InternalRailSL.g:1189:3: ( 'KH_ST_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_JCT_0EnumLiteralDeclaration_0()); 
-                    // InternalRailSL.g:1190:3: ( 'IC_JCT_0' )
-                    // InternalRailSL.g:1190:4: 'IC_JCT_0'
+                     before(grammarAccess.getRailSegmentAccess().getKH_ST_0EnumLiteralDeclaration_0()); 
+                    // InternalRailSL.g:1190:3: ( 'KH_ST_0' )
+                    // InternalRailSL.g:1190:4: 'KH_ST_0'
                     {
                     match(input,50,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_JCT_0EnumLiteralDeclaration_0()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_ST_0EnumLiteralDeclaration_0()); 
 
                     }
 
@@ -4383,20 +4383,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 2 :
-                    // InternalRailSL.g:1194:2: ( ( 'IC_LN_0' ) )
+                    // InternalRailSL.g:1194:2: ( ( 'KH_ST_1' ) )
                     {
-                    // InternalRailSL.g:1194:2: ( ( 'IC_LN_0' ) )
-                    // InternalRailSL.g:1195:3: ( 'IC_LN_0' )
+                    // InternalRailSL.g:1194:2: ( ( 'KH_ST_1' ) )
+                    // InternalRailSL.g:1195:3: ( 'KH_ST_1' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_LN_0EnumLiteralDeclaration_1()); 
-                    // InternalRailSL.g:1196:3: ( 'IC_LN_0' )
-                    // InternalRailSL.g:1196:4: 'IC_LN_0'
+                     before(grammarAccess.getRailSegmentAccess().getKH_ST_1EnumLiteralDeclaration_1()); 
+                    // InternalRailSL.g:1196:3: ( 'KH_ST_1' )
+                    // InternalRailSL.g:1196:4: 'KH_ST_1'
                     {
                     match(input,51,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_LN_0EnumLiteralDeclaration_1()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_ST_1EnumLiteralDeclaration_1()); 
 
                     }
 
@@ -4404,20 +4404,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 3 :
-                    // InternalRailSL.g:1200:2: ( ( 'IC_LN_1' ) )
+                    // InternalRailSL.g:1200:2: ( ( 'KH_ST_2' ) )
                     {
-                    // InternalRailSL.g:1200:2: ( ( 'IC_LN_1' ) )
-                    // InternalRailSL.g:1201:3: ( 'IC_LN_1' )
+                    // InternalRailSL.g:1200:2: ( ( 'KH_ST_2' ) )
+                    // InternalRailSL.g:1201:3: ( 'KH_ST_2' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_LN_1EnumLiteralDeclaration_2()); 
-                    // InternalRailSL.g:1202:3: ( 'IC_LN_1' )
-                    // InternalRailSL.g:1202:4: 'IC_LN_1'
+                     before(grammarAccess.getRailSegmentAccess().getKH_ST_2EnumLiteralDeclaration_2()); 
+                    // InternalRailSL.g:1202:3: ( 'KH_ST_2' )
+                    // InternalRailSL.g:1202:4: 'KH_ST_2'
                     {
                     match(input,52,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_LN_1EnumLiteralDeclaration_2()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_ST_2EnumLiteralDeclaration_2()); 
 
                     }
 
@@ -4425,20 +4425,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 4 :
-                    // InternalRailSL.g:1206:2: ( ( 'IC_LN_2' ) )
+                    // InternalRailSL.g:1206:2: ( ( 'KH_ST_3' ) )
                     {
-                    // InternalRailSL.g:1206:2: ( ( 'IC_LN_2' ) )
-                    // InternalRailSL.g:1207:3: ( 'IC_LN_2' )
+                    // InternalRailSL.g:1206:2: ( ( 'KH_ST_3' ) )
+                    // InternalRailSL.g:1207:3: ( 'KH_ST_3' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_LN_2EnumLiteralDeclaration_3()); 
-                    // InternalRailSL.g:1208:3: ( 'IC_LN_2' )
-                    // InternalRailSL.g:1208:4: 'IC_LN_2'
+                     before(grammarAccess.getRailSegmentAccess().getKH_ST_3EnumLiteralDeclaration_3()); 
+                    // InternalRailSL.g:1208:3: ( 'KH_ST_3' )
+                    // InternalRailSL.g:1208:4: 'KH_ST_3'
                     {
                     match(input,53,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_LN_2EnumLiteralDeclaration_3()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_ST_3EnumLiteralDeclaration_3()); 
 
                     }
 
@@ -4446,20 +4446,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 5 :
-                    // InternalRailSL.g:1212:2: ( ( 'IC_LN_3' ) )
+                    // InternalRailSL.g:1212:2: ( ( 'KH_ST_4' ) )
                     {
-                    // InternalRailSL.g:1212:2: ( ( 'IC_LN_3' ) )
-                    // InternalRailSL.g:1213:3: ( 'IC_LN_3' )
+                    // InternalRailSL.g:1212:2: ( ( 'KH_ST_4' ) )
+                    // InternalRailSL.g:1213:3: ( 'KH_ST_4' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_LN_3EnumLiteralDeclaration_4()); 
-                    // InternalRailSL.g:1214:3: ( 'IC_LN_3' )
-                    // InternalRailSL.g:1214:4: 'IC_LN_3'
+                     before(grammarAccess.getRailSegmentAccess().getKH_ST_4EnumLiteralDeclaration_4()); 
+                    // InternalRailSL.g:1214:3: ( 'KH_ST_4' )
+                    // InternalRailSL.g:1214:4: 'KH_ST_4'
                     {
                     match(input,54,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_LN_3EnumLiteralDeclaration_4()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_ST_4EnumLiteralDeclaration_4()); 
 
                     }
 
@@ -4467,20 +4467,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 6 :
-                    // InternalRailSL.g:1218:2: ( ( 'IC_LN_4' ) )
+                    // InternalRailSL.g:1218:2: ( ( 'KH_ST_5' ) )
                     {
-                    // InternalRailSL.g:1218:2: ( ( 'IC_LN_4' ) )
-                    // InternalRailSL.g:1219:3: ( 'IC_LN_4' )
+                    // InternalRailSL.g:1218:2: ( ( 'KH_ST_5' ) )
+                    // InternalRailSL.g:1219:3: ( 'KH_ST_5' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_LN_4EnumLiteralDeclaration_5()); 
-                    // InternalRailSL.g:1220:3: ( 'IC_LN_4' )
-                    // InternalRailSL.g:1220:4: 'IC_LN_4'
+                     before(grammarAccess.getRailSegmentAccess().getKH_ST_5EnumLiteralDeclaration_5()); 
+                    // InternalRailSL.g:1220:3: ( 'KH_ST_5' )
+                    // InternalRailSL.g:1220:4: 'KH_ST_5'
                     {
                     match(input,55,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_LN_4EnumLiteralDeclaration_5()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_ST_5EnumLiteralDeclaration_5()); 
 
                     }
 
@@ -4488,20 +4488,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 7 :
-                    // InternalRailSL.g:1224:2: ( ( 'IC_LN_5' ) )
+                    // InternalRailSL.g:1224:2: ( ( 'KH_ST_6' ) )
                     {
-                    // InternalRailSL.g:1224:2: ( ( 'IC_LN_5' ) )
-                    // InternalRailSL.g:1225:3: ( 'IC_LN_5' )
+                    // InternalRailSL.g:1224:2: ( ( 'KH_ST_6' ) )
+                    // InternalRailSL.g:1225:3: ( 'KH_ST_6' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_LN_5EnumLiteralDeclaration_6()); 
-                    // InternalRailSL.g:1226:3: ( 'IC_LN_5' )
-                    // InternalRailSL.g:1226:4: 'IC_LN_5'
+                     before(grammarAccess.getRailSegmentAccess().getKH_ST_6EnumLiteralDeclaration_6()); 
+                    // InternalRailSL.g:1226:3: ( 'KH_ST_6' )
+                    // InternalRailSL.g:1226:4: 'KH_ST_6'
                     {
                     match(input,56,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_LN_5EnumLiteralDeclaration_6()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_ST_6EnumLiteralDeclaration_6()); 
 
                     }
 
@@ -4509,20 +4509,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 8 :
-                    // InternalRailSL.g:1230:2: ( ( 'IC_ST_0' ) )
+                    // InternalRailSL.g:1230:2: ( ( 'KH_LN_0' ) )
                     {
-                    // InternalRailSL.g:1230:2: ( ( 'IC_ST_0' ) )
-                    // InternalRailSL.g:1231:3: ( 'IC_ST_0' )
+                    // InternalRailSL.g:1230:2: ( ( 'KH_LN_0' ) )
+                    // InternalRailSL.g:1231:3: ( 'KH_LN_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_ST_0EnumLiteralDeclaration_7()); 
-                    // InternalRailSL.g:1232:3: ( 'IC_ST_0' )
-                    // InternalRailSL.g:1232:4: 'IC_ST_0'
+                     before(grammarAccess.getRailSegmentAccess().getKH_LN_0EnumLiteralDeclaration_7()); 
+                    // InternalRailSL.g:1232:3: ( 'KH_LN_0' )
+                    // InternalRailSL.g:1232:4: 'KH_LN_0'
                     {
                     match(input,57,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_ST_0EnumLiteralDeclaration_7()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_LN_0EnumLiteralDeclaration_7()); 
 
                     }
 
@@ -4530,20 +4530,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 9 :
-                    // InternalRailSL.g:1236:2: ( ( 'IC_ST_1' ) )
+                    // InternalRailSL.g:1236:2: ( ( 'KH_LN_1' ) )
                     {
-                    // InternalRailSL.g:1236:2: ( ( 'IC_ST_1' ) )
-                    // InternalRailSL.g:1237:3: ( 'IC_ST_1' )
+                    // InternalRailSL.g:1236:2: ( ( 'KH_LN_1' ) )
+                    // InternalRailSL.g:1237:3: ( 'KH_LN_1' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_ST_1EnumLiteralDeclaration_8()); 
-                    // InternalRailSL.g:1238:3: ( 'IC_ST_1' )
-                    // InternalRailSL.g:1238:4: 'IC_ST_1'
+                     before(grammarAccess.getRailSegmentAccess().getKH_LN_1EnumLiteralDeclaration_8()); 
+                    // InternalRailSL.g:1238:3: ( 'KH_LN_1' )
+                    // InternalRailSL.g:1238:4: 'KH_LN_1'
                     {
                     match(input,58,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_ST_1EnumLiteralDeclaration_8()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_LN_1EnumLiteralDeclaration_8()); 
 
                     }
 
@@ -4551,20 +4551,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 10 :
-                    // InternalRailSL.g:1242:2: ( ( 'IC_ST_2' ) )
+                    // InternalRailSL.g:1242:2: ( ( 'KH_LN_2' ) )
                     {
-                    // InternalRailSL.g:1242:2: ( ( 'IC_ST_2' ) )
-                    // InternalRailSL.g:1243:3: ( 'IC_ST_2' )
+                    // InternalRailSL.g:1242:2: ( ( 'KH_LN_2' ) )
+                    // InternalRailSL.g:1243:3: ( 'KH_LN_2' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_ST_2EnumLiteralDeclaration_9()); 
-                    // InternalRailSL.g:1244:3: ( 'IC_ST_2' )
-                    // InternalRailSL.g:1244:4: 'IC_ST_2'
+                     before(grammarAccess.getRailSegmentAccess().getKH_LN_2EnumLiteralDeclaration_9()); 
+                    // InternalRailSL.g:1244:3: ( 'KH_LN_2' )
+                    // InternalRailSL.g:1244:4: 'KH_LN_2'
                     {
                     match(input,59,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_ST_2EnumLiteralDeclaration_9()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_LN_2EnumLiteralDeclaration_9()); 
 
                     }
 
@@ -4572,20 +4572,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 11 :
-                    // InternalRailSL.g:1248:2: ( ( 'IC_ST_3' ) )
+                    // InternalRailSL.g:1248:2: ( ( 'KH_LN_3' ) )
                     {
-                    // InternalRailSL.g:1248:2: ( ( 'IC_ST_3' ) )
-                    // InternalRailSL.g:1249:3: ( 'IC_ST_3' )
+                    // InternalRailSL.g:1248:2: ( ( 'KH_LN_3' ) )
+                    // InternalRailSL.g:1249:3: ( 'KH_LN_3' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_ST_3EnumLiteralDeclaration_10()); 
-                    // InternalRailSL.g:1250:3: ( 'IC_ST_3' )
-                    // InternalRailSL.g:1250:4: 'IC_ST_3'
+                     before(grammarAccess.getRailSegmentAccess().getKH_LN_3EnumLiteralDeclaration_10()); 
+                    // InternalRailSL.g:1250:3: ( 'KH_LN_3' )
+                    // InternalRailSL.g:1250:4: 'KH_LN_3'
                     {
                     match(input,60,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_ST_3EnumLiteralDeclaration_10()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_LN_3EnumLiteralDeclaration_10()); 
 
                     }
 
@@ -4593,20 +4593,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 12 :
-                    // InternalRailSL.g:1254:2: ( ( 'IC_ST_4' ) )
+                    // InternalRailSL.g:1254:2: ( ( 'KH_LN_4' ) )
                     {
-                    // InternalRailSL.g:1254:2: ( ( 'IC_ST_4' ) )
-                    // InternalRailSL.g:1255:3: ( 'IC_ST_4' )
+                    // InternalRailSL.g:1254:2: ( ( 'KH_LN_4' ) )
+                    // InternalRailSL.g:1255:3: ( 'KH_LN_4' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIC_ST_4EnumLiteralDeclaration_11()); 
-                    // InternalRailSL.g:1256:3: ( 'IC_ST_4' )
-                    // InternalRailSL.g:1256:4: 'IC_ST_4'
+                     before(grammarAccess.getRailSegmentAccess().getKH_LN_4EnumLiteralDeclaration_11()); 
+                    // InternalRailSL.g:1256:3: ( 'KH_LN_4' )
+                    // InternalRailSL.g:1256:4: 'KH_LN_4'
                     {
                     match(input,61,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIC_ST_4EnumLiteralDeclaration_11()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_LN_4EnumLiteralDeclaration_11()); 
 
                     }
 
@@ -4614,20 +4614,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 13 :
-                    // InternalRailSL.g:1260:2: ( ( 'IO_LN_0' ) )
+                    // InternalRailSL.g:1260:2: ( ( 'KH_LN_5' ) )
                     {
-                    // InternalRailSL.g:1260:2: ( ( 'IO_LN_0' ) )
-                    // InternalRailSL.g:1261:3: ( 'IO_LN_0' )
+                    // InternalRailSL.g:1260:2: ( ( 'KH_LN_5' ) )
+                    // InternalRailSL.g:1261:3: ( 'KH_LN_5' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIO_LN_0EnumLiteralDeclaration_12()); 
-                    // InternalRailSL.g:1262:3: ( 'IO_LN_0' )
-                    // InternalRailSL.g:1262:4: 'IO_LN_0'
+                     before(grammarAccess.getRailSegmentAccess().getKH_LN_5EnumLiteralDeclaration_12()); 
+                    // InternalRailSL.g:1262:3: ( 'KH_LN_5' )
+                    // InternalRailSL.g:1262:4: 'KH_LN_5'
                     {
                     match(input,62,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIO_LN_0EnumLiteralDeclaration_12()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_LN_5EnumLiteralDeclaration_12()); 
 
                     }
 
@@ -4635,20 +4635,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 14 :
-                    // InternalRailSL.g:1266:2: ( ( 'IO_LN_1' ) )
+                    // InternalRailSL.g:1266:2: ( ( 'KH_LN_6' ) )
                     {
-                    // InternalRailSL.g:1266:2: ( ( 'IO_LN_1' ) )
-                    // InternalRailSL.g:1267:3: ( 'IO_LN_1' )
+                    // InternalRailSL.g:1266:2: ( ( 'KH_LN_6' ) )
+                    // InternalRailSL.g:1267:3: ( 'KH_LN_6' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIO_LN_1EnumLiteralDeclaration_13()); 
-                    // InternalRailSL.g:1268:3: ( 'IO_LN_1' )
-                    // InternalRailSL.g:1268:4: 'IO_LN_1'
+                     before(grammarAccess.getRailSegmentAccess().getKH_LN_6EnumLiteralDeclaration_13()); 
+                    // InternalRailSL.g:1268:3: ( 'KH_LN_6' )
+                    // InternalRailSL.g:1268:4: 'KH_LN_6'
                     {
                     match(input,63,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIO_LN_1EnumLiteralDeclaration_13()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_LN_6EnumLiteralDeclaration_13()); 
 
                     }
 
@@ -4656,20 +4656,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 15 :
-                    // InternalRailSL.g:1272:2: ( ( 'IO_LN_2' ) )
+                    // InternalRailSL.g:1272:2: ( ( 'KH_LN_7' ) )
                     {
-                    // InternalRailSL.g:1272:2: ( ( 'IO_LN_2' ) )
-                    // InternalRailSL.g:1273:3: ( 'IO_LN_2' )
+                    // InternalRailSL.g:1272:2: ( ( 'KH_LN_7' ) )
+                    // InternalRailSL.g:1273:3: ( 'KH_LN_7' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getIO_LN_2EnumLiteralDeclaration_14()); 
-                    // InternalRailSL.g:1274:3: ( 'IO_LN_2' )
-                    // InternalRailSL.g:1274:4: 'IO_LN_2'
+                     before(grammarAccess.getRailSegmentAccess().getKH_LN_7EnumLiteralDeclaration_14()); 
+                    // InternalRailSL.g:1274:3: ( 'KH_LN_7' )
+                    // InternalRailSL.g:1274:4: 'KH_LN_7'
                     {
                     match(input,64,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getIO_LN_2EnumLiteralDeclaration_14()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_LN_7EnumLiteralDeclaration_14()); 
 
                     }
 
@@ -4677,20 +4677,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 16 :
-                    // InternalRailSL.g:1278:2: ( ( 'KH_LN_0' ) )
+                    // InternalRailSL.g:1278:2: ( ( 'KH_LN_8' ) )
                     {
-                    // InternalRailSL.g:1278:2: ( ( 'KH_LN_0' ) )
-                    // InternalRailSL.g:1279:3: ( 'KH_LN_0' )
+                    // InternalRailSL.g:1278:2: ( ( 'KH_LN_8' ) )
+                    // InternalRailSL.g:1279:3: ( 'KH_LN_8' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_LN_0EnumLiteralDeclaration_15()); 
-                    // InternalRailSL.g:1280:3: ( 'KH_LN_0' )
-                    // InternalRailSL.g:1280:4: 'KH_LN_0'
+                     before(grammarAccess.getRailSegmentAccess().getKH_LN_8EnumLiteralDeclaration_15()); 
+                    // InternalRailSL.g:1280:3: ( 'KH_LN_8' )
+                    // InternalRailSL.g:1280:4: 'KH_LN_8'
                     {
                     match(input,65,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_LN_0EnumLiteralDeclaration_15()); 
+                     after(grammarAccess.getRailSegmentAccess().getKH_LN_8EnumLiteralDeclaration_15()); 
 
                     }
 
@@ -4698,20 +4698,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 17 :
-                    // InternalRailSL.g:1284:2: ( ( 'KH_LN_1' ) )
+                    // InternalRailSL.g:1284:2: ( ( 'KIO_LN_0' ) )
                     {
-                    // InternalRailSL.g:1284:2: ( ( 'KH_LN_1' ) )
-                    // InternalRailSL.g:1285:3: ( 'KH_LN_1' )
+                    // InternalRailSL.g:1284:2: ( ( 'KIO_LN_0' ) )
+                    // InternalRailSL.g:1285:3: ( 'KIO_LN_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_LN_1EnumLiteralDeclaration_16()); 
-                    // InternalRailSL.g:1286:3: ( 'KH_LN_1' )
-                    // InternalRailSL.g:1286:4: 'KH_LN_1'
+                     before(grammarAccess.getRailSegmentAccess().getKIO_LN_0EnumLiteralDeclaration_16()); 
+                    // InternalRailSL.g:1286:3: ( 'KIO_LN_0' )
+                    // InternalRailSL.g:1286:4: 'KIO_LN_0'
                     {
                     match(input,66,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_LN_1EnumLiteralDeclaration_16()); 
+                     after(grammarAccess.getRailSegmentAccess().getKIO_LN_0EnumLiteralDeclaration_16()); 
 
                     }
 
@@ -4719,20 +4719,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 18 :
-                    // InternalRailSL.g:1290:2: ( ( 'KH_LN_2' ) )
+                    // InternalRailSL.g:1290:2: ( ( 'KIO_LN_1' ) )
                     {
-                    // InternalRailSL.g:1290:2: ( ( 'KH_LN_2' ) )
-                    // InternalRailSL.g:1291:3: ( 'KH_LN_2' )
+                    // InternalRailSL.g:1290:2: ( ( 'KIO_LN_1' ) )
+                    // InternalRailSL.g:1291:3: ( 'KIO_LN_1' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_LN_2EnumLiteralDeclaration_17()); 
-                    // InternalRailSL.g:1292:3: ( 'KH_LN_2' )
-                    // InternalRailSL.g:1292:4: 'KH_LN_2'
+                     before(grammarAccess.getRailSegmentAccess().getKIO_LN_1EnumLiteralDeclaration_17()); 
+                    // InternalRailSL.g:1292:3: ( 'KIO_LN_1' )
+                    // InternalRailSL.g:1292:4: 'KIO_LN_1'
                     {
                     match(input,67,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_LN_2EnumLiteralDeclaration_17()); 
+                     after(grammarAccess.getRailSegmentAccess().getKIO_LN_1EnumLiteralDeclaration_17()); 
 
                     }
 
@@ -4740,20 +4740,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 19 :
-                    // InternalRailSL.g:1296:2: ( ( 'KH_LN_3' ) )
+                    // InternalRailSL.g:1296:2: ( ( 'OC_ST_0' ) )
                     {
-                    // InternalRailSL.g:1296:2: ( ( 'KH_LN_3' ) )
-                    // InternalRailSL.g:1297:3: ( 'KH_LN_3' )
+                    // InternalRailSL.g:1296:2: ( ( 'OC_ST_0' ) )
+                    // InternalRailSL.g:1297:3: ( 'OC_ST_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_LN_3EnumLiteralDeclaration_18()); 
-                    // InternalRailSL.g:1298:3: ( 'KH_LN_3' )
-                    // InternalRailSL.g:1298:4: 'KH_LN_3'
+                     before(grammarAccess.getRailSegmentAccess().getOC_ST_0EnumLiteralDeclaration_18()); 
+                    // InternalRailSL.g:1298:3: ( 'OC_ST_0' )
+                    // InternalRailSL.g:1298:4: 'OC_ST_0'
                     {
                     match(input,68,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_LN_3EnumLiteralDeclaration_18()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_ST_0EnumLiteralDeclaration_18()); 
 
                     }
 
@@ -4761,20 +4761,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 20 :
-                    // InternalRailSL.g:1302:2: ( ( 'KH_LN_4' ) )
+                    // InternalRailSL.g:1302:2: ( ( 'OC_ST_1' ) )
                     {
-                    // InternalRailSL.g:1302:2: ( ( 'KH_LN_4' ) )
-                    // InternalRailSL.g:1303:3: ( 'KH_LN_4' )
+                    // InternalRailSL.g:1302:2: ( ( 'OC_ST_1' ) )
+                    // InternalRailSL.g:1303:3: ( 'OC_ST_1' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_LN_4EnumLiteralDeclaration_19()); 
-                    // InternalRailSL.g:1304:3: ( 'KH_LN_4' )
-                    // InternalRailSL.g:1304:4: 'KH_LN_4'
+                     before(grammarAccess.getRailSegmentAccess().getOC_ST_1EnumLiteralDeclaration_19()); 
+                    // InternalRailSL.g:1304:3: ( 'OC_ST_1' )
+                    // InternalRailSL.g:1304:4: 'OC_ST_1'
                     {
                     match(input,69,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_LN_4EnumLiteralDeclaration_19()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_ST_1EnumLiteralDeclaration_19()); 
 
                     }
 
@@ -4782,20 +4782,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 21 :
-                    // InternalRailSL.g:1308:2: ( ( 'KH_LN_5' ) )
+                    // InternalRailSL.g:1308:2: ( ( 'OC_ST_2' ) )
                     {
-                    // InternalRailSL.g:1308:2: ( ( 'KH_LN_5' ) )
-                    // InternalRailSL.g:1309:3: ( 'KH_LN_5' )
+                    // InternalRailSL.g:1308:2: ( ( 'OC_ST_2' ) )
+                    // InternalRailSL.g:1309:3: ( 'OC_ST_2' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_LN_5EnumLiteralDeclaration_20()); 
-                    // InternalRailSL.g:1310:3: ( 'KH_LN_5' )
-                    // InternalRailSL.g:1310:4: 'KH_LN_5'
+                     before(grammarAccess.getRailSegmentAccess().getOC_ST_2EnumLiteralDeclaration_20()); 
+                    // InternalRailSL.g:1310:3: ( 'OC_ST_2' )
+                    // InternalRailSL.g:1310:4: 'OC_ST_2'
                     {
                     match(input,70,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_LN_5EnumLiteralDeclaration_20()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_ST_2EnumLiteralDeclaration_20()); 
 
                     }
 
@@ -4803,20 +4803,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 22 :
-                    // InternalRailSL.g:1314:2: ( ( 'KH_LN_6' ) )
+                    // InternalRailSL.g:1314:2: ( ( 'OC_ST_3' ) )
                     {
-                    // InternalRailSL.g:1314:2: ( ( 'KH_LN_6' ) )
-                    // InternalRailSL.g:1315:3: ( 'KH_LN_6' )
+                    // InternalRailSL.g:1314:2: ( ( 'OC_ST_3' ) )
+                    // InternalRailSL.g:1315:3: ( 'OC_ST_3' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_LN_6EnumLiteralDeclaration_21()); 
-                    // InternalRailSL.g:1316:3: ( 'KH_LN_6' )
-                    // InternalRailSL.g:1316:4: 'KH_LN_6'
+                     before(grammarAccess.getRailSegmentAccess().getOC_ST_3EnumLiteralDeclaration_21()); 
+                    // InternalRailSL.g:1316:3: ( 'OC_ST_3' )
+                    // InternalRailSL.g:1316:4: 'OC_ST_3'
                     {
                     match(input,71,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_LN_6EnumLiteralDeclaration_21()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_ST_3EnumLiteralDeclaration_21()); 
 
                     }
 
@@ -4824,20 +4824,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 23 :
-                    // InternalRailSL.g:1320:2: ( ( 'KH_LN_7' ) )
+                    // InternalRailSL.g:1320:2: ( ( 'OC_ST_4' ) )
                     {
-                    // InternalRailSL.g:1320:2: ( ( 'KH_LN_7' ) )
-                    // InternalRailSL.g:1321:3: ( 'KH_LN_7' )
+                    // InternalRailSL.g:1320:2: ( ( 'OC_ST_4' ) )
+                    // InternalRailSL.g:1321:3: ( 'OC_ST_4' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_LN_7EnumLiteralDeclaration_22()); 
-                    // InternalRailSL.g:1322:3: ( 'KH_LN_7' )
-                    // InternalRailSL.g:1322:4: 'KH_LN_7'
+                     before(grammarAccess.getRailSegmentAccess().getOC_ST_4EnumLiteralDeclaration_22()); 
+                    // InternalRailSL.g:1322:3: ( 'OC_ST_4' )
+                    // InternalRailSL.g:1322:4: 'OC_ST_4'
                     {
                     match(input,72,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_LN_7EnumLiteralDeclaration_22()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_ST_4EnumLiteralDeclaration_22()); 
 
                     }
 
@@ -4845,20 +4845,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 24 :
-                    // InternalRailSL.g:1326:2: ( ( 'KH_LN_8' ) )
+                    // InternalRailSL.g:1326:2: ( ( 'OC_LN_0' ) )
                     {
-                    // InternalRailSL.g:1326:2: ( ( 'KH_LN_8' ) )
-                    // InternalRailSL.g:1327:3: ( 'KH_LN_8' )
+                    // InternalRailSL.g:1326:2: ( ( 'OC_LN_0' ) )
+                    // InternalRailSL.g:1327:3: ( 'OC_LN_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_LN_8EnumLiteralDeclaration_23()); 
-                    // InternalRailSL.g:1328:3: ( 'KH_LN_8' )
-                    // InternalRailSL.g:1328:4: 'KH_LN_8'
+                     before(grammarAccess.getRailSegmentAccess().getOC_LN_0EnumLiteralDeclaration_23()); 
+                    // InternalRailSL.g:1328:3: ( 'OC_LN_0' )
+                    // InternalRailSL.g:1328:4: 'OC_LN_0'
                     {
                     match(input,73,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_LN_8EnumLiteralDeclaration_23()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_LN_0EnumLiteralDeclaration_23()); 
 
                     }
 
@@ -4866,20 +4866,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 25 :
-                    // InternalRailSL.g:1332:2: ( ( 'KH_ST_0' ) )
+                    // InternalRailSL.g:1332:2: ( ( 'OC_LN_1' ) )
                     {
-                    // InternalRailSL.g:1332:2: ( ( 'KH_ST_0' ) )
-                    // InternalRailSL.g:1333:3: ( 'KH_ST_0' )
+                    // InternalRailSL.g:1332:2: ( ( 'OC_LN_1' ) )
+                    // InternalRailSL.g:1333:3: ( 'OC_LN_1' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_ST_0EnumLiteralDeclaration_24()); 
-                    // InternalRailSL.g:1334:3: ( 'KH_ST_0' )
-                    // InternalRailSL.g:1334:4: 'KH_ST_0'
+                     before(grammarAccess.getRailSegmentAccess().getOC_LN_1EnumLiteralDeclaration_24()); 
+                    // InternalRailSL.g:1334:3: ( 'OC_LN_1' )
+                    // InternalRailSL.g:1334:4: 'OC_LN_1'
                     {
                     match(input,74,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_ST_0EnumLiteralDeclaration_24()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_LN_1EnumLiteralDeclaration_24()); 
 
                     }
 
@@ -4887,20 +4887,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 26 :
-                    // InternalRailSL.g:1338:2: ( ( 'KH_ST_1' ) )
+                    // InternalRailSL.g:1338:2: ( ( 'OC_LN_2' ) )
                     {
-                    // InternalRailSL.g:1338:2: ( ( 'KH_ST_1' ) )
-                    // InternalRailSL.g:1339:3: ( 'KH_ST_1' )
+                    // InternalRailSL.g:1338:2: ( ( 'OC_LN_2' ) )
+                    // InternalRailSL.g:1339:3: ( 'OC_LN_2' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_ST_1EnumLiteralDeclaration_25()); 
-                    // InternalRailSL.g:1340:3: ( 'KH_ST_1' )
-                    // InternalRailSL.g:1340:4: 'KH_ST_1'
+                     before(grammarAccess.getRailSegmentAccess().getOC_LN_2EnumLiteralDeclaration_25()); 
+                    // InternalRailSL.g:1340:3: ( 'OC_LN_2' )
+                    // InternalRailSL.g:1340:4: 'OC_LN_2'
                     {
                     match(input,75,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_ST_1EnumLiteralDeclaration_25()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_LN_2EnumLiteralDeclaration_25()); 
 
                     }
 
@@ -4908,20 +4908,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 27 :
-                    // InternalRailSL.g:1344:2: ( ( 'KH_ST_2' ) )
+                    // InternalRailSL.g:1344:2: ( ( 'OC_LN_3' ) )
                     {
-                    // InternalRailSL.g:1344:2: ( ( 'KH_ST_2' ) )
-                    // InternalRailSL.g:1345:3: ( 'KH_ST_2' )
+                    // InternalRailSL.g:1344:2: ( ( 'OC_LN_3' ) )
+                    // InternalRailSL.g:1345:3: ( 'OC_LN_3' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_ST_2EnumLiteralDeclaration_26()); 
-                    // InternalRailSL.g:1346:3: ( 'KH_ST_2' )
-                    // InternalRailSL.g:1346:4: 'KH_ST_2'
+                     before(grammarAccess.getRailSegmentAccess().getOC_LN_3EnumLiteralDeclaration_26()); 
+                    // InternalRailSL.g:1346:3: ( 'OC_LN_3' )
+                    // InternalRailSL.g:1346:4: 'OC_LN_3'
                     {
                     match(input,76,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_ST_2EnumLiteralDeclaration_26()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_LN_3EnumLiteralDeclaration_26()); 
 
                     }
 
@@ -4929,20 +4929,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 28 :
-                    // InternalRailSL.g:1350:2: ( ( 'KH_ST_3' ) )
+                    // InternalRailSL.g:1350:2: ( ( 'OC_LN_4' ) )
                     {
-                    // InternalRailSL.g:1350:2: ( ( 'KH_ST_3' ) )
-                    // InternalRailSL.g:1351:3: ( 'KH_ST_3' )
+                    // InternalRailSL.g:1350:2: ( ( 'OC_LN_4' ) )
+                    // InternalRailSL.g:1351:3: ( 'OC_LN_4' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_ST_3EnumLiteralDeclaration_27()); 
-                    // InternalRailSL.g:1352:3: ( 'KH_ST_3' )
-                    // InternalRailSL.g:1352:4: 'KH_ST_3'
+                     before(grammarAccess.getRailSegmentAccess().getOC_LN_4EnumLiteralDeclaration_27()); 
+                    // InternalRailSL.g:1352:3: ( 'OC_LN_4' )
+                    // InternalRailSL.g:1352:4: 'OC_LN_4'
                     {
                     match(input,77,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_ST_3EnumLiteralDeclaration_27()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_LN_4EnumLiteralDeclaration_27()); 
 
                     }
 
@@ -4950,20 +4950,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 29 :
-                    // InternalRailSL.g:1356:2: ( ( 'KH_ST_4' ) )
+                    // InternalRailSL.g:1356:2: ( ( 'OC_LN_5' ) )
                     {
-                    // InternalRailSL.g:1356:2: ( ( 'KH_ST_4' ) )
-                    // InternalRailSL.g:1357:3: ( 'KH_ST_4' )
+                    // InternalRailSL.g:1356:2: ( ( 'OC_LN_5' ) )
+                    // InternalRailSL.g:1357:3: ( 'OC_LN_5' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_ST_4EnumLiteralDeclaration_28()); 
-                    // InternalRailSL.g:1358:3: ( 'KH_ST_4' )
-                    // InternalRailSL.g:1358:4: 'KH_ST_4'
+                     before(grammarAccess.getRailSegmentAccess().getOC_LN_5EnumLiteralDeclaration_28()); 
+                    // InternalRailSL.g:1358:3: ( 'OC_LN_5' )
+                    // InternalRailSL.g:1358:4: 'OC_LN_5'
                     {
                     match(input,78,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_ST_4EnumLiteralDeclaration_28()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_LN_5EnumLiteralDeclaration_28()); 
 
                     }
 
@@ -4971,20 +4971,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 30 :
-                    // InternalRailSL.g:1362:2: ( ( 'KH_ST_5' ) )
+                    // InternalRailSL.g:1362:2: ( ( 'OC_JCT_0' ) )
                     {
-                    // InternalRailSL.g:1362:2: ( ( 'KH_ST_5' ) )
-                    // InternalRailSL.g:1363:3: ( 'KH_ST_5' )
+                    // InternalRailSL.g:1362:2: ( ( 'OC_JCT_0' ) )
+                    // InternalRailSL.g:1363:3: ( 'OC_JCT_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_ST_5EnumLiteralDeclaration_29()); 
-                    // InternalRailSL.g:1364:3: ( 'KH_ST_5' )
-                    // InternalRailSL.g:1364:4: 'KH_ST_5'
+                     before(grammarAccess.getRailSegmentAccess().getOC_JCT_0EnumLiteralDeclaration_29()); 
+                    // InternalRailSL.g:1364:3: ( 'OC_JCT_0' )
+                    // InternalRailSL.g:1364:4: 'OC_JCT_0'
                     {
                     match(input,79,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_ST_5EnumLiteralDeclaration_29()); 
+                     after(grammarAccess.getRailSegmentAccess().getOC_JCT_0EnumLiteralDeclaration_29()); 
 
                     }
 
@@ -4992,20 +4992,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 31 :
-                    // InternalRailSL.g:1368:2: ( ( 'KH_ST_6' ) )
+                    // InternalRailSL.g:1368:2: ( ( 'IC_JCT_0' ) )
                     {
-                    // InternalRailSL.g:1368:2: ( ( 'KH_ST_6' ) )
-                    // InternalRailSL.g:1369:3: ( 'KH_ST_6' )
+                    // InternalRailSL.g:1368:2: ( ( 'IC_JCT_0' ) )
+                    // InternalRailSL.g:1369:3: ( 'IC_JCT_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKH_ST_6EnumLiteralDeclaration_30()); 
-                    // InternalRailSL.g:1370:3: ( 'KH_ST_6' )
-                    // InternalRailSL.g:1370:4: 'KH_ST_6'
+                     before(grammarAccess.getRailSegmentAccess().getIC_JCT_0EnumLiteralDeclaration_30()); 
+                    // InternalRailSL.g:1370:3: ( 'IC_JCT_0' )
+                    // InternalRailSL.g:1370:4: 'IC_JCT_0'
                     {
                     match(input,80,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKH_ST_6EnumLiteralDeclaration_30()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_JCT_0EnumLiteralDeclaration_30()); 
 
                     }
 
@@ -5013,20 +5013,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 32 :
-                    // InternalRailSL.g:1374:2: ( ( 'KIO_LN_0' ) )
+                    // InternalRailSL.g:1374:2: ( ( 'IC_LN_0' ) )
                     {
-                    // InternalRailSL.g:1374:2: ( ( 'KIO_LN_0' ) )
-                    // InternalRailSL.g:1375:3: ( 'KIO_LN_0' )
+                    // InternalRailSL.g:1374:2: ( ( 'IC_LN_0' ) )
+                    // InternalRailSL.g:1375:3: ( 'IC_LN_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKIO_LN_0EnumLiteralDeclaration_31()); 
-                    // InternalRailSL.g:1376:3: ( 'KIO_LN_0' )
-                    // InternalRailSL.g:1376:4: 'KIO_LN_0'
+                     before(grammarAccess.getRailSegmentAccess().getIC_LN_0EnumLiteralDeclaration_31()); 
+                    // InternalRailSL.g:1376:3: ( 'IC_LN_0' )
+                    // InternalRailSL.g:1376:4: 'IC_LN_0'
                     {
                     match(input,81,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKIO_LN_0EnumLiteralDeclaration_31()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_LN_0EnumLiteralDeclaration_31()); 
 
                     }
 
@@ -5034,20 +5034,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 33 :
-                    // InternalRailSL.g:1380:2: ( ( 'KIO_LN_1' ) )
+                    // InternalRailSL.g:1380:2: ( ( 'IC_LN_1' ) )
                     {
-                    // InternalRailSL.g:1380:2: ( ( 'KIO_LN_1' ) )
-                    // InternalRailSL.g:1381:3: ( 'KIO_LN_1' )
+                    // InternalRailSL.g:1380:2: ( ( 'IC_LN_1' ) )
+                    // InternalRailSL.g:1381:3: ( 'IC_LN_1' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getKIO_LN_1EnumLiteralDeclaration_32()); 
-                    // InternalRailSL.g:1382:3: ( 'KIO_LN_1' )
-                    // InternalRailSL.g:1382:4: 'KIO_LN_1'
+                     before(grammarAccess.getRailSegmentAccess().getIC_LN_1EnumLiteralDeclaration_32()); 
+                    // InternalRailSL.g:1382:3: ( 'IC_LN_1' )
+                    // InternalRailSL.g:1382:4: 'IC_LN_1'
                     {
                     match(input,82,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getKIO_LN_1EnumLiteralDeclaration_32()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_LN_1EnumLiteralDeclaration_32()); 
 
                     }
 
@@ -5055,20 +5055,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 34 :
-                    // InternalRailSL.g:1386:2: ( ( 'OC_JCT_0' ) )
+                    // InternalRailSL.g:1386:2: ( ( 'IC_LN_2' ) )
                     {
-                    // InternalRailSL.g:1386:2: ( ( 'OC_JCT_0' ) )
-                    // InternalRailSL.g:1387:3: ( 'OC_JCT_0' )
+                    // InternalRailSL.g:1386:2: ( ( 'IC_LN_2' ) )
+                    // InternalRailSL.g:1387:3: ( 'IC_LN_2' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_JCT_0EnumLiteralDeclaration_33()); 
-                    // InternalRailSL.g:1388:3: ( 'OC_JCT_0' )
-                    // InternalRailSL.g:1388:4: 'OC_JCT_0'
+                     before(grammarAccess.getRailSegmentAccess().getIC_LN_2EnumLiteralDeclaration_33()); 
+                    // InternalRailSL.g:1388:3: ( 'IC_LN_2' )
+                    // InternalRailSL.g:1388:4: 'IC_LN_2'
                     {
                     match(input,83,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_JCT_0EnumLiteralDeclaration_33()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_LN_2EnumLiteralDeclaration_33()); 
 
                     }
 
@@ -5076,20 +5076,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 35 :
-                    // InternalRailSL.g:1392:2: ( ( 'OC_LN_0' ) )
+                    // InternalRailSL.g:1392:2: ( ( 'IC_LN_3' ) )
                     {
-                    // InternalRailSL.g:1392:2: ( ( 'OC_LN_0' ) )
-                    // InternalRailSL.g:1393:3: ( 'OC_LN_0' )
+                    // InternalRailSL.g:1392:2: ( ( 'IC_LN_3' ) )
+                    // InternalRailSL.g:1393:3: ( 'IC_LN_3' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_LN_0EnumLiteralDeclaration_34()); 
-                    // InternalRailSL.g:1394:3: ( 'OC_LN_0' )
-                    // InternalRailSL.g:1394:4: 'OC_LN_0'
+                     before(grammarAccess.getRailSegmentAccess().getIC_LN_3EnumLiteralDeclaration_34()); 
+                    // InternalRailSL.g:1394:3: ( 'IC_LN_3' )
+                    // InternalRailSL.g:1394:4: 'IC_LN_3'
                     {
                     match(input,84,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_LN_0EnumLiteralDeclaration_34()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_LN_3EnumLiteralDeclaration_34()); 
 
                     }
 
@@ -5097,20 +5097,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 36 :
-                    // InternalRailSL.g:1398:2: ( ( 'OC_LN_1' ) )
+                    // InternalRailSL.g:1398:2: ( ( 'IC_LN_4' ) )
                     {
-                    // InternalRailSL.g:1398:2: ( ( 'OC_LN_1' ) )
-                    // InternalRailSL.g:1399:3: ( 'OC_LN_1' )
+                    // InternalRailSL.g:1398:2: ( ( 'IC_LN_4' ) )
+                    // InternalRailSL.g:1399:3: ( 'IC_LN_4' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_LN_1EnumLiteralDeclaration_35()); 
-                    // InternalRailSL.g:1400:3: ( 'OC_LN_1' )
-                    // InternalRailSL.g:1400:4: 'OC_LN_1'
+                     before(grammarAccess.getRailSegmentAccess().getIC_LN_4EnumLiteralDeclaration_35()); 
+                    // InternalRailSL.g:1400:3: ( 'IC_LN_4' )
+                    // InternalRailSL.g:1400:4: 'IC_LN_4'
                     {
                     match(input,85,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_LN_1EnumLiteralDeclaration_35()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_LN_4EnumLiteralDeclaration_35()); 
 
                     }
 
@@ -5118,20 +5118,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 37 :
-                    // InternalRailSL.g:1404:2: ( ( 'OC_LN_2' ) )
+                    // InternalRailSL.g:1404:2: ( ( 'IC_LN_5' ) )
                     {
-                    // InternalRailSL.g:1404:2: ( ( 'OC_LN_2' ) )
-                    // InternalRailSL.g:1405:3: ( 'OC_LN_2' )
+                    // InternalRailSL.g:1404:2: ( ( 'IC_LN_5' ) )
+                    // InternalRailSL.g:1405:3: ( 'IC_LN_5' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_LN_2EnumLiteralDeclaration_36()); 
-                    // InternalRailSL.g:1406:3: ( 'OC_LN_2' )
-                    // InternalRailSL.g:1406:4: 'OC_LN_2'
+                     before(grammarAccess.getRailSegmentAccess().getIC_LN_5EnumLiteralDeclaration_36()); 
+                    // InternalRailSL.g:1406:3: ( 'IC_LN_5' )
+                    // InternalRailSL.g:1406:4: 'IC_LN_5'
                     {
                     match(input,86,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_LN_2EnumLiteralDeclaration_36()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_LN_5EnumLiteralDeclaration_36()); 
 
                     }
 
@@ -5139,20 +5139,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 38 :
-                    // InternalRailSL.g:1410:2: ( ( 'OC_LN_3' ) )
+                    // InternalRailSL.g:1410:2: ( ( 'IC_ST_0' ) )
                     {
-                    // InternalRailSL.g:1410:2: ( ( 'OC_LN_3' ) )
-                    // InternalRailSL.g:1411:3: ( 'OC_LN_3' )
+                    // InternalRailSL.g:1410:2: ( ( 'IC_ST_0' ) )
+                    // InternalRailSL.g:1411:3: ( 'IC_ST_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_LN_3EnumLiteralDeclaration_37()); 
-                    // InternalRailSL.g:1412:3: ( 'OC_LN_3' )
-                    // InternalRailSL.g:1412:4: 'OC_LN_3'
+                     before(grammarAccess.getRailSegmentAccess().getIC_ST_0EnumLiteralDeclaration_37()); 
+                    // InternalRailSL.g:1412:3: ( 'IC_ST_0' )
+                    // InternalRailSL.g:1412:4: 'IC_ST_0'
                     {
                     match(input,87,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_LN_3EnumLiteralDeclaration_37()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_ST_0EnumLiteralDeclaration_37()); 
 
                     }
 
@@ -5160,20 +5160,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 39 :
-                    // InternalRailSL.g:1416:2: ( ( 'OC_LN_4' ) )
+                    // InternalRailSL.g:1416:2: ( ( 'IC_ST_1' ) )
                     {
-                    // InternalRailSL.g:1416:2: ( ( 'OC_LN_4' ) )
-                    // InternalRailSL.g:1417:3: ( 'OC_LN_4' )
+                    // InternalRailSL.g:1416:2: ( ( 'IC_ST_1' ) )
+                    // InternalRailSL.g:1417:3: ( 'IC_ST_1' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_LN_4EnumLiteralDeclaration_38()); 
-                    // InternalRailSL.g:1418:3: ( 'OC_LN_4' )
-                    // InternalRailSL.g:1418:4: 'OC_LN_4'
+                     before(grammarAccess.getRailSegmentAccess().getIC_ST_1EnumLiteralDeclaration_38()); 
+                    // InternalRailSL.g:1418:3: ( 'IC_ST_1' )
+                    // InternalRailSL.g:1418:4: 'IC_ST_1'
                     {
                     match(input,88,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_LN_4EnumLiteralDeclaration_38()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_ST_1EnumLiteralDeclaration_38()); 
 
                     }
 
@@ -5181,20 +5181,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 40 :
-                    // InternalRailSL.g:1422:2: ( ( 'OC_LN_5' ) )
+                    // InternalRailSL.g:1422:2: ( ( 'IC_ST_2' ) )
                     {
-                    // InternalRailSL.g:1422:2: ( ( 'OC_LN_5' ) )
-                    // InternalRailSL.g:1423:3: ( 'OC_LN_5' )
+                    // InternalRailSL.g:1422:2: ( ( 'IC_ST_2' ) )
+                    // InternalRailSL.g:1423:3: ( 'IC_ST_2' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_LN_5EnumLiteralDeclaration_39()); 
-                    // InternalRailSL.g:1424:3: ( 'OC_LN_5' )
-                    // InternalRailSL.g:1424:4: 'OC_LN_5'
+                     before(grammarAccess.getRailSegmentAccess().getIC_ST_2EnumLiteralDeclaration_39()); 
+                    // InternalRailSL.g:1424:3: ( 'IC_ST_2' )
+                    // InternalRailSL.g:1424:4: 'IC_ST_2'
                     {
                     match(input,89,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_LN_5EnumLiteralDeclaration_39()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_ST_2EnumLiteralDeclaration_39()); 
 
                     }
 
@@ -5202,20 +5202,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 41 :
-                    // InternalRailSL.g:1428:2: ( ( 'OC_ST_0' ) )
+                    // InternalRailSL.g:1428:2: ( ( 'IC_ST_3' ) )
                     {
-                    // InternalRailSL.g:1428:2: ( ( 'OC_ST_0' ) )
-                    // InternalRailSL.g:1429:3: ( 'OC_ST_0' )
+                    // InternalRailSL.g:1428:2: ( ( 'IC_ST_3' ) )
+                    // InternalRailSL.g:1429:3: ( 'IC_ST_3' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_ST_0EnumLiteralDeclaration_40()); 
-                    // InternalRailSL.g:1430:3: ( 'OC_ST_0' )
-                    // InternalRailSL.g:1430:4: 'OC_ST_0'
+                     before(grammarAccess.getRailSegmentAccess().getIC_ST_3EnumLiteralDeclaration_40()); 
+                    // InternalRailSL.g:1430:3: ( 'IC_ST_3' )
+                    // InternalRailSL.g:1430:4: 'IC_ST_3'
                     {
                     match(input,90,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_ST_0EnumLiteralDeclaration_40()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_ST_3EnumLiteralDeclaration_40()); 
 
                     }
 
@@ -5223,20 +5223,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 42 :
-                    // InternalRailSL.g:1434:2: ( ( 'OC_ST_1' ) )
+                    // InternalRailSL.g:1434:2: ( ( 'IC_ST_4' ) )
                     {
-                    // InternalRailSL.g:1434:2: ( ( 'OC_ST_1' ) )
-                    // InternalRailSL.g:1435:3: ( 'OC_ST_1' )
+                    // InternalRailSL.g:1434:2: ( ( 'IC_ST_4' ) )
+                    // InternalRailSL.g:1435:3: ( 'IC_ST_4' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_ST_1EnumLiteralDeclaration_41()); 
-                    // InternalRailSL.g:1436:3: ( 'OC_ST_1' )
-                    // InternalRailSL.g:1436:4: 'OC_ST_1'
+                     before(grammarAccess.getRailSegmentAccess().getIC_ST_4EnumLiteralDeclaration_41()); 
+                    // InternalRailSL.g:1436:3: ( 'IC_ST_4' )
+                    // InternalRailSL.g:1436:4: 'IC_ST_4'
                     {
                     match(input,91,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_ST_1EnumLiteralDeclaration_41()); 
+                     after(grammarAccess.getRailSegmentAccess().getIC_ST_4EnumLiteralDeclaration_41()); 
 
                     }
 
@@ -5244,20 +5244,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 43 :
-                    // InternalRailSL.g:1440:2: ( ( 'OC_ST_2' ) )
+                    // InternalRailSL.g:1440:2: ( ( 'IO_LN_0' ) )
                     {
-                    // InternalRailSL.g:1440:2: ( ( 'OC_ST_2' ) )
-                    // InternalRailSL.g:1441:3: ( 'OC_ST_2' )
+                    // InternalRailSL.g:1440:2: ( ( 'IO_LN_0' ) )
+                    // InternalRailSL.g:1441:3: ( 'IO_LN_0' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_ST_2EnumLiteralDeclaration_42()); 
-                    // InternalRailSL.g:1442:3: ( 'OC_ST_2' )
-                    // InternalRailSL.g:1442:4: 'OC_ST_2'
+                     before(grammarAccess.getRailSegmentAccess().getIO_LN_0EnumLiteralDeclaration_42()); 
+                    // InternalRailSL.g:1442:3: ( 'IO_LN_0' )
+                    // InternalRailSL.g:1442:4: 'IO_LN_0'
                     {
                     match(input,92,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_ST_2EnumLiteralDeclaration_42()); 
+                     after(grammarAccess.getRailSegmentAccess().getIO_LN_0EnumLiteralDeclaration_42()); 
 
                     }
 
@@ -5265,20 +5265,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 44 :
-                    // InternalRailSL.g:1446:2: ( ( 'OC_ST_3' ) )
+                    // InternalRailSL.g:1446:2: ( ( 'IO_LN_1' ) )
                     {
-                    // InternalRailSL.g:1446:2: ( ( 'OC_ST_3' ) )
-                    // InternalRailSL.g:1447:3: ( 'OC_ST_3' )
+                    // InternalRailSL.g:1446:2: ( ( 'IO_LN_1' ) )
+                    // InternalRailSL.g:1447:3: ( 'IO_LN_1' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_ST_3EnumLiteralDeclaration_43()); 
-                    // InternalRailSL.g:1448:3: ( 'OC_ST_3' )
-                    // InternalRailSL.g:1448:4: 'OC_ST_3'
+                     before(grammarAccess.getRailSegmentAccess().getIO_LN_1EnumLiteralDeclaration_43()); 
+                    // InternalRailSL.g:1448:3: ( 'IO_LN_1' )
+                    // InternalRailSL.g:1448:4: 'IO_LN_1'
                     {
                     match(input,93,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_ST_3EnumLiteralDeclaration_43()); 
+                     after(grammarAccess.getRailSegmentAccess().getIO_LN_1EnumLiteralDeclaration_43()); 
 
                     }
 
@@ -5286,20 +5286,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 45 :
-                    // InternalRailSL.g:1452:2: ( ( 'OC_ST_4' ) )
+                    // InternalRailSL.g:1452:2: ( ( 'IO_LN_2' ) )
                     {
-                    // InternalRailSL.g:1452:2: ( ( 'OC_ST_4' ) )
-                    // InternalRailSL.g:1453:3: ( 'OC_ST_4' )
+                    // InternalRailSL.g:1452:2: ( ( 'IO_LN_2' ) )
+                    // InternalRailSL.g:1453:3: ( 'IO_LN_2' )
                     {
-                     before(grammarAccess.getRailSegmentAccess().getOC_ST_4EnumLiteralDeclaration_44()); 
-                    // InternalRailSL.g:1454:3: ( 'OC_ST_4' )
-                    // InternalRailSL.g:1454:4: 'OC_ST_4'
+                     before(grammarAccess.getRailSegmentAccess().getIO_LN_2EnumLiteralDeclaration_44()); 
+                    // InternalRailSL.g:1454:3: ( 'IO_LN_2' )
+                    // InternalRailSL.g:1454:4: 'IO_LN_2'
                     {
                     match(input,94,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailSegmentAccess().getOC_ST_4EnumLiteralDeclaration_44()); 
+                     after(grammarAccess.getRailSegmentAccess().getIO_LN_2EnumLiteralDeclaration_44()); 
 
                     }
 

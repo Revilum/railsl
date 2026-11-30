@@ -51,6 +51,9 @@ import de.cau.cs.kieler.sccharts.extensions.SCChartsStateExtensions
 import de.cau.cs.kieler.sccharts.extensions.SCChartsTransitionExtensions
 import java.util.ArrayList
 import java.util.HashMap
+import de.cau.cs.kieler.kexpressions.KExpressionsFactory
+import de.cau.cs.kieler.kexpressions.ValueType
+import de.cau.cs.kieler.kexpressions.OperatorType
 
 /**
  * Transforms a RailSL model to an SCChart.
@@ -130,6 +133,8 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * The number of lights that exist in the railway installation.
      */
     public static val NUM_OF_LIGHTS = 24
+    
+    static val speedValues = new HashMap<String, Integer>()
 
     /**
      * Helper variable to count region IDs
@@ -158,31 +163,36 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     def State generateSCChart(Block block) {
 
         var chart = createState
-        chart.name = "Controller"
+        // TODO: maybe rename this if Daniel finally adds chart renaming in KiCoOO
+        chart.name = "Interface"
         // I N T E R F A C E
-        // input bool contacts[48][2];
+        // input bool contacts[48][2][2];
         val contactsDecl = createBoolDeclaration
         contactsDecl.input = true;
         val contacts = createValuedObject("contacts")
         contacts.cardinalities.add(createIntValue(NUM_OF_SEGMENTS))
+        contacts.cardinalities.add(createIntValue(2))
         contacts.cardinalities.add(createIntValue(2))
         contactsDecl.attach(contacts)
         contactsDecl.annotations.add(createStringAnnotation("Wrapper", "contacts"));
 
         chart.declarations.add(contactsDecl)
         valObjects.put("contacts", contacts)
+        
+        speedValues.put("stop", 0)
+        speedValues.put("slow", SPEED_SLOW)
+        speedValues.put("full", SPEED_FULL)        
 
-        // output int tracks[48][2];
+        // output int trackspeeds[48];
         val tracksDecl = createIntDeclaration
         tracksDecl.output = true;
-        val tracks = createValuedObject("tracks")
-        tracks.cardinalities.add(createIntValue(NUM_OF_SEGMENTS))
-        tracks.cardinalities.add(createIntValue(2))
-        tracksDecl.attach(tracks)
-        tracksDecl.annotations.add(createStringAnnotation("Wrapper", "tracks"))
+        val trackSpeeds = createValuedObject("trackSpeeds")
+        trackSpeeds.cardinalities.add(createIntValue(NUM_OF_SEGMENTS))
+        tracksDecl.attach(trackSpeeds)
+        tracksDecl.annotations.add(createStringAnnotation("Wrapper", "trackSpeeds"))
 
         chart.declarations.add(tracksDecl)
-        valObjects.put("tracks", tracks)
+        valObjects.put("trackSpeeds", trackSpeeds)
 
         // output bool points[30];
         val pointsDecl = createBoolDeclaration
@@ -195,12 +205,13 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         chart.declarations.add(pointsDecl)
         valObjects.put("points", points)
 
-        // output int signals[48][2];
+        // output bool signals[48][2][3];
         val signalsDecl = createIntDeclaration
         signalsDecl.output = true
         val signals = createValuedObject("signals")
         signals.cardinalities.add(createIntValue(NUM_OF_SEGMENTS))
         signals.cardinalities.add(createIntValue(2))
+        signals.cardinalities.add(createIntValue(3))
         signalsDecl.attach(signals)
         signalsDecl.annotations.add(createStringAnnotation("Wrapper", "signals"))
 
@@ -218,25 +229,27 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         chart.declarations.add(lightsDecl)
         valObjects.put("lights", lights)
 
-        // input bool second;
-        val secondDecl = createBoolDeclaration
-        secondDecl.input = true
-        val second = createValuedObject("second")
-        secondDecl.attach(second)
-        secondDecl.annotations.add(createStringAnnotation("Wrapper", "second"))
+        //TODO transform to timed automata
+        
+        val clock = KExpressionsFactory.eINSTANCE.createValuedObject => [
+            name = "clk"
+        ]
+        val declaration = KExpressionsFactory.eINSTANCE.createVariableDeclaration => [
+            type = ValueType.CLOCK
+            valuedObjects += clock
+        ]
+        chart.declarations.add(declaration)
+        valObjects.put("clk", clock)
 
-        chart.declarations.add(secondDecl)
-        valObjects.put("second", second);
-
-        // output bool crossing
+        // output bool closeGate
         val crossingDecl = createBoolDeclaration
         crossingDecl.output = true
-        val crossing = createValuedObject("crossing")
-        crossingDecl.attach(crossing)
+        val closeGate = createValuedObject("crossing")
+        crossingDecl.attach(closeGate)
         crossingDecl.annotations.add(createStringAnnotation("Wrapper", "crossing"))
 
         chart.declarations.add(crossingDecl)
-        valObjects.put("crossing", crossing);
+        valObjects.put("crossing", closeGate);
 
         // C O N S T A N T S
         
@@ -264,101 +277,55 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             valObjects.put(segment.toString(), valObject)
             i++
         }
-        // speed constants
-        val stopDecl = createIntDeclaration
-        stopDecl.const = true
-        val stopValObject = createValuedObject("stop")
-        stopValObject.initialValue = createIntValue(0)
-        stopDecl.attach(stopValObject)
-        
-        chart.declarations.add(stopDecl)
-        valObjects.put("stop", stopValObject)
-        
-        val slowDecl = createIntDeclaration
-        slowDecl.const = true
-        val slowValObject = createValuedObject("slow")
-        slowValObject.initialValue = createIntValue(45)
-        slowDecl.attach(slowValObject)
-        
-        chart.declarations.add(slowDecl)
-        valObjects.put("slow", slowValObject)
-        
-        val fullDecl = createIntDeclaration
-        fullDecl.const = true
-        val fullValObject = createValuedObject("full")
-        fullValObject.initialValue = createIntValue(120)
-        fullDecl.attach(fullValObject)
-        
-        chart.declarations.add(fullDecl)
-        valObjects.put("full", fullValObject)
-        
-        // signal settings
-        val redDecl = createIntDeclaration
-        redDecl.const = true
-        val redValObject = createValuedObject("red")
-        redValObject.initialValue = createIntValue(1)
-        redDecl.attach(redValObject)
-        
-        chart.declarations.add(redDecl)
-        valObjects.put("red", redValObject)
-        
-        val yellowDecl = createIntDeclaration
-        yellowDecl.const = true
-        val yellowValObject = createValuedObject("yellow")
-        yellowValObject.initialValue = createIntValue(2)
-        yellowDecl.attach(yellowValObject)
-        
-        chart.declarations.add(yellowDecl)
-        valObjects.put("yellow", yellowValObject)
-        
-        val greenDecl = createIntDeclaration
-        greenDecl.const = true
-        val greenValObject = createValuedObject("green")
-        greenValObject.initialValue = createIntValue(3)
-        greenDecl.attach(greenValObject)
-        
-        chart.declarations.add(greenDecl)
-        valObjects.put("green", greenValObject)
         
         // Branch / Straight
-        val branchDecl = createIntDeclaration
+        val branchDecl = createBoolDeclaration
         branchDecl.const = true
-        val branchValObject = createValuedObject("branch")
-        branchValObject.initialValue = createIntValue(1)
+        val branchValObject = createValuedObject("BRANCH")
+        branchValObject.initialValue = createBoolValue(true)
         branchDecl.attach(branchValObject)
         
         chart.declarations.add(branchDecl)
-        valObjects.put("branch", branchValObject)
+        valObjects.put("BRANCH", branchValObject)
         
-        val straightDecl = createIntDeclaration
+        val straightDecl = createBoolDeclaration
         straightDecl.const = true
-        val straightValObject = createValuedObject("straight")
-        straightValObject.initialValue = createIntValue(0)
+        val straightValObject = createValuedObject("STRAIGHT")
+        straightValObject.initialValue = createBoolValue(false)
         straightDecl.attach(straightValObject)
         
         chart.declarations.add(straightDecl)
-        valObjects.put("straight", straightValObject)
+        valObjects.put("STRAIGHT", straightValObject)
         
-        // On / Off
-        val onDecl = createIntDeclaration
-        onDecl.const = true
-        val onValObject = createValuedObject("on")
-        onValObject.initialValue = createIntValue(1)
-        onDecl.attach(onValObject)
+        // contacts direction
         
-        chart.declarations.add(onDecl)
-        valObjects.put("on", onValObject)
+        val dirNoneDecl = createIntDeclaration
+        dirNoneDecl.const = true
+        val dirNoneValObject = createValuedObject("DIR_NONE")
+        dirNoneValObject.initialValue = createIntValue(0)
+        dirNoneDecl.attach(dirNoneValObject)
         
-        val offDecl = createIntDeclaration
-        offDecl.const = true
-        val offValObject = createValuedObject("off")
-        offValObject.initialValue = createIntValue(0)
-        offDecl.attach(offValObject)
+        chart.declarations.add(dirNoneDecl)
+        valObjects.put("DIR_NONE", dirNoneValObject)
         
-        chart.declarations.add(offDecl)
-        valObjects.put("off", offValObject)
-
-        // first / second
+        val dirForwardDecl = createIntDeclaration
+        dirForwardDecl.const = true
+        val dirForwardValObject = createValuedObject("DIR_FORWARD")
+        dirForwardValObject.initialValue = createIntValue(1)
+        dirForwardDecl.attach(dirForwardValObject)
+        
+        chart.declarations.add(dirForwardDecl)
+        valObjects.put("DIR_FORWARD", dirForwardValObject)
+        
+        val dirBackwardDecl = createIntDeclaration
+        dirBackwardDecl.const = true
+        val dirBackwardValObject = createValuedObject("DIR_BACKWARD")
+        dirBackwardValObject.initialValue = createIntValue(2)
+        dirBackwardDecl.attach(dirBackwardValObject)
+        
+        chart.declarations.add(dirBackwardDecl)
+        valObjects.put("DIR_BACKWARD", dirBackwardValObject)
+        
         val firstContactDecl = createIntDeclaration
         firstContactDecl.const = true
         val firstContactValObject = createValuedObject("firstContact")
@@ -376,6 +343,26 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         
         chart.declarations.add(secondContactDecl)
         valObjects.put("secondContact", secondContactValObject)
+        
+        val dirUnkownDecl = createIntDeclaration
+        dirUnkownDecl.const = true
+        val dirUnkownValObject = createValuedObject("DIR_UNKOWN")
+        dirUnkownValObject.initialValue = createIntValue(3)
+        dirUnkownDecl.attach(dirUnkownValObject)
+        
+        chart.declarations.add(dirUnkownDecl)
+        valObjects.put("DIR_UNKOWN", dirUnkownValObject)
+        
+        // mute bell
+        // output bool muteBell
+        val muteBellDecl = createBoolDeclaration
+        muteBellDecl.output = true
+        val muteBellValObject = createValuedObject("muteBell")
+        muteBellValObject.initialValue = createBoolValue(false)
+        muteBellDecl.attach(muteBellValObject)
+        
+        chart.declarations.add(muteBellDecl)
+        valObjects.put("muteBell", muteBellValObject)
     
         // A C T U A L   D I A G R A M   S Y N T H E S I S
         nextStateID = 0
@@ -398,7 +385,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         var region = chart.createControlflowRegion("Thread_" + getRegionID)
         var currentState = region.createInitialState("init")
 
-        // For each statement, create a state representing the behaviour of the statement
+        // For each statement, create a state representing the behavior of the statement
         for (statement : block.statements) {
             var state = statement.compile(region)
             if (currentState != region.initialState) {
@@ -477,8 +464,8 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         var done = region.createFinalState("done")
         var transition = init.createImmediateTransitionTo(done)
 
-        // Fetch variable crossing from root SCChart
-        val crossing = valObjects.get("crossing")
+        // Fetch variable closeGate from root SCChart
+        val crossing = valObjects.get("closeGate")
 
         transition.addEffect(
             crossing.createAssignment(createBoolValue(cStatement.parseCrossingSetting))
@@ -508,6 +495,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             expressions.add(contacts.reference => [
                     indices += valObjects.get(line.segment.toString()).reference
                     indices += valObjects.get(line.contact + "Contact").reference
+                    indices += createIntValue(1)
                 ])
             i++
         }
@@ -548,7 +536,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         for (light : lStatement.lights) {
             var nextState = region.createState("_S" + i)
             var transition = currentState.createImmediateTransitionTo(nextState)
-            transition.addEffect(lights.createAssignment(valObjects.get(lStatement.state.literal).reference) => [
+            transition.addEffect(lights.createAssignment(createBoolValue(lStatement.state.literal == "on" ? true : false)) => [
                 indices += createIntValue(light)
             ])
             currentState = nextState
@@ -578,7 +566,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         for (point : spStatement.points) {
             var nextState = region.createState("_S" + i)
             var transition = currentState.createImmediateTransitionTo(nextState)
-            transition.addEffect(points.createAssignment(valObjects.get(spStatement.orientation.toString()).reference) => [
+            transition.addEffect(points.createAssignment(valObjects.get(spStatement.orientation.toString().toUpperCase()).reference) => [
                 indices += createIntValue(point)
             ])
             currentState = nextState
@@ -620,7 +608,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         var i = 0
 
         // Fetch variables tracks and signals from root SCChart
-        val tracks = valObjects.get("tracks")
+        val tracks = valObjects.get("trackSpeeds")
         val signals = valObjects.get("signals")
 
         // Create a state for each segment to be set and connect them with immediate transitions
@@ -629,24 +617,10 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             var nextState = region.createState("_S" + i)
             var transition = currentState.createImmediateTransitionTo(nextState)
             // Set the track speed and direction
-            transition.addEffect(tracks.createAssignment(valObjects.get(speedString).reference) => [
+            transition.addEffect(tracks.createAssignment(createIntValue((direction == 1 ? 1 : -1) * speedValues.get(speedString))) => [
                 indices += valObjects.get(segment.toString()).reference
-                indices += createIntValue(0)
-            ])
-            transition.addEffect(tracks.createAssignment(createIntValue(direction)) => [
-                indices += valObjects.get(segment.toString()).reference
-                indices += createIntValue(1)
             ])
 
-            // Set the signals accordingly
-            transition.addEffect(signals.createAssignment(valObjects.get(signalString).reference) => [
-                indices += valObjects.get(segment.toString()).reference
-                indices += createIntValue(if(direction == 1) 0 else 1)
-            ])
-            transition.addEffect(signals.createAssignment(valObjects.get("red").reference) => [
-                indices += valObjects.get(segment.toString()).reference
-                indices += createIntValue(if(direction == 1) 1 else 0)
-            ])
             currentState = nextState
             i++
         }
@@ -681,6 +655,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         transition.trigger = contacts.reference => [
             indices += valObjects.get(cwStatement.segment.toString()).reference
             indices += valObjects.get(cwStatement.contact + "Contact").reference
+            indices += createIntValue(1)
         ]
     }
 
@@ -693,17 +668,25 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         state.label = "_" + getStateID + "_TimeWait"
         state.name = state.label
         
+        var clock = valObjects.get("clk")
+        
         var region = state.createControlflowRegion("Wait_" + twStatement.time)
         var init = region.createInitialState("init")
         var done = region.createFinalState("done")
+        
+        val clockReference = KExpressionsFactory.eINSTANCE.createValuedObjectReference
+        clockReference.valuedObject = clock
+        
+        val waitExpression = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+            operator = OperatorType.GEQ
+            subExpressions += clockReference
+            subExpressions += KExpressionsFactory.eINSTANCE.createIntValue => [
+                value = twStatement.time
+            ]
+        ] 
+        
         var transition = init.createTransitionTo(done)
-        transition.triggerDelay = twStatement.time
-
-        // Fetch variable second from root SCChart
-        val second = valObjects.get("second")
-
-        transition.trigger = second.reference
-
+        transition.trigger = waitExpression
     }
     
     /**

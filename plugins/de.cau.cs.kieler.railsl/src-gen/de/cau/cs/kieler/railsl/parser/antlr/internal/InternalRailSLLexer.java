@@ -1272,10 +1272,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__65;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:65:7: ( 'IC_JCT_0' )
-            // InternalRailSL.g:65:9: 'IC_JCT_0'
+            // InternalRailSL.g:65:7: ( 'KH_ST_0' )
+            // InternalRailSL.g:65:9: 'KH_ST_0'
             {
-            match("IC_JCT_0"); 
+            match("KH_ST_0"); 
 
 
             }
@@ -1293,10 +1293,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__66;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:66:7: ( 'IC_LN_0' )
-            // InternalRailSL.g:66:9: 'IC_LN_0'
+            // InternalRailSL.g:66:7: ( 'KH_ST_1' )
+            // InternalRailSL.g:66:9: 'KH_ST_1'
             {
-            match("IC_LN_0"); 
+            match("KH_ST_1"); 
 
 
             }
@@ -1314,10 +1314,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__67;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:67:7: ( 'IC_LN_1' )
-            // InternalRailSL.g:67:9: 'IC_LN_1'
+            // InternalRailSL.g:67:7: ( 'KH_ST_2' )
+            // InternalRailSL.g:67:9: 'KH_ST_2'
             {
-            match("IC_LN_1"); 
+            match("KH_ST_2"); 
 
 
             }
@@ -1335,10 +1335,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__68;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:68:7: ( 'IC_LN_2' )
-            // InternalRailSL.g:68:9: 'IC_LN_2'
+            // InternalRailSL.g:68:7: ( 'KH_ST_3' )
+            // InternalRailSL.g:68:9: 'KH_ST_3'
             {
-            match("IC_LN_2"); 
+            match("KH_ST_3"); 
 
 
             }
@@ -1356,10 +1356,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__69;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:69:7: ( 'IC_LN_3' )
-            // InternalRailSL.g:69:9: 'IC_LN_3'
+            // InternalRailSL.g:69:7: ( 'KH_ST_4' )
+            // InternalRailSL.g:69:9: 'KH_ST_4'
             {
-            match("IC_LN_3"); 
+            match("KH_ST_4"); 
 
 
             }
@@ -1377,10 +1377,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__70;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:70:7: ( 'IC_LN_4' )
-            // InternalRailSL.g:70:9: 'IC_LN_4'
+            // InternalRailSL.g:70:7: ( 'KH_ST_5' )
+            // InternalRailSL.g:70:9: 'KH_ST_5'
             {
-            match("IC_LN_4"); 
+            match("KH_ST_5"); 
 
 
             }
@@ -1398,10 +1398,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__71;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:71:7: ( 'IC_LN_5' )
-            // InternalRailSL.g:71:9: 'IC_LN_5'
+            // InternalRailSL.g:71:7: ( 'KH_ST_6' )
+            // InternalRailSL.g:71:9: 'KH_ST_6'
             {
-            match("IC_LN_5"); 
+            match("KH_ST_6"); 
 
 
             }
@@ -1419,10 +1419,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__72;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:72:7: ( 'IC_ST_0' )
-            // InternalRailSL.g:72:9: 'IC_ST_0'
+            // InternalRailSL.g:72:7: ( 'KH_LN_0' )
+            // InternalRailSL.g:72:9: 'KH_LN_0'
             {
-            match("IC_ST_0"); 
+            match("KH_LN_0"); 
 
 
             }
@@ -1440,10 +1440,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__73;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:73:7: ( 'IC_ST_1' )
-            // InternalRailSL.g:73:9: 'IC_ST_1'
+            // InternalRailSL.g:73:7: ( 'KH_LN_1' )
+            // InternalRailSL.g:73:9: 'KH_LN_1'
             {
-            match("IC_ST_1"); 
+            match("KH_LN_1"); 
 
 
             }
@@ -1461,10 +1461,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__74;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:74:7: ( 'IC_ST_2' )
-            // InternalRailSL.g:74:9: 'IC_ST_2'
+            // InternalRailSL.g:74:7: ( 'KH_LN_2' )
+            // InternalRailSL.g:74:9: 'KH_LN_2'
             {
-            match("IC_ST_2"); 
+            match("KH_LN_2"); 
 
 
             }
@@ -1482,10 +1482,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__75;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:75:7: ( 'IC_ST_3' )
-            // InternalRailSL.g:75:9: 'IC_ST_3'
+            // InternalRailSL.g:75:7: ( 'KH_LN_3' )
+            // InternalRailSL.g:75:9: 'KH_LN_3'
             {
-            match("IC_ST_3"); 
+            match("KH_LN_3"); 
 
 
             }
@@ -1503,10 +1503,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__76;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:76:7: ( 'IC_ST_4' )
-            // InternalRailSL.g:76:9: 'IC_ST_4'
+            // InternalRailSL.g:76:7: ( 'KH_LN_4' )
+            // InternalRailSL.g:76:9: 'KH_LN_4'
             {
-            match("IC_ST_4"); 
+            match("KH_LN_4"); 
 
 
             }
@@ -1524,10 +1524,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__77;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:77:7: ( 'IO_LN_0' )
-            // InternalRailSL.g:77:9: 'IO_LN_0'
+            // InternalRailSL.g:77:7: ( 'KH_LN_5' )
+            // InternalRailSL.g:77:9: 'KH_LN_5'
             {
-            match("IO_LN_0"); 
+            match("KH_LN_5"); 
 
 
             }
@@ -1545,10 +1545,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__78;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:78:7: ( 'IO_LN_1' )
-            // InternalRailSL.g:78:9: 'IO_LN_1'
+            // InternalRailSL.g:78:7: ( 'KH_LN_6' )
+            // InternalRailSL.g:78:9: 'KH_LN_6'
             {
-            match("IO_LN_1"); 
+            match("KH_LN_6"); 
 
 
             }
@@ -1566,10 +1566,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__79;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:79:7: ( 'IO_LN_2' )
-            // InternalRailSL.g:79:9: 'IO_LN_2'
+            // InternalRailSL.g:79:7: ( 'KH_LN_7' )
+            // InternalRailSL.g:79:9: 'KH_LN_7'
             {
-            match("IO_LN_2"); 
+            match("KH_LN_7"); 
 
 
             }
@@ -1587,10 +1587,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__80;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:80:7: ( 'KH_LN_0' )
-            // InternalRailSL.g:80:9: 'KH_LN_0'
+            // InternalRailSL.g:80:7: ( 'KH_LN_8' )
+            // InternalRailSL.g:80:9: 'KH_LN_8'
             {
-            match("KH_LN_0"); 
+            match("KH_LN_8"); 
 
 
             }
@@ -1608,10 +1608,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__81;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:81:7: ( 'KH_LN_1' )
-            // InternalRailSL.g:81:9: 'KH_LN_1'
+            // InternalRailSL.g:81:7: ( 'KIO_LN_0' )
+            // InternalRailSL.g:81:9: 'KIO_LN_0'
             {
-            match("KH_LN_1"); 
+            match("KIO_LN_0"); 
 
 
             }
@@ -1629,10 +1629,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__82;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:82:7: ( 'KH_LN_2' )
-            // InternalRailSL.g:82:9: 'KH_LN_2'
+            // InternalRailSL.g:82:7: ( 'KIO_LN_1' )
+            // InternalRailSL.g:82:9: 'KIO_LN_1'
             {
-            match("KH_LN_2"); 
+            match("KIO_LN_1"); 
 
 
             }
@@ -1650,10 +1650,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__83;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:83:7: ( 'KH_LN_3' )
-            // InternalRailSL.g:83:9: 'KH_LN_3'
+            // InternalRailSL.g:83:7: ( 'OC_ST_0' )
+            // InternalRailSL.g:83:9: 'OC_ST_0'
             {
-            match("KH_LN_3"); 
+            match("OC_ST_0"); 
 
 
             }
@@ -1671,10 +1671,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__84;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:84:7: ( 'KH_LN_4' )
-            // InternalRailSL.g:84:9: 'KH_LN_4'
+            // InternalRailSL.g:84:7: ( 'OC_ST_1' )
+            // InternalRailSL.g:84:9: 'OC_ST_1'
             {
-            match("KH_LN_4"); 
+            match("OC_ST_1"); 
 
 
             }
@@ -1692,10 +1692,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__85;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:85:7: ( 'KH_LN_5' )
-            // InternalRailSL.g:85:9: 'KH_LN_5'
+            // InternalRailSL.g:85:7: ( 'OC_ST_2' )
+            // InternalRailSL.g:85:9: 'OC_ST_2'
             {
-            match("KH_LN_5"); 
+            match("OC_ST_2"); 
 
 
             }
@@ -1713,10 +1713,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__86;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:86:7: ( 'KH_LN_6' )
-            // InternalRailSL.g:86:9: 'KH_LN_6'
+            // InternalRailSL.g:86:7: ( 'OC_ST_3' )
+            // InternalRailSL.g:86:9: 'OC_ST_3'
             {
-            match("KH_LN_6"); 
+            match("OC_ST_3"); 
 
 
             }
@@ -1734,10 +1734,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__87;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:87:7: ( 'KH_LN_7' )
-            // InternalRailSL.g:87:9: 'KH_LN_7'
+            // InternalRailSL.g:87:7: ( 'OC_ST_4' )
+            // InternalRailSL.g:87:9: 'OC_ST_4'
             {
-            match("KH_LN_7"); 
+            match("OC_ST_4"); 
 
 
             }
@@ -1755,10 +1755,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__88;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:88:7: ( 'KH_LN_8' )
-            // InternalRailSL.g:88:9: 'KH_LN_8'
+            // InternalRailSL.g:88:7: ( 'OC_LN_0' )
+            // InternalRailSL.g:88:9: 'OC_LN_0'
             {
-            match("KH_LN_8"); 
+            match("OC_LN_0"); 
 
 
             }
@@ -1776,10 +1776,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__89;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:89:7: ( 'KH_ST_0' )
-            // InternalRailSL.g:89:9: 'KH_ST_0'
+            // InternalRailSL.g:89:7: ( 'OC_LN_1' )
+            // InternalRailSL.g:89:9: 'OC_LN_1'
             {
-            match("KH_ST_0"); 
+            match("OC_LN_1"); 
 
 
             }
@@ -1797,10 +1797,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__90;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:90:7: ( 'KH_ST_1' )
-            // InternalRailSL.g:90:9: 'KH_ST_1'
+            // InternalRailSL.g:90:7: ( 'OC_LN_2' )
+            // InternalRailSL.g:90:9: 'OC_LN_2'
             {
-            match("KH_ST_1"); 
+            match("OC_LN_2"); 
 
 
             }
@@ -1818,10 +1818,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__91;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:91:7: ( 'KH_ST_2' )
-            // InternalRailSL.g:91:9: 'KH_ST_2'
+            // InternalRailSL.g:91:7: ( 'OC_LN_3' )
+            // InternalRailSL.g:91:9: 'OC_LN_3'
             {
-            match("KH_ST_2"); 
+            match("OC_LN_3"); 
 
 
             }
@@ -1839,10 +1839,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__92;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:92:7: ( 'KH_ST_3' )
-            // InternalRailSL.g:92:9: 'KH_ST_3'
+            // InternalRailSL.g:92:7: ( 'OC_LN_4' )
+            // InternalRailSL.g:92:9: 'OC_LN_4'
             {
-            match("KH_ST_3"); 
+            match("OC_LN_4"); 
 
 
             }
@@ -1860,10 +1860,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__93;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:93:7: ( 'KH_ST_4' )
-            // InternalRailSL.g:93:9: 'KH_ST_4'
+            // InternalRailSL.g:93:7: ( 'OC_LN_5' )
+            // InternalRailSL.g:93:9: 'OC_LN_5'
             {
-            match("KH_ST_4"); 
+            match("OC_LN_5"); 
 
 
             }
@@ -1881,10 +1881,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__94;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:94:7: ( 'KH_ST_5' )
-            // InternalRailSL.g:94:9: 'KH_ST_5'
+            // InternalRailSL.g:94:7: ( 'OC_JCT_0' )
+            // InternalRailSL.g:94:9: 'OC_JCT_0'
             {
-            match("KH_ST_5"); 
+            match("OC_JCT_0"); 
 
 
             }
@@ -1902,10 +1902,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__95;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:95:7: ( 'KH_ST_6' )
-            // InternalRailSL.g:95:9: 'KH_ST_6'
+            // InternalRailSL.g:95:7: ( 'IC_JCT_0' )
+            // InternalRailSL.g:95:9: 'IC_JCT_0'
             {
-            match("KH_ST_6"); 
+            match("IC_JCT_0"); 
 
 
             }
@@ -1923,10 +1923,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__96;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:96:7: ( 'KIO_LN_0' )
-            // InternalRailSL.g:96:9: 'KIO_LN_0'
+            // InternalRailSL.g:96:7: ( 'IC_LN_0' )
+            // InternalRailSL.g:96:9: 'IC_LN_0'
             {
-            match("KIO_LN_0"); 
+            match("IC_LN_0"); 
 
 
             }
@@ -1944,10 +1944,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__97;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:97:7: ( 'KIO_LN_1' )
-            // InternalRailSL.g:97:9: 'KIO_LN_1'
+            // InternalRailSL.g:97:7: ( 'IC_LN_1' )
+            // InternalRailSL.g:97:9: 'IC_LN_1'
             {
-            match("KIO_LN_1"); 
+            match("IC_LN_1"); 
 
 
             }
@@ -1965,10 +1965,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__98;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:98:7: ( 'OC_JCT_0' )
-            // InternalRailSL.g:98:9: 'OC_JCT_0'
+            // InternalRailSL.g:98:7: ( 'IC_LN_2' )
+            // InternalRailSL.g:98:9: 'IC_LN_2'
             {
-            match("OC_JCT_0"); 
+            match("IC_LN_2"); 
 
 
             }
@@ -1986,10 +1986,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__99;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:99:7: ( 'OC_LN_0' )
-            // InternalRailSL.g:99:9: 'OC_LN_0'
+            // InternalRailSL.g:99:7: ( 'IC_LN_3' )
+            // InternalRailSL.g:99:9: 'IC_LN_3'
             {
-            match("OC_LN_0"); 
+            match("IC_LN_3"); 
 
 
             }
@@ -2007,10 +2007,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__100;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:100:8: ( 'OC_LN_1' )
-            // InternalRailSL.g:100:10: 'OC_LN_1'
+            // InternalRailSL.g:100:8: ( 'IC_LN_4' )
+            // InternalRailSL.g:100:10: 'IC_LN_4'
             {
-            match("OC_LN_1"); 
+            match("IC_LN_4"); 
 
 
             }
@@ -2028,10 +2028,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__101;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:101:8: ( 'OC_LN_2' )
-            // InternalRailSL.g:101:10: 'OC_LN_2'
+            // InternalRailSL.g:101:8: ( 'IC_LN_5' )
+            // InternalRailSL.g:101:10: 'IC_LN_5'
             {
-            match("OC_LN_2"); 
+            match("IC_LN_5"); 
 
 
             }
@@ -2049,10 +2049,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__102;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:102:8: ( 'OC_LN_3' )
-            // InternalRailSL.g:102:10: 'OC_LN_3'
+            // InternalRailSL.g:102:8: ( 'IC_ST_0' )
+            // InternalRailSL.g:102:10: 'IC_ST_0'
             {
-            match("OC_LN_3"); 
+            match("IC_ST_0"); 
 
 
             }
@@ -2070,10 +2070,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__103;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:103:8: ( 'OC_LN_4' )
-            // InternalRailSL.g:103:10: 'OC_LN_4'
+            // InternalRailSL.g:103:8: ( 'IC_ST_1' )
+            // InternalRailSL.g:103:10: 'IC_ST_1'
             {
-            match("OC_LN_4"); 
+            match("IC_ST_1"); 
 
 
             }
@@ -2091,10 +2091,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__104;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:104:8: ( 'OC_LN_5' )
-            // InternalRailSL.g:104:10: 'OC_LN_5'
+            // InternalRailSL.g:104:8: ( 'IC_ST_2' )
+            // InternalRailSL.g:104:10: 'IC_ST_2'
             {
-            match("OC_LN_5"); 
+            match("IC_ST_2"); 
 
 
             }
@@ -2112,10 +2112,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__105;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:105:8: ( 'OC_ST_0' )
-            // InternalRailSL.g:105:10: 'OC_ST_0'
+            // InternalRailSL.g:105:8: ( 'IC_ST_3' )
+            // InternalRailSL.g:105:10: 'IC_ST_3'
             {
-            match("OC_ST_0"); 
+            match("IC_ST_3"); 
 
 
             }
@@ -2133,10 +2133,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__106;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:106:8: ( 'OC_ST_1' )
-            // InternalRailSL.g:106:10: 'OC_ST_1'
+            // InternalRailSL.g:106:8: ( 'IC_ST_4' )
+            // InternalRailSL.g:106:10: 'IC_ST_4'
             {
-            match("OC_ST_1"); 
+            match("IC_ST_4"); 
 
 
             }
@@ -2154,10 +2154,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__107;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:107:8: ( 'OC_ST_2' )
-            // InternalRailSL.g:107:10: 'OC_ST_2'
+            // InternalRailSL.g:107:8: ( 'IO_LN_0' )
+            // InternalRailSL.g:107:10: 'IO_LN_0'
             {
-            match("OC_ST_2"); 
+            match("IO_LN_0"); 
 
 
             }
@@ -2175,10 +2175,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__108;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:108:8: ( 'OC_ST_3' )
-            // InternalRailSL.g:108:10: 'OC_ST_3'
+            // InternalRailSL.g:108:8: ( 'IO_LN_1' )
+            // InternalRailSL.g:108:10: 'IO_LN_1'
             {
-            match("OC_ST_3"); 
+            match("IO_LN_1"); 
 
 
             }
@@ -2196,10 +2196,10 @@ public class InternalRailSLLexer extends Lexer {
         try {
             int _type = T__109;
             int _channel = DEFAULT_TOKEN_CHANNEL;
-            // InternalRailSL.g:109:8: ( 'OC_ST_4' )
-            // InternalRailSL.g:109:10: 'OC_ST_4'
+            // InternalRailSL.g:109:8: ( 'IO_LN_2' )
+            // InternalRailSL.g:109:10: 'IO_LN_2'
             {
-            match("OC_ST_4"); 
+            match("IO_LN_2"); 
 
 
             }
@@ -3549,15 +3549,15 @@ public class InternalRailSLLexer extends Lexer {
 
     protected DFA12 dfa12 = new DFA12(this);
     static final String DFA12_eotS =
-        "\1\uffff\2\52\2\uffff\1\52\1\uffff\31\52\1\47\2\uffff\3\47\2\uffff\2\52\1\uffff\3\52\2\uffff\1\52\1\151\1\52\1\uffff\14\52\1\173\1\52\1\175\5\52\1\u0083\2\52\1\u0086\1\u0087\1\u0088\15\52\5\uffff\1\52\1\u0098\3\52\1\u009c\3\52\1\uffff\1\52\1\u00a1\1\u00a2\7\52\1\u00aa\5\52\1\u00b0\1\uffff\1\52\1\uffff\5\52\1\uffff\2\52\3\uffff\4\52\1\u00bf\1\u00c0\11\52\1\uffff\1\52\1\u00ce\1\52\1\uffff\1\52\1\u00d1\1\52\1\u00d3\2\uffff\4\52\1\u00d8\1\u00d9\1\u00da\1\uffff\1\52\1\u00dc\3\52\1\uffff\1\u00e0\1\u00e1\1\52\1\u00e3\7\52\1\u00eb\1\u00ec\1\u00ed\2\uffff\1\u00ee\1\52\1\u00f0\10\52\1\u00f9\1\u00fa\1\uffff\2\52\1\uffff\1\u00fd\1\uffff\1\52\1\u0100\1\u0101\1\52\3\uffff\1\u0103\1\uffff\2\52\1\u0106\2\uffff\1\u0107\1\uffff\7\52\4\uffff\1\u010f\1\uffff\4\52\1\u0114\3\52\2\uffff\1\52\1\u011a\1\uffff\2\52\2\uffff\1\52\1\uffff\2\52\2\uffff\1\u0120\1\u0121\5\52\1\uffff\4\52\1\uffff\4\52\1\u0153\1\uffff\1\u0154\1\u0155\1\52\1\u0157\1\52\2\uffff\1\52\1\u015a\1\u015b\1\u015c\1\u015d\1\u015e\1\u015f\1\u0160\1\u0161\1\u0162\1\u0163\1\u0164\1\u0165\1\u0166\1\u0167\2\52\1\u016a\1\u016b\1\u016c\1\u016d\1\u016e\1\u016f\1\u0170\1\u0171\1\u0172\1\u0173\1\u0174\1\u0175\1\u0176\1\u0177\1\u0178\1\u0179\1\u017a\1\u017b\1\u017c\1\u017d\1\u017e\1\u017f\1\u0180\1\u0181\1\u0182\1\u0183\1\u0184\1\u0185\1\u0186\1\u0187\1\52\1\u018a\3\uffff\1\u018b\1\uffff\1\u018c\1\u018d\16\uffff\1\u018e\1\u018f\36\uffff\1\u0190\1\u0191\10\uffff";
+        "\1\uffff\2\52\2\uffff\1\52\1\uffff\31\52\1\47\2\uffff\3\47\2\uffff\2\52\1\uffff\3\52\2\uffff\1\52\1\151\1\52\1\uffff\14\52\1\173\1\52\1\175\5\52\1\u0083\2\52\1\u0086\1\u0087\1\u0088\15\52\5\uffff\1\52\1\u0098\3\52\1\u009c\3\52\1\uffff\1\52\1\u00a1\1\u00a2\7\52\1\u00aa\5\52\1\u00b0\1\uffff\1\52\1\uffff\5\52\1\uffff\2\52\3\uffff\4\52\1\u00bf\1\u00c0\11\52\1\uffff\1\52\1\u00ce\1\52\1\uffff\1\52\1\u00d1\1\52\1\u00d3\2\uffff\4\52\1\u00d8\1\u00d9\1\u00da\1\uffff\1\52\1\u00dc\3\52\1\uffff\1\u00e0\1\u00e1\1\52\1\u00e3\7\52\1\u00eb\1\u00ec\1\u00ed\2\uffff\1\u00ee\1\52\1\u00f0\10\52\1\u00f9\1\u00fa\1\uffff\2\52\1\uffff\1\u00fd\1\uffff\1\52\1\u0100\1\u0101\1\52\3\uffff\1\u0103\1\uffff\2\52\1\u0106\2\uffff\1\u0107\1\uffff\7\52\4\uffff\1\u010f\1\uffff\4\52\1\u0114\3\52\2\uffff\1\52\1\u011a\1\uffff\2\52\2\uffff\1\52\1\uffff\2\52\2\uffff\1\u0120\1\u0121\5\52\1\uffff\4\52\1\uffff\4\52\1\u0153\1\uffff\1\u0154\1\u0155\1\52\1\u0157\1\52\2\uffff\1\52\1\u015a\1\u015b\1\u015c\1\u015d\1\u015e\1\u015f\1\u0160\1\u0161\1\u0162\1\u0163\1\u0164\1\u0165\1\u0166\1\u0167\1\52\1\u0169\1\u016a\1\u016b\1\u016c\1\u016d\1\u016e\1\u016f\1\u0170\1\u0171\1\u0172\1\u0173\1\52\1\u0175\1\u0176\1\u0177\1\u0178\1\u0179\1\u017a\1\u017b\1\u017c\1\u017d\1\u017e\1\u017f\1\u0180\1\u0181\1\u0182\1\u0183\1\u0184\1\u0185\1\u0186\1\u0187\1\52\1\u018a\3\uffff\1\u018b\1\uffff\1\u018c\1\u018d\16\uffff\1\u018e\13\uffff\1\u018f\23\uffff\1\u0190\1\u0191\10\uffff";
     static final String DFA12_eofS =
         "\u0192\uffff";
     static final String DFA12_minS =
-        "\1\0\2\145\2\uffff\1\157\1\uffff\1\156\1\145\3\141\1\151\1\154\1\146\1\165\1\151\2\162\1\103\1\146\1\157\1\141\2\157\2\156\1\157\1\145\1\103\1\154\1\110\1\101\2\uffff\2\0\1\52\2\uffff\1\141\1\164\1\uffff\1\141\1\143\1\157\2\uffff\1\141\1\60\1\162\1\uffff\1\144\1\141\1\151\1\162\2\151\2\162\1\154\1\156\2\157\1\60\1\145\1\60\1\162\1\147\1\157\2\141\1\60\2\137\3\60\1\162\2\151\2\144\1\157\1\141\1\145\2\137\1\157\1\137\1\117\5\uffff\1\162\1\60\1\162\1\160\1\141\1\60\1\157\1\167\1\143\1\uffff\1\156\2\60\1\145\1\143\1\156\1\141\1\163\2\164\1\60\1\163\1\154\1\164\2\163\1\60\1\uffff\1\156\1\uffff\1\156\1\150\1\160\2\156\1\uffff\1\112\1\114\3\uffff\1\141\1\163\2\156\2\60\1\160\1\143\1\156\1\112\1\114\1\163\1\114\1\137\1\164\1\uffff\1\164\1\60\1\151\1\uffff\1\156\1\60\1\153\1\60\2\uffff\1\162\1\150\1\164\1\154\3\60\1\uffff\1\164\1\60\1\141\1\163\1\145\1\uffff\2\60\1\164\1\60\2\143\1\103\1\116\1\124\1\116\1\154\3\60\2\uffff\1\60\1\150\1\60\1\103\1\116\1\124\1\116\1\145\1\116\1\124\1\114\2\60\1\uffff\1\147\1\144\1\uffff\1\60\1\uffff\1\163\2\60\1\154\3\uffff\1\60\1\uffff\1\143\1\151\1\60\2\uffff\1\60\1\uffff\2\150\1\124\3\137\1\154\4\uffff\1\60\1\uffff\1\124\3\137\1\60\2\137\1\116\2\uffff\1\150\1\60\1\uffff\1\145\1\144\2\uffff\1\145\1\uffff\1\164\1\156\2\uffff\2\60\1\137\3\60\1\145\1\uffff\1\137\3\60\1\uffff\2\60\1\137\1\164\1\60\1\uffff\2\60\1\154\1\60\1\147\2\uffff\17\60\1\154\41\60\3\uffff\1\60\1\uffff\2\60\16\uffff\2\60\36\uffff\2\60\10\uffff";
+        "\1\0\2\145\2\uffff\1\157\1\uffff\1\156\1\145\3\141\1\151\1\154\1\146\1\165\1\151\2\162\1\103\1\146\1\157\1\141\2\157\2\156\1\157\1\145\1\103\1\154\1\110\1\101\2\uffff\2\0\1\52\2\uffff\1\141\1\164\1\uffff\1\141\1\143\1\157\2\uffff\1\141\1\60\1\162\1\uffff\1\144\1\141\1\151\1\162\2\151\2\162\1\154\1\156\2\157\1\60\1\145\1\60\1\162\1\147\1\157\2\141\1\60\2\137\3\60\1\162\2\151\2\144\1\157\1\141\1\145\2\137\1\157\1\137\1\117\5\uffff\1\162\1\60\1\162\1\160\1\141\1\60\1\157\1\167\1\143\1\uffff\1\156\2\60\1\145\1\143\1\156\1\141\1\163\2\164\1\60\1\163\1\154\1\164\2\163\1\60\1\uffff\1\156\1\uffff\1\156\1\150\1\160\2\156\1\uffff\1\112\1\114\3\uffff\1\141\1\163\2\156\2\60\1\160\1\143\1\156\1\112\1\114\1\163\1\114\1\137\1\164\1\uffff\1\164\1\60\1\151\1\uffff\1\156\1\60\1\153\1\60\2\uffff\1\162\1\150\1\164\1\154\3\60\1\uffff\1\164\1\60\1\141\1\163\1\145\1\uffff\2\60\1\164\1\60\2\143\1\103\1\116\1\124\1\116\1\154\3\60\2\uffff\1\60\1\150\1\60\1\124\1\116\1\103\1\116\1\145\1\124\1\116\1\114\2\60\1\uffff\1\147\1\144\1\uffff\1\60\1\uffff\1\163\2\60\1\154\3\uffff\1\60\1\uffff\1\143\1\151\1\60\2\uffff\1\60\1\uffff\2\150\1\124\3\137\1\154\4\uffff\1\60\1\uffff\2\137\1\124\1\137\1\60\2\137\1\116\2\uffff\1\150\1\60\1\uffff\1\145\1\144\2\uffff\1\145\1\uffff\1\164\1\156\2\uffff\2\60\1\137\3\60\1\145\1\uffff\2\60\1\137\1\60\1\uffff\2\60\1\137\1\164\1\60\1\uffff\2\60\1\154\1\60\1\147\2\uffff\17\60\1\154\41\60\3\uffff\1\60\1\uffff\2\60\16\uffff\1\60\13\uffff\1\60\23\uffff\2\60\10\uffff";
     static final String DFA12_maxS =
-        "\1\uffff\2\164\2\uffff\1\165\1\uffff\1\156\1\145\1\157\2\141\1\165\1\162\1\160\1\165\1\157\2\162\1\146\1\163\1\157\1\141\2\157\2\156\1\157\1\145\1\160\1\154\1\111\1\172\2\uffff\2\uffff\1\57\2\uffff\1\141\1\164\1\uffff\1\162\1\164\1\157\2\uffff\1\141\1\172\1\162\1\uffff\1\171\1\166\1\151\1\163\2\151\2\162\1\154\1\156\2\157\1\172\1\145\1\172\1\162\1\147\1\157\2\141\1\172\2\137\3\172\1\163\2\151\2\144\1\157\1\141\1\145\2\137\1\157\1\137\1\117\5\uffff\1\162\1\172\1\162\1\160\1\141\1\172\1\157\1\167\1\143\1\uffff\1\156\2\172\1\145\1\143\1\156\1\141\1\163\2\164\1\172\1\163\1\154\1\164\2\163\1\172\1\uffff\1\156\1\uffff\1\156\1\150\1\160\2\156\1\uffff\1\123\1\114\3\uffff\1\141\1\163\2\156\2\172\1\160\1\143\1\156\1\123\1\114\1\163\1\123\1\137\1\164\1\uffff\1\164\1\172\1\151\1\uffff\1\156\1\172\1\153\1\172\2\uffff\1\162\1\150\1\164\1\154\3\172\1\uffff\1\164\1\172\1\141\1\163\1\145\1\uffff\2\172\1\164\1\172\2\143\1\103\1\116\1\124\1\116\1\154\3\172\2\uffff\1\172\1\150\1\172\1\103\1\116\1\124\1\116\1\145\1\116\1\124\1\114\2\172\1\uffff\1\147\1\144\1\uffff\1\172\1\uffff\1\163\2\172\1\154\3\uffff\1\172\1\uffff\1\143\1\151\1\172\2\uffff\1\172\1\uffff\2\150\1\124\3\137\1\154\4\uffff\1\172\1\uffff\1\124\3\137\1\172\2\137\1\116\2\uffff\1\150\1\172\1\uffff\1\145\1\144\2\uffff\1\145\1\uffff\1\164\1\156\2\uffff\2\172\1\137\1\65\1\64\1\62\1\145\1\uffff\1\137\1\65\1\64\1\62\1\uffff\1\70\1\66\1\137\1\164\1\172\1\uffff\2\172\1\154\1\172\1\147\2\uffff\1\60\16\172\1\154\1\60\36\172\1\61\1\172\3\uffff\1\172\1\uffff\2\172\16\uffff\2\172\36\uffff\2\172\10\uffff";
+        "\1\uffff\2\164\2\uffff\1\165\1\uffff\1\156\1\145\1\157\2\141\1\165\1\162\1\160\1\165\1\157\2\162\1\146\1\163\1\157\1\141\2\157\2\156\1\157\1\145\1\160\1\154\1\111\1\172\2\uffff\2\uffff\1\57\2\uffff\1\141\1\164\1\uffff\1\162\1\164\1\157\2\uffff\1\141\1\172\1\162\1\uffff\1\171\1\166\1\151\1\163\2\151\2\162\1\154\1\156\2\157\1\172\1\145\1\172\1\162\1\147\1\157\2\141\1\172\2\137\3\172\1\163\2\151\2\144\1\157\1\141\1\145\2\137\1\157\1\137\1\117\5\uffff\1\162\1\172\1\162\1\160\1\141\1\172\1\157\1\167\1\143\1\uffff\1\156\2\172\1\145\1\143\1\156\1\141\1\163\2\164\1\172\1\163\1\154\1\164\2\163\1\172\1\uffff\1\156\1\uffff\1\156\1\150\1\160\2\156\1\uffff\1\123\1\114\3\uffff\1\141\1\163\2\156\2\172\1\160\1\143\1\156\1\123\1\114\1\163\1\123\1\137\1\164\1\uffff\1\164\1\172\1\151\1\uffff\1\156\1\172\1\153\1\172\2\uffff\1\162\1\150\1\164\1\154\3\172\1\uffff\1\164\1\172\1\141\1\163\1\145\1\uffff\2\172\1\164\1\172\2\143\1\103\1\116\1\124\1\116\1\154\3\172\2\uffff\1\172\1\150\1\172\1\124\1\116\1\103\1\116\1\145\1\124\1\116\1\114\2\172\1\uffff\1\147\1\144\1\uffff\1\172\1\uffff\1\163\2\172\1\154\3\uffff\1\172\1\uffff\1\143\1\151\1\172\2\uffff\1\172\1\uffff\2\150\1\124\3\137\1\154\4\uffff\1\172\1\uffff\2\137\1\124\1\137\1\172\2\137\1\116\2\uffff\1\150\1\172\1\uffff\1\145\1\144\2\uffff\1\145\1\uffff\1\164\1\156\2\uffff\2\172\1\137\1\65\1\64\1\62\1\145\1\uffff\1\64\1\65\1\137\1\62\1\uffff\1\66\1\70\1\137\1\164\1\172\1\uffff\2\172\1\154\1\172\1\147\2\uffff\1\60\16\172\1\154\13\172\1\60\23\172\1\61\1\172\3\uffff\1\172\1\uffff\2\172\16\uffff\1\172\13\uffff\1\172\23\uffff\2\172\10\uffff";
     static final String DFA12_acceptS =
-        "\3\uffff\1\3\1\4\1\uffff\1\10\32\uffff\1\147\1\150\3\uffff\1\154\1\155\2\uffff\1\147\3\uffff\1\3\1\4\3\uffff\1\10\47\uffff\1\150\1\151\1\152\1\153\1\154\11\uffff\1\12\21\uffff\1\23\1\uffff\1\65\5\uffff\1\33\2\uffff\1\34\1\35\1\40\17\uffff\1\5\3\uffff\1\6\4\uffff\1\11\1\32\7\uffff\1\17\5\uffff\1\66\16\uffff\1\45\1\46\15\uffff\1\51\2\uffff\1\53\1\uffff\1\26\4\uffff\1\60\1\15\1\16\1\uffff\1\52\3\uffff\1\62\1\25\1\uffff\1\50\7\uffff\1\57\1\43\1\44\1\47\1\uffff\1\61\10\uffff\1\1\1\2\2\uffff\1\7\2\uffff\1\56\1\14\1\uffff\1\37\2\uffff\1\64\1\27\7\uffff\1\55\4\uffff\1\63\5\uffff\1\21\5\uffff\1\30\1\31\61\uffff\1\20\1\13\1\36\1\uffff\1\22\2\uffff\1\70\1\71\1\72\1\73\1\74\1\75\1\76\1\77\1\100\1\101\1\102\1\103\1\104\1\105\2\uffff\1\131\1\132\1\133\1\134\1\135\1\136\1\137\1\140\1\141\1\142\1\143\1\144\1\145\1\146\1\106\1\107\1\110\1\111\1\112\1\113\1\114\1\115\1\116\1\117\1\120\1\121\1\122\1\123\1\124\1\125\2\uffff\1\54\1\42\1\24\1\67\1\41\1\130\1\126\1\127";
+        "\3\uffff\1\3\1\4\1\uffff\1\10\32\uffff\1\147\1\150\3\uffff\1\154\1\155\2\uffff\1\147\3\uffff\1\3\1\4\3\uffff\1\10\47\uffff\1\150\1\151\1\152\1\153\1\154\11\uffff\1\12\21\uffff\1\23\1\uffff\1\65\5\uffff\1\33\2\uffff\1\34\1\35\1\40\17\uffff\1\5\3\uffff\1\6\4\uffff\1\11\1\32\7\uffff\1\17\5\uffff\1\66\16\uffff\1\45\1\46\15\uffff\1\51\2\uffff\1\53\1\uffff\1\26\4\uffff\1\60\1\15\1\16\1\uffff\1\52\3\uffff\1\62\1\25\1\uffff\1\50\7\uffff\1\57\1\43\1\44\1\47\1\uffff\1\61\10\uffff\1\1\1\2\2\uffff\1\7\2\uffff\1\56\1\14\1\uffff\1\37\2\uffff\1\64\1\27\7\uffff\1\55\4\uffff\1\63\5\uffff\1\21\5\uffff\1\30\1\31\61\uffff\1\20\1\13\1\36\1\uffff\1\22\2\uffff\1\126\1\127\1\130\1\131\1\132\1\133\1\134\1\135\1\136\1\137\1\140\1\141\1\142\1\143\1\uffff\1\111\1\112\1\113\1\114\1\115\1\116\1\117\1\120\1\121\1\122\1\123\1\uffff\1\144\1\145\1\146\1\67\1\70\1\71\1\72\1\73\1\74\1\75\1\76\1\77\1\100\1\101\1\102\1\103\1\104\1\105\1\106\2\uffff\1\54\1\42\1\24\1\125\1\41\1\124\1\107\1\110";
     static final String DFA12_specialS =
         "\1\1\42\uffff\1\0\1\2\u016d\uffff}>";
     static final String[] DFA12_transitionS = {
@@ -3707,10 +3707,10 @@ public class InternalRailSLLexer extends Lexer {
             "\1\u00c1",
             "\1\u00c2",
             "\1\u00c3",
-            "\1\u00c4\1\uffff\1\u00c5\6\uffff\1\u00c6",
+            "\1\u00c6\1\uffff\1\u00c5\6\uffff\1\u00c4",
             "\1\u00c7",
             "\1\u00c8",
-            "\1\u00c9\6\uffff\1\u00ca",
+            "\1\u00ca\6\uffff\1\u00c9",
             "\1\u00cb",
             "\1\u00cc",
             "",
@@ -3833,13 +3833,13 @@ public class InternalRailSLLexer extends Lexer {
             "\1\u012e\1\u012f\1\u0130",
             "\1\u0131",
             "",
-            "\1\u0132",
-            "\1\u0133\1\u0134\1\u0135\1\u0136\1\u0137\1\u0138",
-            "\1\u0139\1\u013a\1\u013b\1\u013c\1\u013d",
+            "\1\u0132\1\u0133\1\u0134\1\u0135\1\u0136",
+            "\1\u0137\1\u0138\1\u0139\1\u013a\1\u013b\1\u013c",
+            "\1\u013d",
             "\1\u013e\1\u013f\1\u0140",
             "",
-            "\1\u0141\1\u0142\1\u0143\1\u0144\1\u0145\1\u0146\1\u0147\1\u0148\1\u0149",
-            "\1\u014a\1\u014b\1\u014c\1\u014d\1\u014e\1\u014f\1\u0150",
+            "\1\u0141\1\u0142\1\u0143\1\u0144\1\u0145\1\u0146\1\u0147",
+            "\1\u0148\1\u0149\1\u014a\1\u014b\1\u014c\1\u014d\1\u014e\1\u014f\1\u0150",
             "\1\u0151",
             "\1\u0152",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
@@ -3867,7 +3867,6 @@ public class InternalRailSLLexer extends Lexer {
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
             "\1\u0168",
-            "\1\u0169",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
@@ -3879,6 +3878,7 @@ public class InternalRailSLLexer extends Lexer {
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
+            "\1\u0174",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
@@ -3922,18 +3922,18 @@ public class InternalRailSLLexer extends Lexer {
             "",
             "",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
             "\12\52\7\uffff\32\52\4\uffff\1\52\1\uffff\32\52",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
             "",
             "",
             "",

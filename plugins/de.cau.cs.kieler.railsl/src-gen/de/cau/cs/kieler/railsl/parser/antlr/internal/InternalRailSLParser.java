@@ -22,7 +22,7 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalRailSLParser extends AbstractInternalAntlrParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'Start'", "'start'", "':'", "'.'", "'Set'", "'set'", "'track'", "','", "'and'", "'to'", "'reverse'", "'point'", "'Wait'", "'wait'", "'for'", "'seconds'", "'second'", "'contact'", "'of'", "'crossing'", "'Turn'", "'turn'", "'light'", "'Branch'", "'branch'", "'any'", "'If'", "'if'", "'is'", "'reached'", "'first'", "'do'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'End'", "'end'", "'Loop'", "'loop'", "'stop'", "'full'", "'slow'", "'straight'", "'Reach'", "'reach'", "'Pass'", "'pass'", "'Open'", "'open'", "'Close'", "'close'", "'on'", "'off'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_JCT_0'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'Start'", "'start'", "':'", "'.'", "'Set'", "'set'", "'track'", "','", "'and'", "'to'", "'reverse'", "'point'", "'Wait'", "'wait'", "'for'", "'seconds'", "'second'", "'contact'", "'of'", "'crossing'", "'Turn'", "'turn'", "'light'", "'Branch'", "'branch'", "'any'", "'If'", "'if'", "'is'", "'reached'", "'first'", "'do'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'End'", "'end'", "'Loop'", "'loop'", "'stop'", "'full'", "'slow'", "'straight'", "'Reach'", "'reach'", "'Pass'", "'pass'", "'Open'", "'open'", "'Close'", "'close'", "'on'", "'off'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_JCT_0'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'"
     };
     public static final int T__50=50;
     public static final int T__59=59;
@@ -4309,7 +4309,7 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleRailSegment"
-    // InternalRailSL.g:1478:1: ruleRailSegment returns [Enumerator current=null] : ( (enumLiteral_0= 'IC_JCT_0' ) | (enumLiteral_1= 'IC_LN_0' ) | (enumLiteral_2= 'IC_LN_1' ) | (enumLiteral_3= 'IC_LN_2' ) | (enumLiteral_4= 'IC_LN_3' ) | (enumLiteral_5= 'IC_LN_4' ) | (enumLiteral_6= 'IC_LN_5' ) | (enumLiteral_7= 'IC_ST_0' ) | (enumLiteral_8= 'IC_ST_1' ) | (enumLiteral_9= 'IC_ST_2' ) | (enumLiteral_10= 'IC_ST_3' ) | (enumLiteral_11= 'IC_ST_4' ) | (enumLiteral_12= 'IO_LN_0' ) | (enumLiteral_13= 'IO_LN_1' ) | (enumLiteral_14= 'IO_LN_2' ) | (enumLiteral_15= 'KH_LN_0' ) | (enumLiteral_16= 'KH_LN_1' ) | (enumLiteral_17= 'KH_LN_2' ) | (enumLiteral_18= 'KH_LN_3' ) | (enumLiteral_19= 'KH_LN_4' ) | (enumLiteral_20= 'KH_LN_5' ) | (enumLiteral_21= 'KH_LN_6' ) | (enumLiteral_22= 'KH_LN_7' ) | (enumLiteral_23= 'KH_LN_8' ) | (enumLiteral_24= 'KH_ST_0' ) | (enumLiteral_25= 'KH_ST_1' ) | (enumLiteral_26= 'KH_ST_2' ) | (enumLiteral_27= 'KH_ST_3' ) | (enumLiteral_28= 'KH_ST_4' ) | (enumLiteral_29= 'KH_ST_5' ) | (enumLiteral_30= 'KH_ST_6' ) | (enumLiteral_31= 'KIO_LN_0' ) | (enumLiteral_32= 'KIO_LN_1' ) | (enumLiteral_33= 'OC_JCT_0' ) | (enumLiteral_34= 'OC_LN_0' ) | (enumLiteral_35= 'OC_LN_1' ) | (enumLiteral_36= 'OC_LN_2' ) | (enumLiteral_37= 'OC_LN_3' ) | (enumLiteral_38= 'OC_LN_4' ) | (enumLiteral_39= 'OC_LN_5' ) | (enumLiteral_40= 'OC_ST_0' ) | (enumLiteral_41= 'OC_ST_1' ) | (enumLiteral_42= 'OC_ST_2' ) | (enumLiteral_43= 'OC_ST_3' ) | (enumLiteral_44= 'OC_ST_4' ) | (enumLiteral_45= 'OI_LN_0' ) | (enumLiteral_46= 'OI_LN_1' ) | (enumLiteral_47= 'OI_LN_2' ) ) ;
+    // InternalRailSL.g:1478:1: ruleRailSegment returns [Enumerator current=null] : ( (enumLiteral_0= 'KH_ST_0' ) | (enumLiteral_1= 'KH_ST_1' ) | (enumLiteral_2= 'KH_ST_2' ) | (enumLiteral_3= 'KH_ST_3' ) | (enumLiteral_4= 'KH_ST_4' ) | (enumLiteral_5= 'KH_ST_5' ) | (enumLiteral_6= 'KH_ST_6' ) | (enumLiteral_7= 'KH_LN_0' ) | (enumLiteral_8= 'KH_LN_1' ) | (enumLiteral_9= 'KH_LN_2' ) | (enumLiteral_10= 'KH_LN_3' ) | (enumLiteral_11= 'KH_LN_4' ) | (enumLiteral_12= 'KH_LN_5' ) | (enumLiteral_13= 'KH_LN_6' ) | (enumLiteral_14= 'KH_LN_7' ) | (enumLiteral_15= 'KH_LN_8' ) | (enumLiteral_16= 'KIO_LN_0' ) | (enumLiteral_17= 'KIO_LN_1' ) | (enumLiteral_18= 'OC_ST_0' ) | (enumLiteral_19= 'OC_ST_1' ) | (enumLiteral_20= 'OC_ST_2' ) | (enumLiteral_21= 'OC_ST_3' ) | (enumLiteral_22= 'OC_ST_4' ) | (enumLiteral_23= 'OC_LN_0' ) | (enumLiteral_24= 'OC_LN_1' ) | (enumLiteral_25= 'OC_LN_2' ) | (enumLiteral_26= 'OC_LN_3' ) | (enumLiteral_27= 'OC_LN_4' ) | (enumLiteral_28= 'OC_LN_5' ) | (enumLiteral_29= 'OC_JCT_0' ) | (enumLiteral_30= 'IC_JCT_0' ) | (enumLiteral_31= 'IC_LN_0' ) | (enumLiteral_32= 'IC_LN_1' ) | (enumLiteral_33= 'IC_LN_2' ) | (enumLiteral_34= 'IC_LN_3' ) | (enumLiteral_35= 'IC_LN_4' ) | (enumLiteral_36= 'IC_LN_5' ) | (enumLiteral_37= 'IC_ST_0' ) | (enumLiteral_38= 'IC_ST_1' ) | (enumLiteral_39= 'IC_ST_2' ) | (enumLiteral_40= 'IC_ST_3' ) | (enumLiteral_41= 'IC_ST_4' ) | (enumLiteral_42= 'IO_LN_0' ) | (enumLiteral_43= 'IO_LN_1' ) | (enumLiteral_44= 'IO_LN_2' ) | (enumLiteral_45= 'OI_LN_0' ) | (enumLiteral_46= 'OI_LN_1' ) | (enumLiteral_47= 'OI_LN_2' ) ) ;
     public final Enumerator ruleRailSegment() throws RecognitionException {
         Enumerator current = null;
 
@@ -4366,10 +4366,10 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalRailSL.g:1484:2: ( ( (enumLiteral_0= 'IC_JCT_0' ) | (enumLiteral_1= 'IC_LN_0' ) | (enumLiteral_2= 'IC_LN_1' ) | (enumLiteral_3= 'IC_LN_2' ) | (enumLiteral_4= 'IC_LN_3' ) | (enumLiteral_5= 'IC_LN_4' ) | (enumLiteral_6= 'IC_LN_5' ) | (enumLiteral_7= 'IC_ST_0' ) | (enumLiteral_8= 'IC_ST_1' ) | (enumLiteral_9= 'IC_ST_2' ) | (enumLiteral_10= 'IC_ST_3' ) | (enumLiteral_11= 'IC_ST_4' ) | (enumLiteral_12= 'IO_LN_0' ) | (enumLiteral_13= 'IO_LN_1' ) | (enumLiteral_14= 'IO_LN_2' ) | (enumLiteral_15= 'KH_LN_0' ) | (enumLiteral_16= 'KH_LN_1' ) | (enumLiteral_17= 'KH_LN_2' ) | (enumLiteral_18= 'KH_LN_3' ) | (enumLiteral_19= 'KH_LN_4' ) | (enumLiteral_20= 'KH_LN_5' ) | (enumLiteral_21= 'KH_LN_6' ) | (enumLiteral_22= 'KH_LN_7' ) | (enumLiteral_23= 'KH_LN_8' ) | (enumLiteral_24= 'KH_ST_0' ) | (enumLiteral_25= 'KH_ST_1' ) | (enumLiteral_26= 'KH_ST_2' ) | (enumLiteral_27= 'KH_ST_3' ) | (enumLiteral_28= 'KH_ST_4' ) | (enumLiteral_29= 'KH_ST_5' ) | (enumLiteral_30= 'KH_ST_6' ) | (enumLiteral_31= 'KIO_LN_0' ) | (enumLiteral_32= 'KIO_LN_1' ) | (enumLiteral_33= 'OC_JCT_0' ) | (enumLiteral_34= 'OC_LN_0' ) | (enumLiteral_35= 'OC_LN_1' ) | (enumLiteral_36= 'OC_LN_2' ) | (enumLiteral_37= 'OC_LN_3' ) | (enumLiteral_38= 'OC_LN_4' ) | (enumLiteral_39= 'OC_LN_5' ) | (enumLiteral_40= 'OC_ST_0' ) | (enumLiteral_41= 'OC_ST_1' ) | (enumLiteral_42= 'OC_ST_2' ) | (enumLiteral_43= 'OC_ST_3' ) | (enumLiteral_44= 'OC_ST_4' ) | (enumLiteral_45= 'OI_LN_0' ) | (enumLiteral_46= 'OI_LN_1' ) | (enumLiteral_47= 'OI_LN_2' ) ) )
-            // InternalRailSL.g:1485:2: ( (enumLiteral_0= 'IC_JCT_0' ) | (enumLiteral_1= 'IC_LN_0' ) | (enumLiteral_2= 'IC_LN_1' ) | (enumLiteral_3= 'IC_LN_2' ) | (enumLiteral_4= 'IC_LN_3' ) | (enumLiteral_5= 'IC_LN_4' ) | (enumLiteral_6= 'IC_LN_5' ) | (enumLiteral_7= 'IC_ST_0' ) | (enumLiteral_8= 'IC_ST_1' ) | (enumLiteral_9= 'IC_ST_2' ) | (enumLiteral_10= 'IC_ST_3' ) | (enumLiteral_11= 'IC_ST_4' ) | (enumLiteral_12= 'IO_LN_0' ) | (enumLiteral_13= 'IO_LN_1' ) | (enumLiteral_14= 'IO_LN_2' ) | (enumLiteral_15= 'KH_LN_0' ) | (enumLiteral_16= 'KH_LN_1' ) | (enumLiteral_17= 'KH_LN_2' ) | (enumLiteral_18= 'KH_LN_3' ) | (enumLiteral_19= 'KH_LN_4' ) | (enumLiteral_20= 'KH_LN_5' ) | (enumLiteral_21= 'KH_LN_6' ) | (enumLiteral_22= 'KH_LN_7' ) | (enumLiteral_23= 'KH_LN_8' ) | (enumLiteral_24= 'KH_ST_0' ) | (enumLiteral_25= 'KH_ST_1' ) | (enumLiteral_26= 'KH_ST_2' ) | (enumLiteral_27= 'KH_ST_3' ) | (enumLiteral_28= 'KH_ST_4' ) | (enumLiteral_29= 'KH_ST_5' ) | (enumLiteral_30= 'KH_ST_6' ) | (enumLiteral_31= 'KIO_LN_0' ) | (enumLiteral_32= 'KIO_LN_1' ) | (enumLiteral_33= 'OC_JCT_0' ) | (enumLiteral_34= 'OC_LN_0' ) | (enumLiteral_35= 'OC_LN_1' ) | (enumLiteral_36= 'OC_LN_2' ) | (enumLiteral_37= 'OC_LN_3' ) | (enumLiteral_38= 'OC_LN_4' ) | (enumLiteral_39= 'OC_LN_5' ) | (enumLiteral_40= 'OC_ST_0' ) | (enumLiteral_41= 'OC_ST_1' ) | (enumLiteral_42= 'OC_ST_2' ) | (enumLiteral_43= 'OC_ST_3' ) | (enumLiteral_44= 'OC_ST_4' ) | (enumLiteral_45= 'OI_LN_0' ) | (enumLiteral_46= 'OI_LN_1' ) | (enumLiteral_47= 'OI_LN_2' ) )
+            // InternalRailSL.g:1484:2: ( ( (enumLiteral_0= 'KH_ST_0' ) | (enumLiteral_1= 'KH_ST_1' ) | (enumLiteral_2= 'KH_ST_2' ) | (enumLiteral_3= 'KH_ST_3' ) | (enumLiteral_4= 'KH_ST_4' ) | (enumLiteral_5= 'KH_ST_5' ) | (enumLiteral_6= 'KH_ST_6' ) | (enumLiteral_7= 'KH_LN_0' ) | (enumLiteral_8= 'KH_LN_1' ) | (enumLiteral_9= 'KH_LN_2' ) | (enumLiteral_10= 'KH_LN_3' ) | (enumLiteral_11= 'KH_LN_4' ) | (enumLiteral_12= 'KH_LN_5' ) | (enumLiteral_13= 'KH_LN_6' ) | (enumLiteral_14= 'KH_LN_7' ) | (enumLiteral_15= 'KH_LN_8' ) | (enumLiteral_16= 'KIO_LN_0' ) | (enumLiteral_17= 'KIO_LN_1' ) | (enumLiteral_18= 'OC_ST_0' ) | (enumLiteral_19= 'OC_ST_1' ) | (enumLiteral_20= 'OC_ST_2' ) | (enumLiteral_21= 'OC_ST_3' ) | (enumLiteral_22= 'OC_ST_4' ) | (enumLiteral_23= 'OC_LN_0' ) | (enumLiteral_24= 'OC_LN_1' ) | (enumLiteral_25= 'OC_LN_2' ) | (enumLiteral_26= 'OC_LN_3' ) | (enumLiteral_27= 'OC_LN_4' ) | (enumLiteral_28= 'OC_LN_5' ) | (enumLiteral_29= 'OC_JCT_0' ) | (enumLiteral_30= 'IC_JCT_0' ) | (enumLiteral_31= 'IC_LN_0' ) | (enumLiteral_32= 'IC_LN_1' ) | (enumLiteral_33= 'IC_LN_2' ) | (enumLiteral_34= 'IC_LN_3' ) | (enumLiteral_35= 'IC_LN_4' ) | (enumLiteral_36= 'IC_LN_5' ) | (enumLiteral_37= 'IC_ST_0' ) | (enumLiteral_38= 'IC_ST_1' ) | (enumLiteral_39= 'IC_ST_2' ) | (enumLiteral_40= 'IC_ST_3' ) | (enumLiteral_41= 'IC_ST_4' ) | (enumLiteral_42= 'IO_LN_0' ) | (enumLiteral_43= 'IO_LN_1' ) | (enumLiteral_44= 'IO_LN_2' ) | (enumLiteral_45= 'OI_LN_0' ) | (enumLiteral_46= 'OI_LN_1' ) | (enumLiteral_47= 'OI_LN_2' ) ) )
+            // InternalRailSL.g:1485:2: ( (enumLiteral_0= 'KH_ST_0' ) | (enumLiteral_1= 'KH_ST_1' ) | (enumLiteral_2= 'KH_ST_2' ) | (enumLiteral_3= 'KH_ST_3' ) | (enumLiteral_4= 'KH_ST_4' ) | (enumLiteral_5= 'KH_ST_5' ) | (enumLiteral_6= 'KH_ST_6' ) | (enumLiteral_7= 'KH_LN_0' ) | (enumLiteral_8= 'KH_LN_1' ) | (enumLiteral_9= 'KH_LN_2' ) | (enumLiteral_10= 'KH_LN_3' ) | (enumLiteral_11= 'KH_LN_4' ) | (enumLiteral_12= 'KH_LN_5' ) | (enumLiteral_13= 'KH_LN_6' ) | (enumLiteral_14= 'KH_LN_7' ) | (enumLiteral_15= 'KH_LN_8' ) | (enumLiteral_16= 'KIO_LN_0' ) | (enumLiteral_17= 'KIO_LN_1' ) | (enumLiteral_18= 'OC_ST_0' ) | (enumLiteral_19= 'OC_ST_1' ) | (enumLiteral_20= 'OC_ST_2' ) | (enumLiteral_21= 'OC_ST_3' ) | (enumLiteral_22= 'OC_ST_4' ) | (enumLiteral_23= 'OC_LN_0' ) | (enumLiteral_24= 'OC_LN_1' ) | (enumLiteral_25= 'OC_LN_2' ) | (enumLiteral_26= 'OC_LN_3' ) | (enumLiteral_27= 'OC_LN_4' ) | (enumLiteral_28= 'OC_LN_5' ) | (enumLiteral_29= 'OC_JCT_0' ) | (enumLiteral_30= 'IC_JCT_0' ) | (enumLiteral_31= 'IC_LN_0' ) | (enumLiteral_32= 'IC_LN_1' ) | (enumLiteral_33= 'IC_LN_2' ) | (enumLiteral_34= 'IC_LN_3' ) | (enumLiteral_35= 'IC_LN_4' ) | (enumLiteral_36= 'IC_LN_5' ) | (enumLiteral_37= 'IC_ST_0' ) | (enumLiteral_38= 'IC_ST_1' ) | (enumLiteral_39= 'IC_ST_2' ) | (enumLiteral_40= 'IC_ST_3' ) | (enumLiteral_41= 'IC_ST_4' ) | (enumLiteral_42= 'IO_LN_0' ) | (enumLiteral_43= 'IO_LN_1' ) | (enumLiteral_44= 'IO_LN_2' ) | (enumLiteral_45= 'OI_LN_0' ) | (enumLiteral_46= 'OI_LN_1' ) | (enumLiteral_47= 'OI_LN_2' ) )
             {
-            // InternalRailSL.g:1485:2: ( (enumLiteral_0= 'IC_JCT_0' ) | (enumLiteral_1= 'IC_LN_0' ) | (enumLiteral_2= 'IC_LN_1' ) | (enumLiteral_3= 'IC_LN_2' ) | (enumLiteral_4= 'IC_LN_3' ) | (enumLiteral_5= 'IC_LN_4' ) | (enumLiteral_6= 'IC_LN_5' ) | (enumLiteral_7= 'IC_ST_0' ) | (enumLiteral_8= 'IC_ST_1' ) | (enumLiteral_9= 'IC_ST_2' ) | (enumLiteral_10= 'IC_ST_3' ) | (enumLiteral_11= 'IC_ST_4' ) | (enumLiteral_12= 'IO_LN_0' ) | (enumLiteral_13= 'IO_LN_1' ) | (enumLiteral_14= 'IO_LN_2' ) | (enumLiteral_15= 'KH_LN_0' ) | (enumLiteral_16= 'KH_LN_1' ) | (enumLiteral_17= 'KH_LN_2' ) | (enumLiteral_18= 'KH_LN_3' ) | (enumLiteral_19= 'KH_LN_4' ) | (enumLiteral_20= 'KH_LN_5' ) | (enumLiteral_21= 'KH_LN_6' ) | (enumLiteral_22= 'KH_LN_7' ) | (enumLiteral_23= 'KH_LN_8' ) | (enumLiteral_24= 'KH_ST_0' ) | (enumLiteral_25= 'KH_ST_1' ) | (enumLiteral_26= 'KH_ST_2' ) | (enumLiteral_27= 'KH_ST_3' ) | (enumLiteral_28= 'KH_ST_4' ) | (enumLiteral_29= 'KH_ST_5' ) | (enumLiteral_30= 'KH_ST_6' ) | (enumLiteral_31= 'KIO_LN_0' ) | (enumLiteral_32= 'KIO_LN_1' ) | (enumLiteral_33= 'OC_JCT_0' ) | (enumLiteral_34= 'OC_LN_0' ) | (enumLiteral_35= 'OC_LN_1' ) | (enumLiteral_36= 'OC_LN_2' ) | (enumLiteral_37= 'OC_LN_3' ) | (enumLiteral_38= 'OC_LN_4' ) | (enumLiteral_39= 'OC_LN_5' ) | (enumLiteral_40= 'OC_ST_0' ) | (enumLiteral_41= 'OC_ST_1' ) | (enumLiteral_42= 'OC_ST_2' ) | (enumLiteral_43= 'OC_ST_3' ) | (enumLiteral_44= 'OC_ST_4' ) | (enumLiteral_45= 'OI_LN_0' ) | (enumLiteral_46= 'OI_LN_1' ) | (enumLiteral_47= 'OI_LN_2' ) )
+            // InternalRailSL.g:1485:2: ( (enumLiteral_0= 'KH_ST_0' ) | (enumLiteral_1= 'KH_ST_1' ) | (enumLiteral_2= 'KH_ST_2' ) | (enumLiteral_3= 'KH_ST_3' ) | (enumLiteral_4= 'KH_ST_4' ) | (enumLiteral_5= 'KH_ST_5' ) | (enumLiteral_6= 'KH_ST_6' ) | (enumLiteral_7= 'KH_LN_0' ) | (enumLiteral_8= 'KH_LN_1' ) | (enumLiteral_9= 'KH_LN_2' ) | (enumLiteral_10= 'KH_LN_3' ) | (enumLiteral_11= 'KH_LN_4' ) | (enumLiteral_12= 'KH_LN_5' ) | (enumLiteral_13= 'KH_LN_6' ) | (enumLiteral_14= 'KH_LN_7' ) | (enumLiteral_15= 'KH_LN_8' ) | (enumLiteral_16= 'KIO_LN_0' ) | (enumLiteral_17= 'KIO_LN_1' ) | (enumLiteral_18= 'OC_ST_0' ) | (enumLiteral_19= 'OC_ST_1' ) | (enumLiteral_20= 'OC_ST_2' ) | (enumLiteral_21= 'OC_ST_3' ) | (enumLiteral_22= 'OC_ST_4' ) | (enumLiteral_23= 'OC_LN_0' ) | (enumLiteral_24= 'OC_LN_1' ) | (enumLiteral_25= 'OC_LN_2' ) | (enumLiteral_26= 'OC_LN_3' ) | (enumLiteral_27= 'OC_LN_4' ) | (enumLiteral_28= 'OC_LN_5' ) | (enumLiteral_29= 'OC_JCT_0' ) | (enumLiteral_30= 'IC_JCT_0' ) | (enumLiteral_31= 'IC_LN_0' ) | (enumLiteral_32= 'IC_LN_1' ) | (enumLiteral_33= 'IC_LN_2' ) | (enumLiteral_34= 'IC_LN_3' ) | (enumLiteral_35= 'IC_LN_4' ) | (enumLiteral_36= 'IC_LN_5' ) | (enumLiteral_37= 'IC_ST_0' ) | (enumLiteral_38= 'IC_ST_1' ) | (enumLiteral_39= 'IC_ST_2' ) | (enumLiteral_40= 'IC_ST_3' ) | (enumLiteral_41= 'IC_ST_4' ) | (enumLiteral_42= 'IO_LN_0' ) | (enumLiteral_43= 'IO_LN_1' ) | (enumLiteral_44= 'IO_LN_2' ) | (enumLiteral_45= 'OI_LN_0' ) | (enumLiteral_46= 'OI_LN_1' ) | (enumLiteral_47= 'OI_LN_2' ) )
             int alt38=48;
             switch ( input.LA(1) ) {
             case 65:
@@ -4621,15 +4621,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
 
             switch (alt38) {
                 case 1 :
-                    // InternalRailSL.g:1486:3: (enumLiteral_0= 'IC_JCT_0' )
+                    // InternalRailSL.g:1486:3: (enumLiteral_0= 'KH_ST_0' )
                     {
-                    // InternalRailSL.g:1486:3: (enumLiteral_0= 'IC_JCT_0' )
-                    // InternalRailSL.g:1487:4: enumLiteral_0= 'IC_JCT_0'
+                    // InternalRailSL.g:1486:3: (enumLiteral_0= 'KH_ST_0' )
+                    // InternalRailSL.g:1487:4: enumLiteral_0= 'KH_ST_0'
                     {
                     enumLiteral_0=(Token)match(input,65,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_JCT_0EnumLiteralDeclaration_0().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_0, grammarAccess.getRailSegmentAccess().getIC_JCT_0EnumLiteralDeclaration_0());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_0EnumLiteralDeclaration_0().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_0, grammarAccess.getRailSegmentAccess().getKH_ST_0EnumLiteralDeclaration_0());
                     			
 
                     }
@@ -4638,15 +4638,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalRailSL.g:1494:3: (enumLiteral_1= 'IC_LN_0' )
+                    // InternalRailSL.g:1494:3: (enumLiteral_1= 'KH_ST_1' )
                     {
-                    // InternalRailSL.g:1494:3: (enumLiteral_1= 'IC_LN_0' )
-                    // InternalRailSL.g:1495:4: enumLiteral_1= 'IC_LN_0'
+                    // InternalRailSL.g:1494:3: (enumLiteral_1= 'KH_ST_1' )
+                    // InternalRailSL.g:1495:4: enumLiteral_1= 'KH_ST_1'
                     {
                     enumLiteral_1=(Token)match(input,66,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_0EnumLiteralDeclaration_1().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_1, grammarAccess.getRailSegmentAccess().getIC_LN_0EnumLiteralDeclaration_1());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_1EnumLiteralDeclaration_1().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_1, grammarAccess.getRailSegmentAccess().getKH_ST_1EnumLiteralDeclaration_1());
                     			
 
                     }
@@ -4655,15 +4655,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalRailSL.g:1502:3: (enumLiteral_2= 'IC_LN_1' )
+                    // InternalRailSL.g:1502:3: (enumLiteral_2= 'KH_ST_2' )
                     {
-                    // InternalRailSL.g:1502:3: (enumLiteral_2= 'IC_LN_1' )
-                    // InternalRailSL.g:1503:4: enumLiteral_2= 'IC_LN_1'
+                    // InternalRailSL.g:1502:3: (enumLiteral_2= 'KH_ST_2' )
+                    // InternalRailSL.g:1503:4: enumLiteral_2= 'KH_ST_2'
                     {
                     enumLiteral_2=(Token)match(input,67,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_1EnumLiteralDeclaration_2().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_2, grammarAccess.getRailSegmentAccess().getIC_LN_1EnumLiteralDeclaration_2());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_2EnumLiteralDeclaration_2().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_2, grammarAccess.getRailSegmentAccess().getKH_ST_2EnumLiteralDeclaration_2());
                     			
 
                     }
@@ -4672,15 +4672,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalRailSL.g:1510:3: (enumLiteral_3= 'IC_LN_2' )
+                    // InternalRailSL.g:1510:3: (enumLiteral_3= 'KH_ST_3' )
                     {
-                    // InternalRailSL.g:1510:3: (enumLiteral_3= 'IC_LN_2' )
-                    // InternalRailSL.g:1511:4: enumLiteral_3= 'IC_LN_2'
+                    // InternalRailSL.g:1510:3: (enumLiteral_3= 'KH_ST_3' )
+                    // InternalRailSL.g:1511:4: enumLiteral_3= 'KH_ST_3'
                     {
                     enumLiteral_3=(Token)match(input,68,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_2EnumLiteralDeclaration_3().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_3, grammarAccess.getRailSegmentAccess().getIC_LN_2EnumLiteralDeclaration_3());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_3EnumLiteralDeclaration_3().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_3, grammarAccess.getRailSegmentAccess().getKH_ST_3EnumLiteralDeclaration_3());
                     			
 
                     }
@@ -4689,15 +4689,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalRailSL.g:1518:3: (enumLiteral_4= 'IC_LN_3' )
+                    // InternalRailSL.g:1518:3: (enumLiteral_4= 'KH_ST_4' )
                     {
-                    // InternalRailSL.g:1518:3: (enumLiteral_4= 'IC_LN_3' )
-                    // InternalRailSL.g:1519:4: enumLiteral_4= 'IC_LN_3'
+                    // InternalRailSL.g:1518:3: (enumLiteral_4= 'KH_ST_4' )
+                    // InternalRailSL.g:1519:4: enumLiteral_4= 'KH_ST_4'
                     {
                     enumLiteral_4=(Token)match(input,69,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_3EnumLiteralDeclaration_4().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_4, grammarAccess.getRailSegmentAccess().getIC_LN_3EnumLiteralDeclaration_4());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_4EnumLiteralDeclaration_4().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_4, grammarAccess.getRailSegmentAccess().getKH_ST_4EnumLiteralDeclaration_4());
                     			
 
                     }
@@ -4706,15 +4706,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 6 :
-                    // InternalRailSL.g:1526:3: (enumLiteral_5= 'IC_LN_4' )
+                    // InternalRailSL.g:1526:3: (enumLiteral_5= 'KH_ST_5' )
                     {
-                    // InternalRailSL.g:1526:3: (enumLiteral_5= 'IC_LN_4' )
-                    // InternalRailSL.g:1527:4: enumLiteral_5= 'IC_LN_4'
+                    // InternalRailSL.g:1526:3: (enumLiteral_5= 'KH_ST_5' )
+                    // InternalRailSL.g:1527:4: enumLiteral_5= 'KH_ST_5'
                     {
                     enumLiteral_5=(Token)match(input,70,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_4EnumLiteralDeclaration_5().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_5, grammarAccess.getRailSegmentAccess().getIC_LN_4EnumLiteralDeclaration_5());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_5EnumLiteralDeclaration_5().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_5, grammarAccess.getRailSegmentAccess().getKH_ST_5EnumLiteralDeclaration_5());
                     			
 
                     }
@@ -4723,15 +4723,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 7 :
-                    // InternalRailSL.g:1534:3: (enumLiteral_6= 'IC_LN_5' )
+                    // InternalRailSL.g:1534:3: (enumLiteral_6= 'KH_ST_6' )
                     {
-                    // InternalRailSL.g:1534:3: (enumLiteral_6= 'IC_LN_5' )
-                    // InternalRailSL.g:1535:4: enumLiteral_6= 'IC_LN_5'
+                    // InternalRailSL.g:1534:3: (enumLiteral_6= 'KH_ST_6' )
+                    // InternalRailSL.g:1535:4: enumLiteral_6= 'KH_ST_6'
                     {
                     enumLiteral_6=(Token)match(input,71,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_5EnumLiteralDeclaration_6().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_6, grammarAccess.getRailSegmentAccess().getIC_LN_5EnumLiteralDeclaration_6());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_6EnumLiteralDeclaration_6().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_6, grammarAccess.getRailSegmentAccess().getKH_ST_6EnumLiteralDeclaration_6());
                     			
 
                     }
@@ -4740,15 +4740,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 8 :
-                    // InternalRailSL.g:1542:3: (enumLiteral_7= 'IC_ST_0' )
+                    // InternalRailSL.g:1542:3: (enumLiteral_7= 'KH_LN_0' )
                     {
-                    // InternalRailSL.g:1542:3: (enumLiteral_7= 'IC_ST_0' )
-                    // InternalRailSL.g:1543:4: enumLiteral_7= 'IC_ST_0'
+                    // InternalRailSL.g:1542:3: (enumLiteral_7= 'KH_LN_0' )
+                    // InternalRailSL.g:1543:4: enumLiteral_7= 'KH_LN_0'
                     {
                     enumLiteral_7=(Token)match(input,72,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_0EnumLiteralDeclaration_7().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_7, grammarAccess.getRailSegmentAccess().getIC_ST_0EnumLiteralDeclaration_7());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_0EnumLiteralDeclaration_7().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_7, grammarAccess.getRailSegmentAccess().getKH_LN_0EnumLiteralDeclaration_7());
                     			
 
                     }
@@ -4757,15 +4757,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 9 :
-                    // InternalRailSL.g:1550:3: (enumLiteral_8= 'IC_ST_1' )
+                    // InternalRailSL.g:1550:3: (enumLiteral_8= 'KH_LN_1' )
                     {
-                    // InternalRailSL.g:1550:3: (enumLiteral_8= 'IC_ST_1' )
-                    // InternalRailSL.g:1551:4: enumLiteral_8= 'IC_ST_1'
+                    // InternalRailSL.g:1550:3: (enumLiteral_8= 'KH_LN_1' )
+                    // InternalRailSL.g:1551:4: enumLiteral_8= 'KH_LN_1'
                     {
                     enumLiteral_8=(Token)match(input,73,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_1EnumLiteralDeclaration_8().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_8, grammarAccess.getRailSegmentAccess().getIC_ST_1EnumLiteralDeclaration_8());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_1EnumLiteralDeclaration_8().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_8, grammarAccess.getRailSegmentAccess().getKH_LN_1EnumLiteralDeclaration_8());
                     			
 
                     }
@@ -4774,15 +4774,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 10 :
-                    // InternalRailSL.g:1558:3: (enumLiteral_9= 'IC_ST_2' )
+                    // InternalRailSL.g:1558:3: (enumLiteral_9= 'KH_LN_2' )
                     {
-                    // InternalRailSL.g:1558:3: (enumLiteral_9= 'IC_ST_2' )
-                    // InternalRailSL.g:1559:4: enumLiteral_9= 'IC_ST_2'
+                    // InternalRailSL.g:1558:3: (enumLiteral_9= 'KH_LN_2' )
+                    // InternalRailSL.g:1559:4: enumLiteral_9= 'KH_LN_2'
                     {
                     enumLiteral_9=(Token)match(input,74,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_2EnumLiteralDeclaration_9().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_9, grammarAccess.getRailSegmentAccess().getIC_ST_2EnumLiteralDeclaration_9());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_2EnumLiteralDeclaration_9().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_9, grammarAccess.getRailSegmentAccess().getKH_LN_2EnumLiteralDeclaration_9());
                     			
 
                     }
@@ -4791,15 +4791,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 11 :
-                    // InternalRailSL.g:1566:3: (enumLiteral_10= 'IC_ST_3' )
+                    // InternalRailSL.g:1566:3: (enumLiteral_10= 'KH_LN_3' )
                     {
-                    // InternalRailSL.g:1566:3: (enumLiteral_10= 'IC_ST_3' )
-                    // InternalRailSL.g:1567:4: enumLiteral_10= 'IC_ST_3'
+                    // InternalRailSL.g:1566:3: (enumLiteral_10= 'KH_LN_3' )
+                    // InternalRailSL.g:1567:4: enumLiteral_10= 'KH_LN_3'
                     {
                     enumLiteral_10=(Token)match(input,75,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_3EnumLiteralDeclaration_10().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_10, grammarAccess.getRailSegmentAccess().getIC_ST_3EnumLiteralDeclaration_10());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_3EnumLiteralDeclaration_10().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_10, grammarAccess.getRailSegmentAccess().getKH_LN_3EnumLiteralDeclaration_10());
                     			
 
                     }
@@ -4808,15 +4808,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 12 :
-                    // InternalRailSL.g:1574:3: (enumLiteral_11= 'IC_ST_4' )
+                    // InternalRailSL.g:1574:3: (enumLiteral_11= 'KH_LN_4' )
                     {
-                    // InternalRailSL.g:1574:3: (enumLiteral_11= 'IC_ST_4' )
-                    // InternalRailSL.g:1575:4: enumLiteral_11= 'IC_ST_4'
+                    // InternalRailSL.g:1574:3: (enumLiteral_11= 'KH_LN_4' )
+                    // InternalRailSL.g:1575:4: enumLiteral_11= 'KH_LN_4'
                     {
                     enumLiteral_11=(Token)match(input,76,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_4EnumLiteralDeclaration_11().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_11, grammarAccess.getRailSegmentAccess().getIC_ST_4EnumLiteralDeclaration_11());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_4EnumLiteralDeclaration_11().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_11, grammarAccess.getRailSegmentAccess().getKH_LN_4EnumLiteralDeclaration_11());
                     			
 
                     }
@@ -4825,15 +4825,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 13 :
-                    // InternalRailSL.g:1582:3: (enumLiteral_12= 'IO_LN_0' )
+                    // InternalRailSL.g:1582:3: (enumLiteral_12= 'KH_LN_5' )
                     {
-                    // InternalRailSL.g:1582:3: (enumLiteral_12= 'IO_LN_0' )
-                    // InternalRailSL.g:1583:4: enumLiteral_12= 'IO_LN_0'
+                    // InternalRailSL.g:1582:3: (enumLiteral_12= 'KH_LN_5' )
+                    // InternalRailSL.g:1583:4: enumLiteral_12= 'KH_LN_5'
                     {
                     enumLiteral_12=(Token)match(input,77,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIO_LN_0EnumLiteralDeclaration_12().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_12, grammarAccess.getRailSegmentAccess().getIO_LN_0EnumLiteralDeclaration_12());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_5EnumLiteralDeclaration_12().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_12, grammarAccess.getRailSegmentAccess().getKH_LN_5EnumLiteralDeclaration_12());
                     			
 
                     }
@@ -4842,15 +4842,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 14 :
-                    // InternalRailSL.g:1590:3: (enumLiteral_13= 'IO_LN_1' )
+                    // InternalRailSL.g:1590:3: (enumLiteral_13= 'KH_LN_6' )
                     {
-                    // InternalRailSL.g:1590:3: (enumLiteral_13= 'IO_LN_1' )
-                    // InternalRailSL.g:1591:4: enumLiteral_13= 'IO_LN_1'
+                    // InternalRailSL.g:1590:3: (enumLiteral_13= 'KH_LN_6' )
+                    // InternalRailSL.g:1591:4: enumLiteral_13= 'KH_LN_6'
                     {
                     enumLiteral_13=(Token)match(input,78,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIO_LN_1EnumLiteralDeclaration_13().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_13, grammarAccess.getRailSegmentAccess().getIO_LN_1EnumLiteralDeclaration_13());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_6EnumLiteralDeclaration_13().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_13, grammarAccess.getRailSegmentAccess().getKH_LN_6EnumLiteralDeclaration_13());
                     			
 
                     }
@@ -4859,15 +4859,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 15 :
-                    // InternalRailSL.g:1598:3: (enumLiteral_14= 'IO_LN_2' )
+                    // InternalRailSL.g:1598:3: (enumLiteral_14= 'KH_LN_7' )
                     {
-                    // InternalRailSL.g:1598:3: (enumLiteral_14= 'IO_LN_2' )
-                    // InternalRailSL.g:1599:4: enumLiteral_14= 'IO_LN_2'
+                    // InternalRailSL.g:1598:3: (enumLiteral_14= 'KH_LN_7' )
+                    // InternalRailSL.g:1599:4: enumLiteral_14= 'KH_LN_7'
                     {
                     enumLiteral_14=(Token)match(input,79,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getIO_LN_2EnumLiteralDeclaration_14().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_14, grammarAccess.getRailSegmentAccess().getIO_LN_2EnumLiteralDeclaration_14());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_7EnumLiteralDeclaration_14().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_14, grammarAccess.getRailSegmentAccess().getKH_LN_7EnumLiteralDeclaration_14());
                     			
 
                     }
@@ -4876,15 +4876,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 16 :
-                    // InternalRailSL.g:1606:3: (enumLiteral_15= 'KH_LN_0' )
+                    // InternalRailSL.g:1606:3: (enumLiteral_15= 'KH_LN_8' )
                     {
-                    // InternalRailSL.g:1606:3: (enumLiteral_15= 'KH_LN_0' )
-                    // InternalRailSL.g:1607:4: enumLiteral_15= 'KH_LN_0'
+                    // InternalRailSL.g:1606:3: (enumLiteral_15= 'KH_LN_8' )
+                    // InternalRailSL.g:1607:4: enumLiteral_15= 'KH_LN_8'
                     {
                     enumLiteral_15=(Token)match(input,80,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_0EnumLiteralDeclaration_15().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_15, grammarAccess.getRailSegmentAccess().getKH_LN_0EnumLiteralDeclaration_15());
+                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_8EnumLiteralDeclaration_15().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_15, grammarAccess.getRailSegmentAccess().getKH_LN_8EnumLiteralDeclaration_15());
                     			
 
                     }
@@ -4893,15 +4893,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 17 :
-                    // InternalRailSL.g:1614:3: (enumLiteral_16= 'KH_LN_1' )
+                    // InternalRailSL.g:1614:3: (enumLiteral_16= 'KIO_LN_0' )
                     {
-                    // InternalRailSL.g:1614:3: (enumLiteral_16= 'KH_LN_1' )
-                    // InternalRailSL.g:1615:4: enumLiteral_16= 'KH_LN_1'
+                    // InternalRailSL.g:1614:3: (enumLiteral_16= 'KIO_LN_0' )
+                    // InternalRailSL.g:1615:4: enumLiteral_16= 'KIO_LN_0'
                     {
                     enumLiteral_16=(Token)match(input,81,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_1EnumLiteralDeclaration_16().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_16, grammarAccess.getRailSegmentAccess().getKH_LN_1EnumLiteralDeclaration_16());
+                    				current = grammarAccess.getRailSegmentAccess().getKIO_LN_0EnumLiteralDeclaration_16().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_16, grammarAccess.getRailSegmentAccess().getKIO_LN_0EnumLiteralDeclaration_16());
                     			
 
                     }
@@ -4910,15 +4910,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 18 :
-                    // InternalRailSL.g:1622:3: (enumLiteral_17= 'KH_LN_2' )
+                    // InternalRailSL.g:1622:3: (enumLiteral_17= 'KIO_LN_1' )
                     {
-                    // InternalRailSL.g:1622:3: (enumLiteral_17= 'KH_LN_2' )
-                    // InternalRailSL.g:1623:4: enumLiteral_17= 'KH_LN_2'
+                    // InternalRailSL.g:1622:3: (enumLiteral_17= 'KIO_LN_1' )
+                    // InternalRailSL.g:1623:4: enumLiteral_17= 'KIO_LN_1'
                     {
                     enumLiteral_17=(Token)match(input,82,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_2EnumLiteralDeclaration_17().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_17, grammarAccess.getRailSegmentAccess().getKH_LN_2EnumLiteralDeclaration_17());
+                    				current = grammarAccess.getRailSegmentAccess().getKIO_LN_1EnumLiteralDeclaration_17().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_17, grammarAccess.getRailSegmentAccess().getKIO_LN_1EnumLiteralDeclaration_17());
                     			
 
                     }
@@ -4927,15 +4927,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 19 :
-                    // InternalRailSL.g:1630:3: (enumLiteral_18= 'KH_LN_3' )
+                    // InternalRailSL.g:1630:3: (enumLiteral_18= 'OC_ST_0' )
                     {
-                    // InternalRailSL.g:1630:3: (enumLiteral_18= 'KH_LN_3' )
-                    // InternalRailSL.g:1631:4: enumLiteral_18= 'KH_LN_3'
+                    // InternalRailSL.g:1630:3: (enumLiteral_18= 'OC_ST_0' )
+                    // InternalRailSL.g:1631:4: enumLiteral_18= 'OC_ST_0'
                     {
                     enumLiteral_18=(Token)match(input,83,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_3EnumLiteralDeclaration_18().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_18, grammarAccess.getRailSegmentAccess().getKH_LN_3EnumLiteralDeclaration_18());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_0EnumLiteralDeclaration_18().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_18, grammarAccess.getRailSegmentAccess().getOC_ST_0EnumLiteralDeclaration_18());
                     			
 
                     }
@@ -4944,15 +4944,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 20 :
-                    // InternalRailSL.g:1638:3: (enumLiteral_19= 'KH_LN_4' )
+                    // InternalRailSL.g:1638:3: (enumLiteral_19= 'OC_ST_1' )
                     {
-                    // InternalRailSL.g:1638:3: (enumLiteral_19= 'KH_LN_4' )
-                    // InternalRailSL.g:1639:4: enumLiteral_19= 'KH_LN_4'
+                    // InternalRailSL.g:1638:3: (enumLiteral_19= 'OC_ST_1' )
+                    // InternalRailSL.g:1639:4: enumLiteral_19= 'OC_ST_1'
                     {
                     enumLiteral_19=(Token)match(input,84,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_4EnumLiteralDeclaration_19().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_19, grammarAccess.getRailSegmentAccess().getKH_LN_4EnumLiteralDeclaration_19());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_1EnumLiteralDeclaration_19().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_19, grammarAccess.getRailSegmentAccess().getOC_ST_1EnumLiteralDeclaration_19());
                     			
 
                     }
@@ -4961,15 +4961,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 21 :
-                    // InternalRailSL.g:1646:3: (enumLiteral_20= 'KH_LN_5' )
+                    // InternalRailSL.g:1646:3: (enumLiteral_20= 'OC_ST_2' )
                     {
-                    // InternalRailSL.g:1646:3: (enumLiteral_20= 'KH_LN_5' )
-                    // InternalRailSL.g:1647:4: enumLiteral_20= 'KH_LN_5'
+                    // InternalRailSL.g:1646:3: (enumLiteral_20= 'OC_ST_2' )
+                    // InternalRailSL.g:1647:4: enumLiteral_20= 'OC_ST_2'
                     {
                     enumLiteral_20=(Token)match(input,85,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_5EnumLiteralDeclaration_20().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_20, grammarAccess.getRailSegmentAccess().getKH_LN_5EnumLiteralDeclaration_20());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_2EnumLiteralDeclaration_20().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_20, grammarAccess.getRailSegmentAccess().getOC_ST_2EnumLiteralDeclaration_20());
                     			
 
                     }
@@ -4978,15 +4978,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 22 :
-                    // InternalRailSL.g:1654:3: (enumLiteral_21= 'KH_LN_6' )
+                    // InternalRailSL.g:1654:3: (enumLiteral_21= 'OC_ST_3' )
                     {
-                    // InternalRailSL.g:1654:3: (enumLiteral_21= 'KH_LN_6' )
-                    // InternalRailSL.g:1655:4: enumLiteral_21= 'KH_LN_6'
+                    // InternalRailSL.g:1654:3: (enumLiteral_21= 'OC_ST_3' )
+                    // InternalRailSL.g:1655:4: enumLiteral_21= 'OC_ST_3'
                     {
                     enumLiteral_21=(Token)match(input,86,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_6EnumLiteralDeclaration_21().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_21, grammarAccess.getRailSegmentAccess().getKH_LN_6EnumLiteralDeclaration_21());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_3EnumLiteralDeclaration_21().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_21, grammarAccess.getRailSegmentAccess().getOC_ST_3EnumLiteralDeclaration_21());
                     			
 
                     }
@@ -4995,15 +4995,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 23 :
-                    // InternalRailSL.g:1662:3: (enumLiteral_22= 'KH_LN_7' )
+                    // InternalRailSL.g:1662:3: (enumLiteral_22= 'OC_ST_4' )
                     {
-                    // InternalRailSL.g:1662:3: (enumLiteral_22= 'KH_LN_7' )
-                    // InternalRailSL.g:1663:4: enumLiteral_22= 'KH_LN_7'
+                    // InternalRailSL.g:1662:3: (enumLiteral_22= 'OC_ST_4' )
+                    // InternalRailSL.g:1663:4: enumLiteral_22= 'OC_ST_4'
                     {
                     enumLiteral_22=(Token)match(input,87,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_7EnumLiteralDeclaration_22().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_22, grammarAccess.getRailSegmentAccess().getKH_LN_7EnumLiteralDeclaration_22());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_4EnumLiteralDeclaration_22().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_22, grammarAccess.getRailSegmentAccess().getOC_ST_4EnumLiteralDeclaration_22());
                     			
 
                     }
@@ -5012,15 +5012,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 24 :
-                    // InternalRailSL.g:1670:3: (enumLiteral_23= 'KH_LN_8' )
+                    // InternalRailSL.g:1670:3: (enumLiteral_23= 'OC_LN_0' )
                     {
-                    // InternalRailSL.g:1670:3: (enumLiteral_23= 'KH_LN_8' )
-                    // InternalRailSL.g:1671:4: enumLiteral_23= 'KH_LN_8'
+                    // InternalRailSL.g:1670:3: (enumLiteral_23= 'OC_LN_0' )
+                    // InternalRailSL.g:1671:4: enumLiteral_23= 'OC_LN_0'
                     {
                     enumLiteral_23=(Token)match(input,88,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_LN_8EnumLiteralDeclaration_23().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_23, grammarAccess.getRailSegmentAccess().getKH_LN_8EnumLiteralDeclaration_23());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_0EnumLiteralDeclaration_23().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_23, grammarAccess.getRailSegmentAccess().getOC_LN_0EnumLiteralDeclaration_23());
                     			
 
                     }
@@ -5029,15 +5029,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 25 :
-                    // InternalRailSL.g:1678:3: (enumLiteral_24= 'KH_ST_0' )
+                    // InternalRailSL.g:1678:3: (enumLiteral_24= 'OC_LN_1' )
                     {
-                    // InternalRailSL.g:1678:3: (enumLiteral_24= 'KH_ST_0' )
-                    // InternalRailSL.g:1679:4: enumLiteral_24= 'KH_ST_0'
+                    // InternalRailSL.g:1678:3: (enumLiteral_24= 'OC_LN_1' )
+                    // InternalRailSL.g:1679:4: enumLiteral_24= 'OC_LN_1'
                     {
                     enumLiteral_24=(Token)match(input,89,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_0EnumLiteralDeclaration_24().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_24, grammarAccess.getRailSegmentAccess().getKH_ST_0EnumLiteralDeclaration_24());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_1EnumLiteralDeclaration_24().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_24, grammarAccess.getRailSegmentAccess().getOC_LN_1EnumLiteralDeclaration_24());
                     			
 
                     }
@@ -5046,15 +5046,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 26 :
-                    // InternalRailSL.g:1686:3: (enumLiteral_25= 'KH_ST_1' )
+                    // InternalRailSL.g:1686:3: (enumLiteral_25= 'OC_LN_2' )
                     {
-                    // InternalRailSL.g:1686:3: (enumLiteral_25= 'KH_ST_1' )
-                    // InternalRailSL.g:1687:4: enumLiteral_25= 'KH_ST_1'
+                    // InternalRailSL.g:1686:3: (enumLiteral_25= 'OC_LN_2' )
+                    // InternalRailSL.g:1687:4: enumLiteral_25= 'OC_LN_2'
                     {
                     enumLiteral_25=(Token)match(input,90,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_1EnumLiteralDeclaration_25().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_25, grammarAccess.getRailSegmentAccess().getKH_ST_1EnumLiteralDeclaration_25());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_2EnumLiteralDeclaration_25().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_25, grammarAccess.getRailSegmentAccess().getOC_LN_2EnumLiteralDeclaration_25());
                     			
 
                     }
@@ -5063,15 +5063,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 27 :
-                    // InternalRailSL.g:1694:3: (enumLiteral_26= 'KH_ST_2' )
+                    // InternalRailSL.g:1694:3: (enumLiteral_26= 'OC_LN_3' )
                     {
-                    // InternalRailSL.g:1694:3: (enumLiteral_26= 'KH_ST_2' )
-                    // InternalRailSL.g:1695:4: enumLiteral_26= 'KH_ST_2'
+                    // InternalRailSL.g:1694:3: (enumLiteral_26= 'OC_LN_3' )
+                    // InternalRailSL.g:1695:4: enumLiteral_26= 'OC_LN_3'
                     {
                     enumLiteral_26=(Token)match(input,91,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_2EnumLiteralDeclaration_26().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_26, grammarAccess.getRailSegmentAccess().getKH_ST_2EnumLiteralDeclaration_26());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_3EnumLiteralDeclaration_26().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_26, grammarAccess.getRailSegmentAccess().getOC_LN_3EnumLiteralDeclaration_26());
                     			
 
                     }
@@ -5080,15 +5080,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 28 :
-                    // InternalRailSL.g:1702:3: (enumLiteral_27= 'KH_ST_3' )
+                    // InternalRailSL.g:1702:3: (enumLiteral_27= 'OC_LN_4' )
                     {
-                    // InternalRailSL.g:1702:3: (enumLiteral_27= 'KH_ST_3' )
-                    // InternalRailSL.g:1703:4: enumLiteral_27= 'KH_ST_3'
+                    // InternalRailSL.g:1702:3: (enumLiteral_27= 'OC_LN_4' )
+                    // InternalRailSL.g:1703:4: enumLiteral_27= 'OC_LN_4'
                     {
                     enumLiteral_27=(Token)match(input,92,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_3EnumLiteralDeclaration_27().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_27, grammarAccess.getRailSegmentAccess().getKH_ST_3EnumLiteralDeclaration_27());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_4EnumLiteralDeclaration_27().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_27, grammarAccess.getRailSegmentAccess().getOC_LN_4EnumLiteralDeclaration_27());
                     			
 
                     }
@@ -5097,15 +5097,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 29 :
-                    // InternalRailSL.g:1710:3: (enumLiteral_28= 'KH_ST_4' )
+                    // InternalRailSL.g:1710:3: (enumLiteral_28= 'OC_LN_5' )
                     {
-                    // InternalRailSL.g:1710:3: (enumLiteral_28= 'KH_ST_4' )
-                    // InternalRailSL.g:1711:4: enumLiteral_28= 'KH_ST_4'
+                    // InternalRailSL.g:1710:3: (enumLiteral_28= 'OC_LN_5' )
+                    // InternalRailSL.g:1711:4: enumLiteral_28= 'OC_LN_5'
                     {
                     enumLiteral_28=(Token)match(input,93,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_4EnumLiteralDeclaration_28().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_28, grammarAccess.getRailSegmentAccess().getKH_ST_4EnumLiteralDeclaration_28());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_5EnumLiteralDeclaration_28().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_28, grammarAccess.getRailSegmentAccess().getOC_LN_5EnumLiteralDeclaration_28());
                     			
 
                     }
@@ -5114,15 +5114,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 30 :
-                    // InternalRailSL.g:1718:3: (enumLiteral_29= 'KH_ST_5' )
+                    // InternalRailSL.g:1718:3: (enumLiteral_29= 'OC_JCT_0' )
                     {
-                    // InternalRailSL.g:1718:3: (enumLiteral_29= 'KH_ST_5' )
-                    // InternalRailSL.g:1719:4: enumLiteral_29= 'KH_ST_5'
+                    // InternalRailSL.g:1718:3: (enumLiteral_29= 'OC_JCT_0' )
+                    // InternalRailSL.g:1719:4: enumLiteral_29= 'OC_JCT_0'
                     {
                     enumLiteral_29=(Token)match(input,94,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_5EnumLiteralDeclaration_29().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_29, grammarAccess.getRailSegmentAccess().getKH_ST_5EnumLiteralDeclaration_29());
+                    				current = grammarAccess.getRailSegmentAccess().getOC_JCT_0EnumLiteralDeclaration_29().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_29, grammarAccess.getRailSegmentAccess().getOC_JCT_0EnumLiteralDeclaration_29());
                     			
 
                     }
@@ -5131,15 +5131,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 31 :
-                    // InternalRailSL.g:1726:3: (enumLiteral_30= 'KH_ST_6' )
+                    // InternalRailSL.g:1726:3: (enumLiteral_30= 'IC_JCT_0' )
                     {
-                    // InternalRailSL.g:1726:3: (enumLiteral_30= 'KH_ST_6' )
-                    // InternalRailSL.g:1727:4: enumLiteral_30= 'KH_ST_6'
+                    // InternalRailSL.g:1726:3: (enumLiteral_30= 'IC_JCT_0' )
+                    // InternalRailSL.g:1727:4: enumLiteral_30= 'IC_JCT_0'
                     {
                     enumLiteral_30=(Token)match(input,95,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKH_ST_6EnumLiteralDeclaration_30().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_30, grammarAccess.getRailSegmentAccess().getKH_ST_6EnumLiteralDeclaration_30());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_JCT_0EnumLiteralDeclaration_30().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_30, grammarAccess.getRailSegmentAccess().getIC_JCT_0EnumLiteralDeclaration_30());
                     			
 
                     }
@@ -5148,15 +5148,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 32 :
-                    // InternalRailSL.g:1734:3: (enumLiteral_31= 'KIO_LN_0' )
+                    // InternalRailSL.g:1734:3: (enumLiteral_31= 'IC_LN_0' )
                     {
-                    // InternalRailSL.g:1734:3: (enumLiteral_31= 'KIO_LN_0' )
-                    // InternalRailSL.g:1735:4: enumLiteral_31= 'KIO_LN_0'
+                    // InternalRailSL.g:1734:3: (enumLiteral_31= 'IC_LN_0' )
+                    // InternalRailSL.g:1735:4: enumLiteral_31= 'IC_LN_0'
                     {
                     enumLiteral_31=(Token)match(input,96,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKIO_LN_0EnumLiteralDeclaration_31().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_31, grammarAccess.getRailSegmentAccess().getKIO_LN_0EnumLiteralDeclaration_31());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_0EnumLiteralDeclaration_31().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_31, grammarAccess.getRailSegmentAccess().getIC_LN_0EnumLiteralDeclaration_31());
                     			
 
                     }
@@ -5165,15 +5165,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 33 :
-                    // InternalRailSL.g:1742:3: (enumLiteral_32= 'KIO_LN_1' )
+                    // InternalRailSL.g:1742:3: (enumLiteral_32= 'IC_LN_1' )
                     {
-                    // InternalRailSL.g:1742:3: (enumLiteral_32= 'KIO_LN_1' )
-                    // InternalRailSL.g:1743:4: enumLiteral_32= 'KIO_LN_1'
+                    // InternalRailSL.g:1742:3: (enumLiteral_32= 'IC_LN_1' )
+                    // InternalRailSL.g:1743:4: enumLiteral_32= 'IC_LN_1'
                     {
                     enumLiteral_32=(Token)match(input,97,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getKIO_LN_1EnumLiteralDeclaration_32().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_32, grammarAccess.getRailSegmentAccess().getKIO_LN_1EnumLiteralDeclaration_32());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_1EnumLiteralDeclaration_32().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_32, grammarAccess.getRailSegmentAccess().getIC_LN_1EnumLiteralDeclaration_32());
                     			
 
                     }
@@ -5182,15 +5182,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 34 :
-                    // InternalRailSL.g:1750:3: (enumLiteral_33= 'OC_JCT_0' )
+                    // InternalRailSL.g:1750:3: (enumLiteral_33= 'IC_LN_2' )
                     {
-                    // InternalRailSL.g:1750:3: (enumLiteral_33= 'OC_JCT_0' )
-                    // InternalRailSL.g:1751:4: enumLiteral_33= 'OC_JCT_0'
+                    // InternalRailSL.g:1750:3: (enumLiteral_33= 'IC_LN_2' )
+                    // InternalRailSL.g:1751:4: enumLiteral_33= 'IC_LN_2'
                     {
                     enumLiteral_33=(Token)match(input,98,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_JCT_0EnumLiteralDeclaration_33().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_33, grammarAccess.getRailSegmentAccess().getOC_JCT_0EnumLiteralDeclaration_33());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_2EnumLiteralDeclaration_33().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_33, grammarAccess.getRailSegmentAccess().getIC_LN_2EnumLiteralDeclaration_33());
                     			
 
                     }
@@ -5199,15 +5199,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 35 :
-                    // InternalRailSL.g:1758:3: (enumLiteral_34= 'OC_LN_0' )
+                    // InternalRailSL.g:1758:3: (enumLiteral_34= 'IC_LN_3' )
                     {
-                    // InternalRailSL.g:1758:3: (enumLiteral_34= 'OC_LN_0' )
-                    // InternalRailSL.g:1759:4: enumLiteral_34= 'OC_LN_0'
+                    // InternalRailSL.g:1758:3: (enumLiteral_34= 'IC_LN_3' )
+                    // InternalRailSL.g:1759:4: enumLiteral_34= 'IC_LN_3'
                     {
                     enumLiteral_34=(Token)match(input,99,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_0EnumLiteralDeclaration_34().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_34, grammarAccess.getRailSegmentAccess().getOC_LN_0EnumLiteralDeclaration_34());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_3EnumLiteralDeclaration_34().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_34, grammarAccess.getRailSegmentAccess().getIC_LN_3EnumLiteralDeclaration_34());
                     			
 
                     }
@@ -5216,15 +5216,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 36 :
-                    // InternalRailSL.g:1766:3: (enumLiteral_35= 'OC_LN_1' )
+                    // InternalRailSL.g:1766:3: (enumLiteral_35= 'IC_LN_4' )
                     {
-                    // InternalRailSL.g:1766:3: (enumLiteral_35= 'OC_LN_1' )
-                    // InternalRailSL.g:1767:4: enumLiteral_35= 'OC_LN_1'
+                    // InternalRailSL.g:1766:3: (enumLiteral_35= 'IC_LN_4' )
+                    // InternalRailSL.g:1767:4: enumLiteral_35= 'IC_LN_4'
                     {
                     enumLiteral_35=(Token)match(input,100,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_1EnumLiteralDeclaration_35().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_35, grammarAccess.getRailSegmentAccess().getOC_LN_1EnumLiteralDeclaration_35());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_4EnumLiteralDeclaration_35().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_35, grammarAccess.getRailSegmentAccess().getIC_LN_4EnumLiteralDeclaration_35());
                     			
 
                     }
@@ -5233,15 +5233,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 37 :
-                    // InternalRailSL.g:1774:3: (enumLiteral_36= 'OC_LN_2' )
+                    // InternalRailSL.g:1774:3: (enumLiteral_36= 'IC_LN_5' )
                     {
-                    // InternalRailSL.g:1774:3: (enumLiteral_36= 'OC_LN_2' )
-                    // InternalRailSL.g:1775:4: enumLiteral_36= 'OC_LN_2'
+                    // InternalRailSL.g:1774:3: (enumLiteral_36= 'IC_LN_5' )
+                    // InternalRailSL.g:1775:4: enumLiteral_36= 'IC_LN_5'
                     {
                     enumLiteral_36=(Token)match(input,101,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_2EnumLiteralDeclaration_36().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_36, grammarAccess.getRailSegmentAccess().getOC_LN_2EnumLiteralDeclaration_36());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_LN_5EnumLiteralDeclaration_36().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_36, grammarAccess.getRailSegmentAccess().getIC_LN_5EnumLiteralDeclaration_36());
                     			
 
                     }
@@ -5250,15 +5250,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 38 :
-                    // InternalRailSL.g:1782:3: (enumLiteral_37= 'OC_LN_3' )
+                    // InternalRailSL.g:1782:3: (enumLiteral_37= 'IC_ST_0' )
                     {
-                    // InternalRailSL.g:1782:3: (enumLiteral_37= 'OC_LN_3' )
-                    // InternalRailSL.g:1783:4: enumLiteral_37= 'OC_LN_3'
+                    // InternalRailSL.g:1782:3: (enumLiteral_37= 'IC_ST_0' )
+                    // InternalRailSL.g:1783:4: enumLiteral_37= 'IC_ST_0'
                     {
                     enumLiteral_37=(Token)match(input,102,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_3EnumLiteralDeclaration_37().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_37, grammarAccess.getRailSegmentAccess().getOC_LN_3EnumLiteralDeclaration_37());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_0EnumLiteralDeclaration_37().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_37, grammarAccess.getRailSegmentAccess().getIC_ST_0EnumLiteralDeclaration_37());
                     			
 
                     }
@@ -5267,15 +5267,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 39 :
-                    // InternalRailSL.g:1790:3: (enumLiteral_38= 'OC_LN_4' )
+                    // InternalRailSL.g:1790:3: (enumLiteral_38= 'IC_ST_1' )
                     {
-                    // InternalRailSL.g:1790:3: (enumLiteral_38= 'OC_LN_4' )
-                    // InternalRailSL.g:1791:4: enumLiteral_38= 'OC_LN_4'
+                    // InternalRailSL.g:1790:3: (enumLiteral_38= 'IC_ST_1' )
+                    // InternalRailSL.g:1791:4: enumLiteral_38= 'IC_ST_1'
                     {
                     enumLiteral_38=(Token)match(input,103,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_4EnumLiteralDeclaration_38().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_38, grammarAccess.getRailSegmentAccess().getOC_LN_4EnumLiteralDeclaration_38());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_1EnumLiteralDeclaration_38().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_38, grammarAccess.getRailSegmentAccess().getIC_ST_1EnumLiteralDeclaration_38());
                     			
 
                     }
@@ -5284,15 +5284,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 40 :
-                    // InternalRailSL.g:1798:3: (enumLiteral_39= 'OC_LN_5' )
+                    // InternalRailSL.g:1798:3: (enumLiteral_39= 'IC_ST_2' )
                     {
-                    // InternalRailSL.g:1798:3: (enumLiteral_39= 'OC_LN_5' )
-                    // InternalRailSL.g:1799:4: enumLiteral_39= 'OC_LN_5'
+                    // InternalRailSL.g:1798:3: (enumLiteral_39= 'IC_ST_2' )
+                    // InternalRailSL.g:1799:4: enumLiteral_39= 'IC_ST_2'
                     {
                     enumLiteral_39=(Token)match(input,104,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_LN_5EnumLiteralDeclaration_39().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_39, grammarAccess.getRailSegmentAccess().getOC_LN_5EnumLiteralDeclaration_39());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_2EnumLiteralDeclaration_39().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_39, grammarAccess.getRailSegmentAccess().getIC_ST_2EnumLiteralDeclaration_39());
                     			
 
                     }
@@ -5301,15 +5301,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 41 :
-                    // InternalRailSL.g:1806:3: (enumLiteral_40= 'OC_ST_0' )
+                    // InternalRailSL.g:1806:3: (enumLiteral_40= 'IC_ST_3' )
                     {
-                    // InternalRailSL.g:1806:3: (enumLiteral_40= 'OC_ST_0' )
-                    // InternalRailSL.g:1807:4: enumLiteral_40= 'OC_ST_0'
+                    // InternalRailSL.g:1806:3: (enumLiteral_40= 'IC_ST_3' )
+                    // InternalRailSL.g:1807:4: enumLiteral_40= 'IC_ST_3'
                     {
                     enumLiteral_40=(Token)match(input,105,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_0EnumLiteralDeclaration_40().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_40, grammarAccess.getRailSegmentAccess().getOC_ST_0EnumLiteralDeclaration_40());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_3EnumLiteralDeclaration_40().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_40, grammarAccess.getRailSegmentAccess().getIC_ST_3EnumLiteralDeclaration_40());
                     			
 
                     }
@@ -5318,15 +5318,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 42 :
-                    // InternalRailSL.g:1814:3: (enumLiteral_41= 'OC_ST_1' )
+                    // InternalRailSL.g:1814:3: (enumLiteral_41= 'IC_ST_4' )
                     {
-                    // InternalRailSL.g:1814:3: (enumLiteral_41= 'OC_ST_1' )
-                    // InternalRailSL.g:1815:4: enumLiteral_41= 'OC_ST_1'
+                    // InternalRailSL.g:1814:3: (enumLiteral_41= 'IC_ST_4' )
+                    // InternalRailSL.g:1815:4: enumLiteral_41= 'IC_ST_4'
                     {
                     enumLiteral_41=(Token)match(input,106,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_1EnumLiteralDeclaration_41().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_41, grammarAccess.getRailSegmentAccess().getOC_ST_1EnumLiteralDeclaration_41());
+                    				current = grammarAccess.getRailSegmentAccess().getIC_ST_4EnumLiteralDeclaration_41().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_41, grammarAccess.getRailSegmentAccess().getIC_ST_4EnumLiteralDeclaration_41());
                     			
 
                     }
@@ -5335,15 +5335,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 43 :
-                    // InternalRailSL.g:1822:3: (enumLiteral_42= 'OC_ST_2' )
+                    // InternalRailSL.g:1822:3: (enumLiteral_42= 'IO_LN_0' )
                     {
-                    // InternalRailSL.g:1822:3: (enumLiteral_42= 'OC_ST_2' )
-                    // InternalRailSL.g:1823:4: enumLiteral_42= 'OC_ST_2'
+                    // InternalRailSL.g:1822:3: (enumLiteral_42= 'IO_LN_0' )
+                    // InternalRailSL.g:1823:4: enumLiteral_42= 'IO_LN_0'
                     {
                     enumLiteral_42=(Token)match(input,107,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_2EnumLiteralDeclaration_42().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_42, grammarAccess.getRailSegmentAccess().getOC_ST_2EnumLiteralDeclaration_42());
+                    				current = grammarAccess.getRailSegmentAccess().getIO_LN_0EnumLiteralDeclaration_42().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_42, grammarAccess.getRailSegmentAccess().getIO_LN_0EnumLiteralDeclaration_42());
                     			
 
                     }
@@ -5352,15 +5352,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 44 :
-                    // InternalRailSL.g:1830:3: (enumLiteral_43= 'OC_ST_3' )
+                    // InternalRailSL.g:1830:3: (enumLiteral_43= 'IO_LN_1' )
                     {
-                    // InternalRailSL.g:1830:3: (enumLiteral_43= 'OC_ST_3' )
-                    // InternalRailSL.g:1831:4: enumLiteral_43= 'OC_ST_3'
+                    // InternalRailSL.g:1830:3: (enumLiteral_43= 'IO_LN_1' )
+                    // InternalRailSL.g:1831:4: enumLiteral_43= 'IO_LN_1'
                     {
                     enumLiteral_43=(Token)match(input,108,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_3EnumLiteralDeclaration_43().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_43, grammarAccess.getRailSegmentAccess().getOC_ST_3EnumLiteralDeclaration_43());
+                    				current = grammarAccess.getRailSegmentAccess().getIO_LN_1EnumLiteralDeclaration_43().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_43, grammarAccess.getRailSegmentAccess().getIO_LN_1EnumLiteralDeclaration_43());
                     			
 
                     }
@@ -5369,15 +5369,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 45 :
-                    // InternalRailSL.g:1838:3: (enumLiteral_44= 'OC_ST_4' )
+                    // InternalRailSL.g:1838:3: (enumLiteral_44= 'IO_LN_2' )
                     {
-                    // InternalRailSL.g:1838:3: (enumLiteral_44= 'OC_ST_4' )
-                    // InternalRailSL.g:1839:4: enumLiteral_44= 'OC_ST_4'
+                    // InternalRailSL.g:1838:3: (enumLiteral_44= 'IO_LN_2' )
+                    // InternalRailSL.g:1839:4: enumLiteral_44= 'IO_LN_2'
                     {
                     enumLiteral_44=(Token)match(input,109,FOLLOW_2); 
 
-                    				current = grammarAccess.getRailSegmentAccess().getOC_ST_4EnumLiteralDeclaration_44().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_44, grammarAccess.getRailSegmentAccess().getOC_ST_4EnumLiteralDeclaration_44());
+                    				current = grammarAccess.getRailSegmentAccess().getIO_LN_2EnumLiteralDeclaration_44().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_44, grammarAccess.getRailSegmentAccess().getIO_LN_2EnumLiteralDeclaration_44());
                     			
 
                     }

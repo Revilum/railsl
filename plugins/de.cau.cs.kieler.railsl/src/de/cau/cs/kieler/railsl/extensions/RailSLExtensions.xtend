@@ -96,7 +96,7 @@ class RailSLExtensions {
     }
 
     def boolean parseCrossingSetting(CrossingStatement cStatement) {
-        // OPEN is default value, so set settting to false
+        // OPEN is default value, so set setting to false
         return !cStatement.mode.equals(CrossingMode.OPEN)
     }
 
