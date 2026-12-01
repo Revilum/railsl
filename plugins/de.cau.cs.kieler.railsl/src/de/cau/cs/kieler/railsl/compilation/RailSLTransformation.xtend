@@ -49,6 +49,7 @@ import de.cau.cs.kieler.sccharts.extensions.SCChartsActionExtensions
 import de.cau.cs.kieler.sccharts.extensions.SCChartsControlflowRegionExtensions
 import de.cau.cs.kieler.sccharts.extensions.SCChartsStateExtensions
 import de.cau.cs.kieler.sccharts.extensions.SCChartsTransitionExtensions
+import de.cau.cs.kieler.annotations.AnnotationsFactory
 import java.util.ArrayList
 import java.util.HashMap
 import de.cau.cs.kieler.kexpressions.KExpressionsFactory
@@ -166,8 +167,8 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         // TODO: maybe rename this if Daniel finally adds chart renaming in KiCoOO
         chart.name = "Interface"
         // I N T E R F A C E
-        // input bool contacts[48][2][2];
-        val contactsDecl = createBoolDeclaration
+        // input int contacts[48][2][2];
+        val contactsDecl = createIntDeclaration
         contactsDecl.input = true;
         val contacts = createValuedObject("contacts")
         contacts.cardinalities.add(createIntValue(NUM_OF_SEGMENTS))
@@ -206,7 +207,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         valObjects.put("points", points)
 
         // output bool signals[48][2][3];
-        val signalsDecl = createIntDeclaration
+        val signalsDecl = createBoolDeclaration
         signalsDecl.output = true
         val signals = createValuedObject("signals")
         signals.cardinalities.add(createIntValue(NUM_OF_SEGMENTS))
@@ -229,42 +230,35 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         chart.declarations.add(lightsDecl)
         valObjects.put("lights", lights)
 
-        //TODO transform to timed automata
-        
+
+        // clk clock
+        // annotation for the clock so that it works across regions. Not sure if we need it.
+       /*val clocksUseSD = AnnotationsFactory.eINSTANCE.createTagAnnotation
+        clocksUseSD.name = "ClocksUseSD"
+        chart.annotations += clocksUseSD*/
         val clock = KExpressionsFactory.eINSTANCE.createValuedObject => [
             name = "clk"
         ]
-        val declaration = KExpressionsFactory.eINSTANCE.createVariableDeclaration => [
+        val clockDeclaration = KExpressionsFactory.eINSTANCE.createVariableDeclaration => [
             type = ValueType.CLOCK
             valuedObjects += clock
         ]
-        chart.declarations.add(declaration)
+        chart.declarations.add(clockDeclaration)
         valObjects.put("clk", clock)
 
         // output bool closeGate
-        val crossingDecl = createBoolDeclaration
-        crossingDecl.output = true
-        val closeGate = createValuedObject("crossing")
-        crossingDecl.attach(closeGate)
-        crossingDecl.annotations.add(createStringAnnotation("Wrapper", "crossing"))
+        val closeGateDecl = createBoolDeclaration
+        closeGateDecl.output = true
+        val closeGate = createValuedObject("closeGate")
+        closeGateDecl.attach(closeGate)
+        closeGateDecl.annotations.add(createStringAnnotation("Wrapper", "closeGate"))
 
-        chart.declarations.add(crossingDecl)
-        valObjects.put("crossing", closeGate);
+        chart.declarations.add(closeGateDecl)
+        valObjects.put("closeGate", closeGate);
 
         // C O N S T A N T S
         
         // track name constants
-//        for (var i = 0; i < NUM_OF_SEGMENTS; i++) {
-//            val trackConstantDecl = createIntDeclaration
-//            trackConstantDecl.const = true
-//            val name = RailSLExtensions::constants.get(i)
-//            val valObject = createValuedObject(name)
-//            valObject.initialValue = createIntValue(i)
-//            trackConstantDecl.attach(valObject)
-//            
-//            chart.declarations.add(trackConstantDecl)
-//            valObjects.put(name, valObject)
-//        }
         var i = 0
         for (segment: RailSegment.values()) {
             val trackConstantDecl = createIntDeclaration
@@ -638,7 +632,57 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         
         // Parse information from statement object 
         val contactIndex = cwStatement.parseContactIndex
-        val delay = (if(cwStatement.event.equals(ContactEvent.REACH)) 1 else 2)
+        val modCounter = (if(cwStatement.event.equals(ContactEvent.REACH)) 1 else 0)
+        
+        // Fetch variable contacts from root SCChart
+        val contacts = valObjects.get("contacts")
+        
+        // contacts[track][first|second][count]
+        val contactCountExp = contacts.reference => [
+            indices += valObjects.get(cwStatement.segment.toString()).reference
+            indices += valObjects.get(cwStatement.contact + "Contact").reference
+            indices += createIntValue(1)
+        ]
+        
+        val contactCountExp2 = contacts.reference => [
+            indices += valObjects.get(cwStatement.segment.toString()).reference
+            indices += valObjects.get(cwStatement.contact + "Contact").reference
+            indices += createIntValue(1)
+        ]
+        
+        val contactCountExp3 = contacts.reference => [
+            indices += valObjects.get(cwStatement.segment.toString()).reference
+            indices += valObjects.get(cwStatement.contact + "Contact").reference
+            indices += createIntValue(1)
+        ]
+       
+        // contactChange = contacts[track][first|second][count] != pre(contacts[track][first|second][count])
+        val contactChangeExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+            operator = OperatorType.NE
+            subExpressions += contactCountExp
+            subExpressions += createPreExpression(contactCountExp2)
+        ]
+        
+        // contactMod = contacts[track][first|second][count] % 2
+        val contactModExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+            operator = OperatorType.MOD
+            subExpressions += contactCountExp3
+            subExpressions += createIntValue(2)
+        ]
+        
+        // contactModEQ = contactMod == modCounter
+        val contactModEQExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+            operator = OperatorType.EQ
+            subExpressions += contactModExp
+            subExpressions += createIntValue(modCounter)
+        ]
+        
+        // contactTrigger = contactChange && contactModEQ
+        val contactTriggerExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+            operator = OperatorType.LOGICAL_AND
+            subExpressions += contactChangeExp
+            subExpressions += contactModEQExp
+        ]
 
         // Create all required states
         var region = state.createControlflowRegion(cwStatement.event + "_contact_" + contactIndex + "_" + 
@@ -646,17 +690,12 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         var init = region.createInitialState("init")
         var done = region.createFinalState("done");
         var transition = init.createImmediateTransitionTo(done)
-        transition.triggerDelay = delay
-
-        // Fetch variable contacts from root SCChart
-        val contacts = valObjects.get("contacts")
-
-        // Set the transition trigger to check for the contact 
-        transition.trigger = contacts.reference => [
-            indices += valObjects.get(cwStatement.segment.toString()).reference
-            indices += valObjects.get(cwStatement.contact + "Contact").reference
-            indices += createIntValue(1)
-        ]
+        
+        /*
+         cont = contacts[track][first|second][count]
+         cont != pre(cont) && (cont % 2) == modCounter
+         */
+        transition.trigger = contactTriggerExp
     }
 
     /**
@@ -668,20 +707,25 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         state.label = "_" + getStateID + "_TimeWait"
         state.name = state.label
         
-        var clock = valObjects.get("clk")
-        
         var region = state.createControlflowRegion("Wait_" + twStatement.time)
         var init = region.createInitialState("init")
         var done = region.createFinalState("done")
         
-        val clockReference = KExpressionsFactory.eINSTANCE.createValuedObjectReference
-        clockReference.valuedObject = clock
+        val clock = KExpressionsFactory.eINSTANCE.createValuedObject => [
+            name = "clk"
+        ]
+        
+        val clockDeclaration = KExpressionsFactory.eINSTANCE.createVariableDeclaration => [
+            type = ValueType.CLOCK
+            valuedObjects += clock
+        ]
+        region.declarations.add(clockDeclaration)
         
         val waitExpression = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
             operator = OperatorType.GEQ
-            subExpressions += clockReference
+            subExpressions += clock.reference
             subExpressions += KExpressionsFactory.eINSTANCE.createIntValue => [
-                value = twStatement.time
+                value = twStatement.time * 1000
             ]
         ] 
         
