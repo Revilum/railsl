@@ -134,8 +134,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * The number of lights that exist in the railway installation.
      */
     public static val NUM_OF_LIGHTS = 24
-    
-    static val speedValues = new HashMap<String, Integer>()
 
     /**
      * Helper variable to count region IDs
@@ -178,11 +176,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         contactsDecl.annotations.add(createStringAnnotation("Wrapper", "contacts"));
 
         chart.declarations.add(contactsDecl)
-        valObjects.put("contacts", contacts)
-        
-        speedValues.put("stop", 0)
-        speedValues.put("slow", SPEED_SLOW)
-        speedValues.put("full", SPEED_FULL)        
+        valObjects.put("contacts", contacts)      
 
         // output int trackspeeds[48];
         val tracksDecl = createIntDeclaration
@@ -581,20 +575,16 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         
         val region = state.createControlflowRegion("Set_tracks")
         
-        var speedString = ""
-        var signalString = ""
+        var speed = 0
         switch (stStatement.speed) {
         	case FULL: {
-                speedString = "full"
-                signalString = "green"
+                speed = SPEED_FULL
         	}
             case SLOW: {
-                speedString = "slow"
-                signalString = "yellow"
+                speed = SPEED_SLOW
             }
         	default: {
-                speedString = "stop"
-                signalString = "red"
+                speed = 0
         	}
         }
         val direction = parseDirection(stStatement)
@@ -603,7 +593,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
 
         // Fetch variables tracks and signals from root SCChart
         val tracks = valObjects.get("trackSpeeds")
-        val signals = valObjects.get("signals")
 
         // Create a state for each segment to be set and connect them with immediate transitions
         // Each transition will trigger one field of each of the arrays to be set
@@ -611,7 +600,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             var nextState = region.createState("_S" + i)
             var transition = currentState.createImmediateTransitionTo(nextState)
             // Set the track speed and direction
-            transition.addEffect(tracks.createAssignment(createIntValue((direction == 1 ? 1 : -1) * speedValues.get(speedString))) => [
+            transition.addEffect(tracks.createAssignment(createIntValue((direction == 1 ? 1 : -1) * speed)) => [
                 indices += valObjects.get(segment.toString()).reference
             ])
 
