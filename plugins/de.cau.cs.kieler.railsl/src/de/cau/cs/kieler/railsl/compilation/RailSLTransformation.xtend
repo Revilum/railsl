@@ -285,34 +285,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         chart.declarations.add(straightDecl)
         valObjects.put("STRAIGHT", straightValObject)
         
-        // contacts direction
-        
-        val dirNoneDecl = createIntDeclaration
-        dirNoneDecl.const = true
-        val dirNoneValObject = createValuedObject("DIR_NONE")
-        dirNoneValObject.initialValue = createIntValue(0)
-        dirNoneDecl.attach(dirNoneValObject)
-        
-        chart.declarations.add(dirNoneDecl)
-        valObjects.put("DIR_NONE", dirNoneValObject)
-        
-        val dirForwardDecl = createIntDeclaration
-        dirForwardDecl.const = true
-        val dirForwardValObject = createValuedObject("DIR_FORWARD")
-        dirForwardValObject.initialValue = createIntValue(1)
-        dirForwardDecl.attach(dirForwardValObject)
-        
-        chart.declarations.add(dirForwardDecl)
-        valObjects.put("DIR_FORWARD", dirForwardValObject)
-        
-        val dirBackwardDecl = createIntDeclaration
-        dirBackwardDecl.const = true
-        val dirBackwardValObject = createValuedObject("DIR_BACKWARD")
-        dirBackwardValObject.initialValue = createIntValue(2)
-        dirBackwardDecl.attach(dirBackwardValObject)
-        
-        chart.declarations.add(dirBackwardDecl)
-        valObjects.put("DIR_BACKWARD", dirBackwardValObject)
         
         val firstContactDecl = createIntDeclaration
         firstContactDecl.const = true
@@ -354,8 +326,13 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     
         // A C T U A L   D I A G R A M   S Y N T H E S I S
         nextStateID = 0
-        block.compile(chart)
-
+        
+        //TODO top level loops might now work.
+        val region = chart.createControlflowRegion("Controller")
+        val initalState = region.createInitialState("init")
+        val lastState = block.compile(region, initalState)
+        lastState.setFinal
+        
         return chart;
     }
 
@@ -368,45 +345,25 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * <p>
      * After each statement, one tick passes with no actions taken.
      */
-    def Region compile(Block block, State chart) {
+    def State compile(Block block, ControlflowRegion region, State startState) {
 
-        var region = chart.createControlflowRegion("Thread_" + getRegionID)
-        var currentState = region.createInitialState("init")
+        //var region = chart.createControlflowRegion("Thread_" + getRegionID)
+        var lastState = startState
 
         // For each statement, create a state representing the behavior of the statement
         for (statement : block.statements) {
-            var state = statement.compile(region)
-            if (currentState != region.initialState) {
-                // Add tick boundary
-                var termTransition = currentState.createTransitionTo(state)
-                termTransition.setTypeTermination
-            } else {
-                // Add immediate transition from initial state to next state
-                var transition = currentState.createTransitionTo(state)
-                transition.setImmediate
-            }
+            val newState = statement.compile(region, lastState)
+            val transition = lastState.createTransitionTo(newState)
+            transition.setImmediate
 
-            currentState = state
+            lastState = newState
         }
 
-        if (block.end.equals(BlockEnd.END)) {
-            // Create final state
-            val done = region.createFinalState("done")
-            currentState.createImmediateTransitionTo(done).setTypeTermination
-        } else {
-            // Loop back to initial state
-            // TODO this should work, but currently doesn't
-//            var loopbackTransition = currentState.createTransitionTo(region.initialState)
-//            loopbackTransition.setTypeTermination
-//            loopbackTransition.delay = DelayType.DELAYED
-
-            // Temporary fix
-            val helperState = region.createState("");
-            currentState.createTransitionTo(helperState).setTypeTermination
-            helperState.createTransitionTo(region.initialState).setNotImmediate
+        if (block.end.equals(BlockEnd.LOOP)) {
+            lastState.createTransitionTo(region.initialState).setNotImmediate
         }
         
-        return region
+        return lastState
     }
 
     /**
@@ -415,42 +372,34 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * The state will be located within the region passed as an argument.
      * The state will in itself contain various simple states.
      */
-    def State compile(Statement statement, ControlflowRegion region) {
-
-        var state = region.createState("");
+    def State compile(Statement statement, ControlflowRegion region, State lastState) {
 
         if (statement instanceof TimeWaitStatement) {
-            state.makeTimeWaitStatement(statement as TimeWaitStatement)
+            return lastState.makeTimeWaitStatement(region, statement as TimeWaitStatement)
         } else if (statement instanceof ContactWaitStatement) {
-            state.makeContactWaitStatement(statement as ContactWaitStatement)
+            return lastState.makeContactWaitStatement(region, statement as ContactWaitStatement)
         } else if (statement instanceof TrackStatement) {
-            state.makeTrackStatement(statement as TrackStatement)
+            return lastState.makeTrackStatement(region, statement as TrackStatement)
         } else if (statement instanceof PointStatement) {
-            state.makePointStatement(statement as PointStatement)
+            return lastState.makePointStatement(region, statement as PointStatement)
         } else if (statement instanceof LightStatement) {
-            state.makeLightStatement(statement as LightStatement)
+            return lastState.makeLightStatement(region, statement as LightStatement)
         } else if (statement instanceof ConditionalStatement) {
-            state.makeConditionalStatement(statement as ConditionalStatement)
+            return lastState.makeConditionalStatement(region, statement as ConditionalStatement)
         } else if (statement instanceof ParallelStatement) {
-            state.makeParallelStatement(statement as ParallelStatement)  
+            return lastState.makeParallelStatement(region, statement as ParallelStatement)  
         } else if (statement instanceof CrossingStatement) {
-            state.makeCrossingStatement(statement as CrossingStatement)
+            return lastState.makeCrossingStatement(region, statement as CrossingStatement)
         } else if (statement instanceof Block) {
-            compile(statement as Block, state)
+            return compile(statement as Block, region, lastState)
         } else {
             throw new IllegalArgumentException("Statement needs to be one of the legal options, but is " + statement)
         }
-
-        return state
     }
 
-    def void makeCrossingStatement(State state, CrossingStatement cStatement) {
-        state.label = "_" + getStateID() + "_Crossing"
-        state.name = state.label
-        val region = state.createControlflowRegion(cStatement.mode + "_crossing")
-        var init = region.createInitialState("init")
-        var done = region.createFinalState("done")
-        var transition = init.createImmediateTransitionTo(done)
+    def State makeCrossingStatement(State connector, ControlflowRegion region, CrossingStatement cStatement) {
+        var done = region.createState("_Crossing" + getStateID())
+        var transition = connector.createImmediateTransitionTo(done)
 
         // Fetch variable closeGate from root SCChart
         val crossing = valObjects.get("closeGate")
@@ -458,6 +407,8 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         transition.addEffect(
             crossing.createAssignment(createBoolValue(cStatement.parseCrossingSetting))
         )
+        
+        return done
     }
 
     /**
@@ -465,42 +416,30 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * 
      * Each line is represented by its own state with internal behavior.
      */
-    def void makeConditionalStatement(State state, ConditionalStatement cStatement) {
-        state.label = "_" + getStateID() + "_Conditional"
-        state.name = state.label
-        var i = 0;
-
+    def State makeConditionalStatement(State state, ControlflowRegion region, ConditionalStatement cStatement) {
         // Fetch variable contacts from root SCChart
         val contacts = valObjects.get("contacts")
-        var expressions = new ArrayList<Expression>()
-
-        val region = state.createControlflowRegion("")
-        region.createInitialState("init")
-        region.createFinalState("done")
-
-        // create trigger expressions for each statement
-        for (line : cStatement.lines) {
-            expressions.add(contacts.reference => [
-                    indices += valObjects.get(line.segment.toString()).reference
-                    indices += valObjects.get(line.contact + "Contact").reference
-                    indices += createIntValue(1)
-                ])
-            i++
-        }
+        val finalState = region.createState("done")
 
         // create states for each line and connect them accordingly
         var j = 0
         for (line : cStatement.lines) {
-            var currentState = region.createState("Alternative_" + j)
-            line.block.compile(currentState)
-            val trans = region.initialState.createImmediateTransitionTo(currentState)
-            trans.trigger = expressions.get(j)
+            val expression = contacts.reference => [
+                    indices += valObjects.get(line.segment.toString()).reference
+                    indices += valObjects.get(line.contact + "Contact").reference
+                    indices += createIntValue(1)
+                ]
+                
+            var alternativeState = region.createState("Alternative_" + j)
+            val finalBranchState = line.block.compile(region, alternativeState)
+            val trans = state.createImmediateTransitionTo(alternativeState)
+            trans.trigger = expression
             trans.specificPriority = j + 1
-            val termTrans = currentState.createTransitionTo(region.allFinalStates.head)
-            termTrans.setTypeTermination
-            termTrans.setNotImmediate
+            (finalBranchState as State).createImmediateTransitionTo(finalState)
             j++
         }
+        
+        return finalState
     }
 
     /**
@@ -508,30 +447,22 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * 
      * This state sets one or multiple lights to a certain setting.
      */
-    def void makeLightStatement(State state, LightStatement lStatement) {
-        state.label = "_" + getStateID() + "_Light"
-        state.name = state.label
-
-        val region = state.createControlflowRegion("Set_lights")
-        var currentState = region.createInitialState("init")
-        var i = 0
-
+    def State makeLightStatement(State startState, ControlflowRegion region, LightStatement lStatement) {
         // Fetch variable lights from root SCChart
         val lights = valObjects.get("lights")
-
+        var lastState = startState
         // Create a state for each light to be set and connect them with immediate transitions
         // Each transition will trigger one field of the array to be set
         for (light : lStatement.lights) {
-            var nextState = region.createState("_S" + i)
-            var transition = currentState.createImmediateTransitionTo(nextState)
+            var nextState = region.createState("_L" + getStateID())
+            var transition = lastState.createImmediateTransitionTo(nextState)
             transition.addEffect(lights.createAssignment(createBoolValue(lStatement.state.literal == "on" ? true : false)) => [
                 indices += createIntValue(light)
             ])
-            currentState = nextState
-            i++
+            lastState = nextState
         }
-        currentState.final = true
-
+        
+        return lastState
     }
 
     /**
@@ -539,28 +470,21 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * 
      * This state sets one or multiple points to a certain setting.
      */
-    def void makePointStatement(State state, PointStatement spStatement) {
-        state.label = "_" + getStateID() + "_SetPoint"
-        state.name = state.label
-        val region = state.createControlflowRegion("Set_points")
-        var currentState = region.createInitialState("init")
-        var i = 0
-
+    def State makePointStatement(State startState, ControlflowRegion region, PointStatement spStatement) {
         // Fetch variable points from root SCChart
         val points = valObjects.get("points")
-
+        var lastState = startState
         // Create a state for each segment to be set and connect them with immediate transitions
         // Each transition will trigger one row of the array to be set
         for (point : spStatement.points) {
-            var nextState = region.createState("_S" + i)
-            var transition = currentState.createImmediateTransitionTo(nextState)
+            var nextState = region.createState("_P" + getStateID())
+            var transition = lastState.createImmediateTransitionTo(nextState)
             transition.addEffect(points.createAssignment(valObjects.get(spStatement.orientation.toString().toUpperCase()).reference) => [
                 indices += createIntValue(point)
             ])
-            currentState = nextState
-            i++
+            lastState = nextState
         }
-        currentState.final = true
+        return lastState
     }
 
     /**
@@ -569,12 +493,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * This state sets one or multiple tracks to a certain setting.
      * It will also update their signals accordingly.
      */
-    def void makeTrackStatement(State state, TrackStatement stStatement) {
-        state.label = "_" + getStateID() + "_SetTrack"
-        state.name = state.label
-        
-        val region = state.createControlflowRegion("Set_tracks")
-        
+    def State makeTrackStatement(State startState, ControlflowRegion region, TrackStatement stStatement) {
         var speed = 0
         switch (stStatement.speed) {
         	case FULL: {
@@ -587,27 +506,25 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
                 speed = 0
         	}
         }
+        
         val direction = parseDirection(stStatement)
-        var currentState = region.createInitialState("init")
-        var i = 0
-
         // Fetch variables tracks and signals from root SCChart
         val tracks = valObjects.get("trackSpeeds")
-
+        var lastState = startState
         // Create a state for each segment to be set and connect them with immediate transitions
         // Each transition will trigger one field of each of the arrays to be set
         for (segment : stStatement.segments) {
-            var nextState = region.createState("_S" + i)
-            var transition = currentState.createImmediateTransitionTo(nextState)
+            var nextState = region.createState("_T" + getStateID())
+            var transition = lastState.createImmediateTransitionTo(nextState)
             // Set the track speed and direction
             transition.addEffect(tracks.createAssignment(createIntValue((direction == 1 ? 1 : -1) * speed)) => [
                 indices += valObjects.get(segment.toString()).reference
             ])
 
-            currentState = nextState
-            i++
+            lastState = nextState
         }
-        currentState.final = true
+        
+        return lastState
     }
 
     /**
@@ -615,9 +532,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * 
      * This state will terminate once a certain contact event has occured.
      */
-    def void makeContactWaitStatement(State state, ContactWaitStatement cwStatement) {
-        state.label = "_" + getStateID() + "_ContactWait"
-        state.name = state.label
+    def State makeContactWaitStatement(State startState, ControlflowRegion region, ContactWaitStatement cwStatement) {
         
         // Parse information from statement object 
         val contactIndex = cwStatement.parseContactIndex
@@ -672,19 +587,18 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             subExpressions += contactChangeExp
             subExpressions += contactModEQExp
         ]
-
+        
+        var lastState = startState
+        val newState = region.createState("_CW" + getStateID())
         // Create all required states
-        var region = state.createControlflowRegion(cwStatement.event + "_contact_" + contactIndex + "_" + 
-            cwStatement.segment);
-        var init = region.createInitialState("init")
-        var done = region.createFinalState("done");
-        var transition = init.createImmediateTransitionTo(done)
+        var transition = lastState.createImmediateTransitionTo(newState)
         
         /*
          cont = contacts[track][first|second][count]
          cont != pre(cont) && (cont % 2) == modCounter
          */
         transition.trigger = contactTriggerExp
+        return newState
     }
 
     /**
@@ -692,13 +606,10 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * 
      * This state will terminate once a certain amount of time has passed.
      */
-    def void makeTimeWaitStatement(State state, TimeWaitStatement twStatement) {
-        state.label = "_" + getStateID + "_TimeWait"
-        state.name = state.label
-        
-        var region = state.createControlflowRegion("Wait_" + twStatement.time)
-        var init = region.createInitialState("init")
-        var done = region.createFinalState("done")
+    def State makeTimeWaitStatement(State startState, ControlflowRegion region, TimeWaitStatement twStatement) {
+        val waitRegion = startState.createControlflowRegion("_TW" + getRegionID(), "TimeWait_" + twStatement.time)
+        var init = waitRegion.createInitialState("init")
+        var done = waitRegion.createFinalState("done")
         
         val clock = KExpressionsFactory.eINSTANCE.createValuedObject => [
             name = "clk"
@@ -708,7 +619,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             type = ValueType.CLOCK
             valuedObjects += clock
         ]
-        region.declarations.add(clockDeclaration)
+        waitRegion.declarations.add(clockDeclaration)
         
         val waitExpression = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
             operator = OperatorType.GEQ
@@ -720,27 +631,43 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         
         var transition = init.createTransitionTo(done)
         transition.trigger = waitExpression
+        
+        val finalState = region.createState("_TW" + getStateID())
+        val termTransition = startState.createTransitionTo(finalState)
+        termTransition.setTypeTermination
+        
+        return finalState
     }
     
     /**
      * Transforms an empty state into a parallel statement state.
      */
-    def void makeParallelStatement(State state, ParallelStatement pStatement) {
-        state.label = "_" + getStateID + "_Parallel"
-        state.name = state.label
+    def State makeParallelStatement(State startState, ControlflowRegion region, ParallelStatement pStatement) {
+        startState.label = "_" + getStateID + "_Parallel"
+        startState.name = startState.label
         val sdd = createScheduleDeclaration => [ declaration |
             for (block : pStatement.blocks) {
                 declaration.priorities.add(PriorityProtocol.CONFLUENT)
             }
         ]
-        state.declarations += sdd
-        val sd = createValuedObject(state.name)
+        startState.declarations += sdd
+        val sd = createValuedObject(startState.name)
         sdd.valuedObjects += sd
         
         for (blockIdx : pStatement.blocks.indexed) {
-            val region = blockIdx.value.compile(state)
-            region.schedule += createScheduleReference(sd, blockIdx.key)
+            val parallelRegion = startState.createControlflowRegion("_P" + getRegionID())
+            val initState = parallelRegion.createInitialState("init")
+            
+            val lastState = blockIdx.value.compile(parallelRegion, initState)
+            lastState.setFinal()
+            parallelRegion.schedule += createScheduleReference(sd, blockIdx.key)
         }
+        
+        val finalState = region.createState("_P" + getStateID())
+        val termTransition = startState.createTransitionTo(finalState)
+        termTransition.setTypeTermination
+        
+        return finalState
     }
 
     /**
