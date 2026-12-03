@@ -70,6 +70,10 @@
     <eLiterals name="ON" literal="on"/>
     <eLiterals name="OFF" value="1" literal="off"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="ConditionalEnd">
+    <eLiterals name="DONE" literal="Done"/>
+    <eLiterals name="CONTINUE" value="1" literal="Continue"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ConditionalStatement" eSuperTypes="#//Statement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="lines" upperBound="-1"
         eType="#//ConditionalLine" containment="true"/>
@@ -77,8 +81,9 @@
   <eClassifiers xsi:type="ecore:EClass" name="ConditionalLine">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="contact" eType="#//ContactPosition"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="segment" eType="#//RailSegment"/>
-    <eStructuralFeatures xsi:type="ecore:EReference" name="block" eType="#//Block"
-        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="statements" upperBound="-1"
+        eType="#//Statement" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="end" eType="#//ConditionalEnd"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ParallelStatement" eSuperTypes="#//Statement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="blocks" upperBound="-1"

@@ -3,20 +3,28 @@
  */
 package de.cau.cs.kieler.railsl.railSL.impl;
 
-import de.cau.cs.kieler.railsl.railSL.Block;
+import de.cau.cs.kieler.railsl.railSL.ConditionalEnd;
 import de.cau.cs.kieler.railsl.railSL.ConditionalLine;
 import de.cau.cs.kieler.railsl.railSL.ContactPosition;
 import de.cau.cs.kieler.railsl.railSL.RailSLPackage;
 import de.cau.cs.kieler.railsl.railSL.RailSegment;
+import de.cau.cs.kieler.railsl.railSL.Statement;
+
+import java.util.Collection;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
+
+import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+
+import org.eclipse.emf.ecore.util.EObjectContainmentEList;
+import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
  * <!-- begin-user-doc -->
@@ -28,7 +36,8 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * <ul>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getContact <em>Contact</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getSegment <em>Segment</em>}</li>
- *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getBlock <em>Block</em>}</li>
+ *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getStatements <em>Statements</em>}</li>
+ *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getEnd <em>End</em>}</li>
  * </ul>
  *
  * @generated
@@ -76,14 +85,34 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   protected RailSegment segment = SEGMENT_EDEFAULT;
 
   /**
-   * The cached value of the '{@link #getBlock() <em>Block</em>}' containment reference.
+   * The cached value of the '{@link #getStatements() <em>Statements</em>}' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getBlock()
+   * @see #getStatements()
    * @generated
    * @ordered
    */
-  protected Block block;
+  protected EList<Statement> statements;
+
+  /**
+   * The default value of the '{@link #getEnd() <em>End</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getEnd()
+   * @generated
+   * @ordered
+   */
+  protected static final ConditionalEnd END_EDEFAULT = ConditionalEnd.DONE;
+
+  /**
+   * The cached value of the '{@link #getEnd() <em>End</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getEnd()
+   * @generated
+   * @ordered
+   */
+  protected ConditionalEnd end = END_EDEFAULT;
 
   /**
    * <!-- begin-user-doc -->
@@ -162,26 +191,13 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
    * @generated
    */
   @Override
-  public Block getBlock()
+  public EList<Statement> getStatements()
   {
-    return block;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetBlock(Block newBlock, NotificationChain msgs)
-  {
-    Block oldBlock = block;
-    block = newBlock;
-    if (eNotificationRequired())
+    if (statements == null)
     {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__BLOCK, oldBlock, newBlock);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
+      statements = new EObjectContainmentEList<Statement>(Statement.class, this, RailSLPackage.CONDITIONAL_LINE__STATEMENTS);
     }
-    return msgs;
+    return statements;
   }
 
   /**
@@ -190,20 +206,23 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
    * @generated
    */
   @Override
-  public void setBlock(Block newBlock)
+  public ConditionalEnd getEnd()
   {
-    if (newBlock != block)
-    {
-      NotificationChain msgs = null;
-      if (block != null)
-        msgs = ((InternalEObject)block).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - RailSLPackage.CONDITIONAL_LINE__BLOCK, null, msgs);
-      if (newBlock != null)
-        msgs = ((InternalEObject)newBlock).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - RailSLPackage.CONDITIONAL_LINE__BLOCK, null, msgs);
-      msgs = basicSetBlock(newBlock, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__BLOCK, newBlock, newBlock));
+    return end;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setEnd(ConditionalEnd newEnd)
+  {
+    ConditionalEnd oldEnd = end;
+    end = newEnd == null ? END_EDEFAULT : newEnd;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__END, oldEnd, end));
   }
 
   /**
@@ -216,8 +235,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__BLOCK:
-        return basicSetBlock(null, msgs);
+      case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
+        return ((InternalEList<?>)getStatements()).basicRemove(otherEnd, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -236,8 +255,10 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
         return getContact();
       case RailSLPackage.CONDITIONAL_LINE__SEGMENT:
         return getSegment();
-      case RailSLPackage.CONDITIONAL_LINE__BLOCK:
-        return getBlock();
+      case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
+        return getStatements();
+      case RailSLPackage.CONDITIONAL_LINE__END:
+        return getEnd();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -247,6 +268,7 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
    * <!-- end-user-doc -->
    * @generated
    */
+  @SuppressWarnings("unchecked")
   @Override
   public void eSet(int featureID, Object newValue)
   {
@@ -258,8 +280,12 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
       case RailSLPackage.CONDITIONAL_LINE__SEGMENT:
         setSegment((RailSegment)newValue);
         return;
-      case RailSLPackage.CONDITIONAL_LINE__BLOCK:
-        setBlock((Block)newValue);
+      case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
+        getStatements().clear();
+        getStatements().addAll((Collection<? extends Statement>)newValue);
+        return;
+      case RailSLPackage.CONDITIONAL_LINE__END:
+        setEnd((ConditionalEnd)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -281,8 +307,11 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
       case RailSLPackage.CONDITIONAL_LINE__SEGMENT:
         setSegment(SEGMENT_EDEFAULT);
         return;
-      case RailSLPackage.CONDITIONAL_LINE__BLOCK:
-        setBlock((Block)null);
+      case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
+        getStatements().clear();
+        return;
+      case RailSLPackage.CONDITIONAL_LINE__END:
+        setEnd(END_EDEFAULT);
         return;
     }
     super.eUnset(featureID);
@@ -302,8 +331,10 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
         return contact != CONTACT_EDEFAULT;
       case RailSLPackage.CONDITIONAL_LINE__SEGMENT:
         return segment != SEGMENT_EDEFAULT;
-      case RailSLPackage.CONDITIONAL_LINE__BLOCK:
-        return block != null;
+      case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
+        return statements != null && !statements.isEmpty();
+      case RailSLPackage.CONDITIONAL_LINE__END:
+        return end != END_EDEFAULT;
     }
     return super.eIsSet(featureID);
   }
@@ -323,6 +354,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
     result.append(contact);
     result.append(", segment: ");
     result.append(segment);
+    result.append(", end: ");
+    result.append(end);
     result.append(')');
     return result.toString();
   }

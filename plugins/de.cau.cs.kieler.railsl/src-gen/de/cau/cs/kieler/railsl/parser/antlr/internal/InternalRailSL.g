@@ -1011,6 +1011,21 @@ ruleConditionalStatement returns [EObject current=null]
 				}
 			)
 		)+
+		(
+			otherlv_8='End'
+			{
+				newLeafNode(otherlv_8, grammarAccess.getConditionalStatementAccess().getEndKeyword_4_0());
+			}
+			    |
+			otherlv_9='end'
+			{
+				newLeafNode(otherlv_9, grammarAccess.getConditionalStatementAccess().getEndKeyword_4_1());
+			}
+		)
+		otherlv_10='.'
+		{
+			newLeafNode(otherlv_10, grammarAccess.getConditionalStatementAccess().getFullStopKeyword_5());
+		}
 	)
 ;
 
@@ -1114,22 +1129,45 @@ ruleConditionalLine returns [EObject current=null]
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getConditionalLineAccess().getBlockBlockParserRuleCall_10_0());
+					newCompositeNode(grammarAccess.getConditionalLineAccess().getStatementsStatementParserRuleCall_10_0());
 				}
-				lv_block_11_0=ruleBlock
+				lv_statements_11_0=ruleStatement
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
+					}
+					add(
+						$current,
+						"statements",
+						lv_statements_11_0,
+						"de.cau.cs.kieler.railsl.RailSL.Statement");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)+
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getConditionalLineAccess().getEndConditionalEndEnumRuleCall_11_0());
+				}
+				lv_end_12_0=ruleConditionalEnd
 				{
 					if ($current==null) {
 						$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
 					}
 					set(
 						$current,
-						"block",
-						lv_block_11_0,
-						"de.cau.cs.kieler.railsl.RailSL.Block");
+						"end",
+						lv_end_12_0,
+						"de.cau.cs.kieler.railsl.RailSL.ConditionalEnd");
 					afterParserOrEnumRuleCall();
 				}
 			)
 		)
+		otherlv_13='.'
+		{
+			newLeafNode(otherlv_13, grammarAccess.getConditionalLineAccess().getFullStopKeyword_12());
+		}
 	)
 ;
 
@@ -1469,6 +1507,49 @@ ruleLightMode returns [Enumerator current=null]
 			{
 				$current = grammarAccess.getLightModeAccess().getOFFEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
 				newLeafNode(enumLiteral_1, grammarAccess.getLightModeAccess().getOFFEnumLiteralDeclaration_1());
+			}
+		)
+	)
+;
+
+// Rule ConditionalEnd
+ruleConditionalEnd returns [Enumerator current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			enumLiteral_0='Done'
+			{
+				$current = grammarAccess.getConditionalEndAccess().getDONEEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_0, grammarAccess.getConditionalEndAccess().getDONEEnumLiteralDeclaration_0());
+			}
+		)
+		    |
+		(
+			enumLiteral_1='done'
+			{
+				$current = grammarAccess.getConditionalEndAccess().getDONEEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_1, grammarAccess.getConditionalEndAccess().getDONEEnumLiteralDeclaration_1());
+			}
+		)
+		    |
+		(
+			enumLiteral_2='Continue'
+			{
+				$current = grammarAccess.getConditionalEndAccess().getCONTINUEEnumLiteralDeclaration_2().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_2, grammarAccess.getConditionalEndAccess().getCONTINUEEnumLiteralDeclaration_2());
+			}
+		)
+		    |
+		(
+			enumLiteral_3='continue'
+			{
+				$current = grammarAccess.getConditionalEndAccess().getCONTINUEEnumLiteralDeclaration_3().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_3, grammarAccess.getConditionalEndAccess().getCONTINUEEnumLiteralDeclaration_3());
 			}
 		)
 	)

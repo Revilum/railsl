@@ -47,6 +47,7 @@ public class RailSLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getLightStatementAccess().getAlternatives_3_0(), "rule__LightStatement__Alternatives_3_0");
 			builder.put(grammarAccess.getConditionalStatementAccess().getAlternatives_0(), "rule__ConditionalStatement__Alternatives_0");
 			builder.put(grammarAccess.getConditionalStatementAccess().getAlternatives_0_2_0(), "rule__ConditionalStatement__Alternatives_0_2_0");
+			builder.put(grammarAccess.getConditionalStatementAccess().getAlternatives_4(), "rule__ConditionalStatement__Alternatives_4");
 			builder.put(grammarAccess.getConditionalLineAccess().getAlternatives_0(), "rule__ConditionalLine__Alternatives_0");
 			builder.put(grammarAccess.getParallelStatementAccess().getAlternatives_0(), "rule__ParallelStatement__Alternatives_0");
 			builder.put(grammarAccess.getParallelStatementAccess().getAlternatives_4(), "rule__ParallelStatement__Alternatives_4");
@@ -57,6 +58,7 @@ public class RailSLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getContactPositionAccess().getAlternatives(), "rule__ContactPosition__Alternatives");
 			builder.put(grammarAccess.getCrossingModeAccess().getAlternatives(), "rule__CrossingMode__Alternatives");
 			builder.put(grammarAccess.getLightModeAccess().getAlternatives(), "rule__LightMode__Alternatives");
+			builder.put(grammarAccess.getConditionalEndAccess().getAlternatives(), "rule__ConditionalEnd__Alternatives");
 			builder.put(grammarAccess.getRailSegmentAccess().getAlternatives(), "rule__RailSegment__Alternatives");
 			builder.put(grammarAccess.getBlockAccess().getGroup(), "rule__Block__Group__0");
 			builder.put(grammarAccess.getTrackStatementAccess().getGroup(), "rule__TrackStatement__Group__0");
@@ -96,7 +98,8 @@ public class RailSLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getConditionalStatementAccess().getLinesAssignment_3(), "rule__ConditionalStatement__LinesAssignment_3");
 			builder.put(grammarAccess.getConditionalLineAccess().getContactAssignment_1(), "rule__ConditionalLine__ContactAssignment_1");
 			builder.put(grammarAccess.getConditionalLineAccess().getSegmentAssignment_4(), "rule__ConditionalLine__SegmentAssignment_4");
-			builder.put(grammarAccess.getConditionalLineAccess().getBlockAssignment_10(), "rule__ConditionalLine__BlockAssignment_10");
+			builder.put(grammarAccess.getConditionalLineAccess().getStatementsAssignment_10(), "rule__ConditionalLine__StatementsAssignment_10");
+			builder.put(grammarAccess.getConditionalLineAccess().getEndAssignment_11(), "rule__ConditionalLine__EndAssignment_11");
 			builder.put(grammarAccess.getParallelStatementAccess().getBlocksAssignment_2(), "rule__ParallelStatement__BlocksAssignment_2");
 			builder.put(grammarAccess.getParallelStatementAccess().getBlocksAssignment_3(), "rule__ParallelStatement__BlocksAssignment_3");
 		}

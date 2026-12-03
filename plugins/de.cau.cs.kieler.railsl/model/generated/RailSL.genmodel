@@ -35,6 +35,10 @@
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//LightMode/ON"/>
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//LightMode/OFF"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//ConditionalEnd">
+      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//ConditionalEnd/DONE"/>
+      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//ConditionalEnd/CONTINUE"/>
+    </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//RailSegment">
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//RailSegment/KH_ST_0"/>
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//RailSegment/KH_ST_1"/>
@@ -126,7 +130,8 @@
     <genClasses ecoreClass="RailSL.ecore#//ConditionalLine">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ConditionalLine/contact"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ConditionalLine/segment"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference RailSL.ecore#//ConditionalLine/block"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference RailSL.ecore#//ConditionalLine/statements"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ConditionalLine/end"/>
     </genClasses>
     <genClasses ecoreClass="RailSL.ecore#//ParallelStatement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference RailSL.ecore#//ParallelStatement/blocks"/>

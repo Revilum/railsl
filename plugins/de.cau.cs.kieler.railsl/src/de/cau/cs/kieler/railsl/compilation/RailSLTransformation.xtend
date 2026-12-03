@@ -54,13 +54,17 @@ import de.cau.cs.kieler.kexpressions.OperatorType
 import de.cau.cs.kieler.kexpressions.ValuedObjectReference
 import org.eclipse.emf.ecore.util.EcoreUtil
 import de.cau.cs.kieler.sccharts.DelayType
-import de.cau.cs.kieler.kexpressions.VariableDeclaration
 import de.cau.cs.kieler.kexpressions.Expression
+import de.cau.cs.kieler.railsl.railSL.ConditionalEnd
+import de.cau.cs.kieler.railsl.railSL.ConditionalLine
+import de.cau.cs.kieler.kexpressions.keffects.KEffectsFactory
 
 /**
  * Transforms a RailSL model to an SCChart.
  * 
  * @author Philip Eumann (peu) - stu121235@mail.uni-kiel.de
+ * @author Nils Jacobs (nja) - stu235273@mail.uni-kiel.de
+ * @author Tokessa Hamann (toh) - stu235245@mail.uni-kiel.de
  * 
  */
 class RailSLTransformation extends Processor<RailProgram, SCCharts> implements Traceable {
@@ -318,10 +322,10 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         
         // startContactValue state var
         val startContactDecl = createIntDeclaration
-        val startContactValObject = createValuedObject("startContactValue")
-        startContactDecl.attach(EcoreUtil.copy(startContactValObject))
+        val startContactCountObject = createValuedObject("startContactCount")
+        startContactDecl.attach(EcoreUtil.copy(startContactCountObject))
         chart.declarations.add(startContactDecl)
-        valObjects.put("startContactValue", startContactValObject)
+        valObjects.put("startContactCount", startContactCountObject)
     
         // A C T U A L   D I A G R A M   S Y N T H E S I S
         nextStateID = 0
@@ -330,9 +334,12 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         val region = chart.createControlflowRegion("Controller")
         val initalState = region.createInitialState("init")
         val lastState = block.compile(region, initalState)
-        lastState.setFinal
-        lastState.setConnector(false)
-        lastState.label = "Done"
+        if (lastState !== null) {
+            lastState.setConnector(false)
+            lastState.setFinal
+            lastState.label = "Done"
+        }
+        
         
         return chart;
     }
@@ -381,10 +388,8 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * <p>
      * After each statement, one tick passes with no actions taken.
      */
-    def State compile(Block block, ControlflowRegion region, State startState) {
-
-        //var region = chart.createControlflowRegion("Thread_" + getRegionID)
-        var lastState = startState
+    def State compile(Block block, ControlflowRegion region, State startConnector) {
+        var lastState = startConnector
 
         // For each statement, create a state representing the behavior of the statement
         for (statement : block.statements) {
@@ -394,7 +399,22 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         }
 
         if (block.end.equals(BlockEnd.LOOP)) {
-            lastState.createTransitionTo(region.initialState).setNotImmediate
+            lastState.setConnector(false)
+            lastState.createTransitionTo(startConnector)
+            return null // we shouldn't connect anything here
+        }
+        
+        return lastState
+    }
+    
+    def State compile(ConditionalLine condLine, ControlflowRegion region, State startConnector) {
+        var lastState = startConnector
+
+        // For each statement, create a state representing the behavior of the statement
+        for (statement : condLine.statements) {
+            val newState = statement.compile(region, lastState)
+
+            lastState = newState
         }
         
         return lastState
@@ -460,19 +480,19 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         
         val branchRegion = regionState.createControlflowRegion("BRANCH_" + getRegionID())
         regionState.label = "BRANCH"
+        
+        var lastSetConnector = branchRegion.createInitialState("init")
+        val waitState = branchRegion.createState("wait")
+        //TODO: set to initial connector
         val doneState = branchRegion.createFinalState("done")
         
         // startContactValue state var
         val startContactDecl = createIntDeclaration
-        val startContactValObject = createValuedObject("startContactValue")
-        startContactDecl.attach(EcoreUtil.copy(startContactValObject))
+        val startContactCountObject = createValuedObject("startContactCount")
+        startContactCountObject.cardinalities.add(createIntValue(cStatement.lines.length))
+        startContactDecl.attach(EcoreUtil.copy(startContactCountObject))
         branchRegion.declarations.add(startContactDecl)
         
-        val waitState = branchRegion.createState("wait")
-        //TODO: set to initial connector
-        var lastSetConnector = branchRegion.createInitialState("init")
-        
-
         // create states for each line and connect them accordingly
         var j = 0
         for (line : cStatement.lines) {
@@ -485,7 +505,17 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             val setCountConnector = branchRegion.createState("_SetCounter" + getStateID())
             setCountConnector.setConnector(true)
             val setTrans = lastSetConnector.createImmediateTransitionTo(setCountConnector)
-            setTrans.addEffect(startContactValObject.createAssignment(EcoreUtil.copy(contactRef)))
+            
+            val i = j // lambda requires j to be immutable, so we use val
+            val startContactCountRef = startContactCountObject.reference => [
+                indices += createIntValue(i)
+            ]
+            
+            val assignment = KEffectsFactory.eINSTANCE.createAssignment
+            assignment.reference = startContactCountRef
+            assignment.expression = EcoreUtil.copy(contactRef)
+            setTrans.addEffect(assignment)
+
             
             lastSetConnector = setCountConnector
                 
@@ -493,19 +523,20 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             alternativeConnector.setConnector(true)
             
             val altTrans = waitState.createTransitionTo(alternativeConnector)
-            altTrans.trigger = createContactWaitExpression(true, contactRef, EcoreUtil.copy(startContactValObject.reference))
+            altTrans.trigger = createContactWaitExpression(true, contactRef, EcoreUtil.copy(startContactCountRef))
             altTrans.specificPriority = j + 1
             
-            val finalBranchConnector = line.block.compile(branchRegion, alternativeConnector)
+            val finalBranchConnector = line.compile(branchRegion, alternativeConnector)
             
-            val end = line.block.getEnd()
-            
-            if (line.block.end.equals(BlockEnd.LOOP)) {
-                finalBranchConnector.setConnector(false)
-                finalBranchConnector.createTransitionTo(alternativeConnector)
-            } else { // BlockEnd.END
-                finalBranchConnector.createImmediateTransitionTo(doneState)
+            if (finalBranchConnector !== null) { // no infinite loop is inside this block (and why doesn't xtend support continue/break????
+                if (line.end.equals(ConditionalEnd.CONTINUE)) {
+                    finalBranchConnector.createImmediateTransitionTo(waitState)
+                } else { // DONE, meaning the branching terminates
+                    finalBranchConnector.createImmediateTransitionTo(doneState)
+                }
             }
+            
+            
             j++
         }
         
@@ -615,7 +646,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     def State makeContactWaitStatement(State startConnector, ControlflowRegion region, ContactWaitStatement cwStatement) {
         val waitForReach = cwStatement.event.equals(ContactEvent.REACH)
         val contacts = valObjects.get("contacts")
-        val startCount = valObjects.get("startContactValue")
+        val startCount = valObjects.get("startContactCount")
         
         val contactCountRef = contacts.reference => [
             indices += valObjects.get(cwStatement.segment.toString()).reference
@@ -699,8 +730,12 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             val parallelRegion = startState.createControlflowRegion("_P" + getRegionID())
             val initState = parallelRegion.createInitialState("init")
             
-            val lastState = blockIdx.value.compile(parallelRegion, initState)
-            lastState.setFinal()
+            val lastConnector = blockIdx.value.compile(parallelRegion, initState)
+            if (lastConnector !== null) {
+                lastConnector.setConnector(false)
+                lastConnector.setFinal()
+            }
+            
             parallelRegion.schedule += createScheduleReference(sd, blockIdx.key)
         }
         

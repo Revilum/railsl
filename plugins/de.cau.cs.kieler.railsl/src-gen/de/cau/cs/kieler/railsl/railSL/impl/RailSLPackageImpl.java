@@ -5,6 +5,7 @@ package de.cau.cs.kieler.railsl.railSL.impl;
 
 import de.cau.cs.kieler.railsl.railSL.Block;
 import de.cau.cs.kieler.railsl.railSL.BlockEnd;
+import de.cau.cs.kieler.railsl.railSL.ConditionalEnd;
 import de.cau.cs.kieler.railsl.railSL.ConditionalLine;
 import de.cau.cs.kieler.railsl.railSL.ConditionalStatement;
 import de.cau.cs.kieler.railsl.railSL.ContactEvent;
@@ -198,6 +199,13 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
    * @generated
    */
   private EEnum lightModeEEnum = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EEnum conditionalEndEEnum = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -626,9 +634,20 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
    * @generated
    */
   @Override
-  public EReference getConditionalLine_Block()
+  public EReference getConditionalLine_Statements()
   {
     return (EReference)conditionalLineEClass.getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getConditionalLine_End()
+  {
+    return (EAttribute)conditionalLineEClass.getEStructuralFeatures().get(3);
   }
 
   /**
@@ -736,6 +755,17 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
    * @generated
    */
   @Override
+  public EEnum getConditionalEnd()
+  {
+    return conditionalEndEEnum;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EEnum getRailSegment()
   {
     return railSegmentEEnum;
@@ -817,7 +847,8 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
     conditionalLineEClass = createEClass(CONDITIONAL_LINE);
     createEAttribute(conditionalLineEClass, CONDITIONAL_LINE__CONTACT);
     createEAttribute(conditionalLineEClass, CONDITIONAL_LINE__SEGMENT);
-    createEReference(conditionalLineEClass, CONDITIONAL_LINE__BLOCK);
+    createEReference(conditionalLineEClass, CONDITIONAL_LINE__STATEMENTS);
+    createEAttribute(conditionalLineEClass, CONDITIONAL_LINE__END);
 
     parallelStatementEClass = createEClass(PARALLEL_STATEMENT);
     createEReference(parallelStatementEClass, PARALLEL_STATEMENT__BLOCKS);
@@ -830,6 +861,7 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
     contactPositionEEnum = createEEnum(CONTACT_POSITION);
     crossingModeEEnum = createEEnum(CROSSING_MODE);
     lightModeEEnum = createEEnum(LIGHT_MODE);
+    conditionalEndEEnum = createEEnum(CONDITIONAL_END);
     railSegmentEEnum = createEEnum(RAIL_SEGMENT);
   }
 
@@ -921,7 +953,8 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
     initEClass(conditionalLineEClass, ConditionalLine.class, "ConditionalLine", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEAttribute(getConditionalLine_Contact(), this.getContactPosition(), "contact", null, 0, 1, ConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getConditionalLine_Segment(), this.getRailSegment(), "segment", null, 0, 1, ConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-    initEReference(getConditionalLine_Block(), this.getBlock(), null, "block", null, 0, 1, ConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getConditionalLine_Statements(), this.getStatement(), null, "statements", null, 0, -1, ConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEAttribute(getConditionalLine_End(), this.getConditionalEnd(), "end", null, 0, 1, ConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(parallelStatementEClass, ParallelStatement.class, "ParallelStatement", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
     initEReference(getParallelStatement_Blocks(), this.getBlock(), null, "blocks", null, 0, -1, ParallelStatement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -955,6 +988,10 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
     initEEnum(lightModeEEnum, LightMode.class, "LightMode");
     addEEnumLiteral(lightModeEEnum, LightMode.ON);
     addEEnumLiteral(lightModeEEnum, LightMode.OFF);
+
+    initEEnum(conditionalEndEEnum, ConditionalEnd.class, "ConditionalEnd");
+    addEEnumLiteral(conditionalEndEEnum, ConditionalEnd.DONE);
+    addEEnumLiteral(conditionalEndEEnum, ConditionalEnd.CONTINUE);
 
     initEEnum(railSegmentEEnum, RailSegment.class, "RailSegment");
     addEEnumLiteral(railSegmentEEnum, RailSegment.KH_ST_0);

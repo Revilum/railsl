@@ -3,6 +3,8 @@
  */
 package de.cau.cs.kieler.railsl.railSL;
 
+import org.eclipse.emf.common.util.EList;
+
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -16,7 +18,8 @@ import org.eclipse.emf.ecore.EObject;
  * <ul>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getContact <em>Contact</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getSegment <em>Segment</em>}</li>
- *   <li>{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getBlock <em>Block</em>}</li>
+ *   <li>{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getStatements <em>Statements</em>}</li>
+ *   <li>{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getEnd <em>End</em>}</li>
  * </ul>
  *
  * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getConditionalLine()
@@ -76,25 +79,40 @@ public interface ConditionalLine extends EObject
   void setSegment(RailSegment value);
 
   /**
-   * Returns the value of the '<em><b>Block</b></em>' containment reference.
+   * Returns the value of the '<em><b>Statements</b></em>' containment reference list.
+   * The list contents are of type {@link de.cau.cs.kieler.railsl.railSL.Statement}.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Block</em>' containment reference.
-   * @see #setBlock(Block)
-   * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getConditionalLine_Block()
+   * @return the value of the '<em>Statements</em>' containment reference list.
+   * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getConditionalLine_Statements()
    * @model containment="true"
    * @generated
    */
-  Block getBlock();
+  EList<Statement> getStatements();
 
   /**
-   * Sets the value of the '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getBlock <em>Block</em>}' containment reference.
+   * Returns the value of the '<em><b>End</b></em>' attribute.
+   * The literals are from the enumeration {@link de.cau.cs.kieler.railsl.railSL.ConditionalEnd}.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Block</em>' containment reference.
-   * @see #getBlock()
+   * @return the value of the '<em>End</em>' attribute.
+   * @see de.cau.cs.kieler.railsl.railSL.ConditionalEnd
+   * @see #setEnd(ConditionalEnd)
+   * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getConditionalLine_End()
+   * @model
    * @generated
    */
-  void setBlock(Block value);
+  ConditionalEnd getEnd();
+
+  /**
+   * Sets the value of the '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getEnd <em>End</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>End</em>' attribute.
+   * @see de.cau.cs.kieler.railsl.railSL.ConditionalEnd
+   * @see #getEnd()
+   * @generated
+   */
+  void setEnd(ConditionalEnd value);
 
 } // ConditionalLine

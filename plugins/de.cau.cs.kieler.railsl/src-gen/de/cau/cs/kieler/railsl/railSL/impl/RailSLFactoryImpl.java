@@ -110,6 +110,8 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
         return createCrossingModeFromString(eDataType, initialValue);
       case RailSLPackage.LIGHT_MODE:
         return createLightModeFromString(eDataType, initialValue);
+      case RailSLPackage.CONDITIONAL_END:
+        return createConditionalEndFromString(eDataType, initialValue);
       case RailSLPackage.RAIL_SEGMENT:
         return createRailSegmentFromString(eDataType, initialValue);
       default:
@@ -141,6 +143,8 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
         return convertCrossingModeToString(eDataType, instanceValue);
       case RailSLPackage.LIGHT_MODE:
         return convertLightModeToString(eDataType, instanceValue);
+      case RailSLPackage.CONDITIONAL_END:
+        return convertConditionalEndToString(eDataType, instanceValue);
       case RailSLPackage.RAIL_SEGMENT:
         return convertRailSegmentToString(eDataType, instanceValue);
       default:
@@ -478,6 +482,28 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
    * @generated
    */
   public String convertLightModeToString(EDataType eDataType, Object instanceValue)
+  {
+    return instanceValue == null ? null : instanceValue.toString();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public ConditionalEnd createConditionalEndFromString(EDataType eDataType, String initialValue)
+  {
+    ConditionalEnd result = ConditionalEnd.get(initialValue);
+    if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+    return result;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public String convertConditionalEndToString(EDataType eDataType, Object instanceValue)
   {
     return instanceValue == null ? null : instanceValue.toString();
   }

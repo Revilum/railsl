@@ -478,13 +478,22 @@ public interface RailSLPackage extends EPackage
   int CONDITIONAL_LINE__SEGMENT = 1;
 
   /**
-   * The feature id for the '<em><b>Block</b></em>' containment reference.
+   * The feature id for the '<em><b>Statements</b></em>' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int CONDITIONAL_LINE__BLOCK = 2;
+  int CONDITIONAL_LINE__STATEMENTS = 2;
+
+  /**
+   * The feature id for the '<em><b>End</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CONDITIONAL_LINE__END = 3;
 
   /**
    * The number of structural features of the '<em>Conditional Line</em>' class.
@@ -493,7 +502,7 @@ public interface RailSLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONDITIONAL_LINE_FEATURE_COUNT = 3;
+  int CONDITIONAL_LINE_FEATURE_COUNT = 4;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ParallelStatementImpl <em>Parallel Statement</em>}' class.
@@ -594,6 +603,16 @@ public interface RailSLPackage extends EPackage
   int LIGHT_MODE = 21;
 
   /**
+   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.ConditionalEnd <em>Conditional End</em>}' enum.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see de.cau.cs.kieler.railsl.railSL.ConditionalEnd
+   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getConditionalEnd()
+   * @generated
+   */
+  int CONDITIONAL_END = 22;
+
+  /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.RailSegment <em>Rail Segment</em>}' enum.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -601,7 +620,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getRailSegment()
    * @generated
    */
-  int RAIL_SEGMENT = 22;
+  int RAIL_SEGMENT = 23;
 
 
   /**
@@ -943,15 +962,26 @@ public interface RailSLPackage extends EPackage
   EAttribute getConditionalLine_Segment();
 
   /**
-   * Returns the meta object for the containment reference '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getBlock <em>Block</em>}'.
+   * Returns the meta object for the containment reference list '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getStatements <em>Statements</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Block</em>'.
-   * @see de.cau.cs.kieler.railsl.railSL.ConditionalLine#getBlock()
+   * @return the meta object for the containment reference list '<em>Statements</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ConditionalLine#getStatements()
    * @see #getConditionalLine()
    * @generated
    */
-  EReference getConditionalLine_Block();
+  EReference getConditionalLine_Statements();
+
+  /**
+   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getEnd <em>End</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>End</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ConditionalLine#getEnd()
+   * @see #getConditionalLine()
+   * @generated
+   */
+  EAttribute getConditionalLine_End();
 
   /**
    * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.ParallelStatement <em>Parallel Statement</em>}'.
@@ -1043,6 +1073,16 @@ public interface RailSLPackage extends EPackage
    * @generated
    */
   EEnum getLightMode();
+
+  /**
+   * Returns the meta object for enum '{@link de.cau.cs.kieler.railsl.railSL.ConditionalEnd <em>Conditional End</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for enum '<em>Conditional End</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ConditionalEnd
+   * @generated
+   */
+  EEnum getConditionalEnd();
 
   /**
    * Returns the meta object for enum '{@link de.cau.cs.kieler.railsl.railSL.RailSegment <em>Rail Segment</em>}'.
@@ -1362,12 +1402,20 @@ public interface RailSLPackage extends EPackage
     EAttribute CONDITIONAL_LINE__SEGMENT = eINSTANCE.getConditionalLine_Segment();
 
     /**
-     * The meta object literal for the '<em><b>Block</b></em>' containment reference feature.
+     * The meta object literal for the '<em><b>Statements</b></em>' containment reference list feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference CONDITIONAL_LINE__BLOCK = eINSTANCE.getConditionalLine_Block();
+    EReference CONDITIONAL_LINE__STATEMENTS = eINSTANCE.getConditionalLine_Statements();
+
+    /**
+     * The meta object literal for the '<em><b>End</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute CONDITIONAL_LINE__END = eINSTANCE.getConditionalLine_End();
 
     /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ParallelStatementImpl <em>Parallel Statement</em>}' class.
@@ -1456,6 +1504,16 @@ public interface RailSLPackage extends EPackage
      * @generated
      */
     EEnum LIGHT_MODE = eINSTANCE.getLightMode();
+
+    /**
+     * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.ConditionalEnd <em>Conditional End</em>}' enum.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see de.cau.cs.kieler.railsl.railSL.ConditionalEnd
+     * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getConditionalEnd()
+     * @generated
+     */
+    EEnum CONDITIONAL_END = eINSTANCE.getConditionalEnd();
 
     /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.RailSegment <em>Rail Segment</em>}' enum.

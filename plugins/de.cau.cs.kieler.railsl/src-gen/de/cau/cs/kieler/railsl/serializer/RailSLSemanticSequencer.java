@@ -101,23 +101,11 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     ConditionalLine returns ConditionalLine
 	 *
 	 * Constraint:
-	 *     (contact=ContactPosition segment=RailSegment block=Block)
+	 *     (contact=ContactPosition segment=RailSegment statements+=Statement+ end=ConditionalEnd)
 	 * </pre>
 	 */
 	protected void sequence_ConditionalLine(ISerializationContext context, ConditionalLine semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONDITIONAL_LINE__CONTACT) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONDITIONAL_LINE__CONTACT));
-			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONDITIONAL_LINE__SEGMENT) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONDITIONAL_LINE__SEGMENT));
-			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONDITIONAL_LINE__BLOCK) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONDITIONAL_LINE__BLOCK));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getConditionalLineAccess().getContactContactPositionEnumRuleCall_1_0(), semanticObject.getContact());
-		feeder.accept(grammarAccess.getConditionalLineAccess().getSegmentRailSegmentEnumRuleCall_4_0(), semanticObject.getSegment());
-		feeder.accept(grammarAccess.getConditionalLineAccess().getBlockBlockParserRuleCall_10_0(), semanticObject.getBlock());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	

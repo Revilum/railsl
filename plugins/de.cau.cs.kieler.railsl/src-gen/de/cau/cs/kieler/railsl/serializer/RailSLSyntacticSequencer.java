@@ -27,6 +27,7 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	protected AbstractElementAlias match_ConditionalLine_IfKeyword_0_0_or_IfKeyword_0_1;
 	protected AbstractElementAlias match_ConditionalLine_OfKeyword_3_q;
 	protected AbstractElementAlias match_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__;
+	protected AbstractElementAlias match_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1;
 	protected AbstractElementAlias match_ContactWaitStatement_OfKeyword_3_q;
 	protected AbstractElementAlias match_LightStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0;
 	protected AbstractElementAlias match_LightStatement_TurnKeyword_0_0_or_TurnKeyword_0_1;
@@ -48,6 +49,7 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 		match_ConditionalLine_IfKeyword_0_0_or_IfKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getConditionalLineAccess().getIfKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getConditionalLineAccess().getIfKeyword_0_1()));
 		match_ConditionalLine_OfKeyword_3_q = new TokenAlias(false, true, grammarAccess.getConditionalLineAccess().getOfKeyword_3());
 		match_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__ = new AlternativeAlias(false, false, new GroupAlias(false, false, new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_2_0_0()), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_2_0_1())), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getAnyKeyword_0_2_1())), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getBranchKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getBranchKeyword_0_1()));
+		match_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getEndKeyword_4_0()), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getEndKeyword_4_1()));
 		match_ContactWaitStatement_OfKeyword_3_q = new TokenAlias(false, true, grammarAccess.getContactWaitStatementAccess().getOfKeyword_3());
 		match_LightStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getLightStatementAccess().getAndKeyword_3_0_1()), new TokenAlias(false, false, grammarAccess.getLightStatementAccess().getCommaKeyword_3_0_0()));
 		match_LightStatement_TurnKeyword_0_0_or_TurnKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getLightStatementAccess().getTurnKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getLightStatementAccess().getTurnKeyword_0_1()));
@@ -84,6 +86,8 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 				emit_ConditionalLine_OfKeyword_3_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__.equals(syntax))
 				emit_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1.equals(syntax))
+				emit_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_ContactWaitStatement_OfKeyword_3_q.equals(syntax))
 				emit_ContactWaitStatement_OfKeyword_3_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_LightStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0.equals(syntax))
@@ -132,7 +136,7 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	 *     ','?
 	 *
 	 * This ambiguous syntax occurs at:
-	 *     segment=RailSegment 'is' 'reached' 'first' (ambiguity) 'do' block=Block
+	 *     segment=RailSegment 'is' 'reached' 'first' (ambiguity) 'do' statements+=Statement
 	 
 	 * </pre>
 	 */
@@ -179,6 +183,20 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	 * </pre>
 	 */
 	protected void emit_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     'End' | 'end'
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     lines+=ConditionalLine (ambiguity) '.' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
 		acceptNodes(transition, nodes);
 	}
 	

@@ -81,17 +81,24 @@ LightStatement:
 
 enum LightMode:
     ON='on' | OFF='off';
+    
+enum ConditionalEnd:
+    DONE = "Done" | DONE = "done" |
+    CONTINUE = "Continue" | CONTINUE = "continue";
 
 ConditionalStatement:
     ('Branch' | 'branch' | ('wait' | 'Wait') 'any') ':'
     lines+=ConditionalLine
-    (lines+=ConditionalLine)+;
+    (lines+=ConditionalLine)+
+    ('End' | 'end') '.';
 
 ConditionalLine:
     ('If' | 'if')
     contact=ContactPosition
     'contact' 'of'? segment=RailSegment
-    'is' 'reached' 'first' ','? 'do' block=Block;
+    'is' 'reached' 'first' ','? 'do'
+    (statements+=Statement)+
+    end=ConditionalEnd '.';
 
 ParallelStatement:
     ('Parallel' | 'parallel') ':'
