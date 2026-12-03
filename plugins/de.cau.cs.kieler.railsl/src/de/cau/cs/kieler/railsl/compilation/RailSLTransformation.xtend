@@ -15,7 +15,6 @@ package de.cau.cs.kieler.railsl.compilation
 
 import com.google.inject.Inject
 import de.cau.cs.kieler.annotations.extensions.AnnotationsExtensions
-import de.cau.cs.kieler.kexpressions.Expression
 import de.cau.cs.kieler.kexpressions.PriorityProtocol
 import de.cau.cs.kieler.kexpressions.ValuedObject
 import de.cau.cs.kieler.kexpressions.extensions.KExpressionsCreateExtensions
@@ -41,7 +40,6 @@ import de.cau.cs.kieler.railsl.railSL.Statement
 import de.cau.cs.kieler.railsl.railSL.TimeWaitStatement
 import de.cau.cs.kieler.railsl.railSL.TrackStatement
 import de.cau.cs.kieler.sccharts.ControlflowRegion
-import de.cau.cs.kieler.sccharts.Region
 import de.cau.cs.kieler.sccharts.SCCharts
 import de.cau.cs.kieler.sccharts.SCChartsFactory
 import de.cau.cs.kieler.sccharts.State
@@ -49,12 +47,12 @@ import de.cau.cs.kieler.sccharts.extensions.SCChartsActionExtensions
 import de.cau.cs.kieler.sccharts.extensions.SCChartsControlflowRegionExtensions
 import de.cau.cs.kieler.sccharts.extensions.SCChartsStateExtensions
 import de.cau.cs.kieler.sccharts.extensions.SCChartsTransitionExtensions
-import de.cau.cs.kieler.annotations.AnnotationsFactory
-import java.util.ArrayList
 import java.util.HashMap
 import de.cau.cs.kieler.kexpressions.KExpressionsFactory
 import de.cau.cs.kieler.kexpressions.ValueType
 import de.cau.cs.kieler.kexpressions.OperatorType
+import de.cau.cs.kieler.kexpressions.ValuedObjectReference
+import org.eclipse.emf.ecore.util.EcoreUtil
 
 /**
  * Transforms a RailSL model to an SCChart.
@@ -304,15 +302,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         chart.declarations.add(secondContactDecl)
         valObjects.put("secondContact", secondContactValObject)
         
-        val dirUnkownDecl = createIntDeclaration
-        dirUnkownDecl.const = true
-        val dirUnkownValObject = createValuedObject("DIR_UNKOWN")
-        dirUnkownValObject.initialValue = createIntValue(3)
-        dirUnkownDecl.attach(dirUnkownValObject)
-        
-        chart.declarations.add(dirUnkownDecl)
-        valObjects.put("DIR_UNKOWN", dirUnkownValObject)
-        
         // mute bell
         // output bool muteBell
         val muteBellDecl = createBoolDeclaration
@@ -335,6 +324,64 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         
         return chart;
     }
+    
+    // creates region that waits until the specified contact is reached/passed
+    def ControlflowRegion createContactWaitRegion(State state, boolean reach, ValuedObjectReference contact) {
+        val modCounter = reach ? 1 : 0
+        
+        val region = state.createControlflowRegion("Wait_Contact_" + getRegionID())
+        
+        //TODO: switch to initial connector when they actually exist
+        val initialConnector = region.createInitialState("init")
+        val waitState = region.createState("wait")
+        val finalState = region.createFinalState("done")
+        
+        val startContactDecl = createIntDeclaration
+        val startContactValObject = createValuedObject("startContactValue")
+        startContactDecl.attach(startContactValObject)
+        region.declarations.add(startContactDecl)
+        
+        
+        val initTrans = initialConnector.createImmediateTransitionTo(waitState)
+        // startContactValue = contacts[track][first|second][count]
+        
+        
+        initTrans.addEffect(startContactValObject.createAssignment(EcoreUtil.copy(contact)))
+        
+        val waitTrans = waitState.createTransitionTo(finalState)
+        
+        // contactChange = contacts[track][first|second][count] != startContactValue
+        val contactChangeExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+            operator = OperatorType.NE
+            subExpressions += EcoreUtil.copy(contact)
+            subExpressions += startContactValObject.reference
+        ]
+        
+        // contactMod = contacts[track][first|second][count] % 2
+        val contactModExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+            operator = OperatorType.MOD
+            subExpressions += EcoreUtil.copy(contact)
+            subExpressions += createIntValue(2)
+        ]
+        
+        // contactModEQ = contactMod == modCounter
+        val contactModEQExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+            operator = OperatorType.EQ
+            subExpressions += contactModExp
+            subExpressions += createIntValue(modCounter)
+        ]
+        
+        // contactTrigger = contactChange && contactModEQ
+        val contactTriggerExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+            operator = OperatorType.LOGICAL_AND
+            subExpressions += contactChangeExp
+            subExpressions += contactModEQExp
+        ]
+        
+        waitTrans.trigger = contactTriggerExp
+        
+        return region
+    }
 
     /**
      * Compiles a block into a region in the given state.
@@ -353,8 +400,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         // For each statement, create a state representing the behavior of the statement
         for (statement : block.statements) {
             val newState = statement.compile(region, lastState)
-            val transition = lastState.createTransitionTo(newState)
-            transition.setImmediate
 
             lastState = newState
         }
@@ -416,30 +461,39 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * 
      * Each line is represented by its own state with internal behavior.
      */
-    def State makeConditionalStatement(State state, ControlflowRegion region, ConditionalStatement cStatement) {
+    def State makeConditionalStatement(State startConnector, ControlflowRegion region, ConditionalStatement cStatement) {
         // Fetch variable contacts from root SCChart
         val contacts = valObjects.get("contacts")
-        val finalState = region.createState("done")
+        val doneConnector = region.createState("done")
+        doneConnector.setConnector(true)
 
         // create states for each line and connect them accordingly
         var j = 0
         for (line : cStatement.lines) {
-            val expression = contacts.reference => [
+            val contactRef = contacts.reference => [
                     indices += valObjects.get(line.segment.toString()).reference
                     indices += valObjects.get(line.contact + "Contact").reference
                     indices += createIntValue(1)
                 ]
                 
-            var alternativeState = region.createState("Alternative_" + j)
-            val finalBranchState = line.block.compile(region, alternativeState)
-            val trans = state.createImmediateTransitionTo(alternativeState)
-            trans.trigger = expression
+            val alternativeState = region.createState("Alternative_" + j)
+            // create wait Region (reach is true until we can wait for pass in branches)
+            createContactWaitRegion(alternativeState, true, contactRef)
+            
+            val trans = startConnector.createImmediateTransitionTo(alternativeState)
             trans.specificPriority = j + 1
-            (finalBranchState as State).createImmediateTransitionTo(finalState)
+            
+            val alternativeDoneConnector = region.createState("_AD_" + getStateID())
+            alternativeDoneConnector.setConnector(true)
+            alternativeState.createTerminationTo(alternativeDoneConnector)
+            
+            val finalBranchConnector = line.block.compile(region, alternativeDoneConnector)
+            
+            finalBranchConnector.createImmediateTransitionTo(doneConnector)
             j++
         }
         
-        return finalState
+        return doneConnector
     }
 
     /**
@@ -530,75 +584,27 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     /**
      * Transforms an empty state into a contact wait statement state.
      * 
-     * This state will terminate once a certain contact event has occured.
+     * This state will terminate once a certain contact event has occurred.
      */
-    def State makeContactWaitStatement(State startState, ControlflowRegion region, ContactWaitStatement cwStatement) {
+    def State makeContactWaitStatement(State startConnector, ControlflowRegion region, ContactWaitStatement cwStatement) {
         
-        // Parse information from statement object 
-        val contactIndex = cwStatement.parseContactIndex
-        val modCounter = (if(cwStatement.event.equals(ContactEvent.REACH)) 1 else 0)
+        val regionState = region.createState("_Contact_Wait_" + getStateID())
+        startConnector.createImmediateTransitionTo(regionState)
+        val finalConnector = region.createState("_Wait_Done_" + getStateID())
+        finalConnector.setConnector(true)
+        regionState.createTerminationTo(finalConnector)
         
-        // Fetch variable contacts from root SCChart
         val contacts = valObjects.get("contacts")
-        
-        // contacts[track][first|second][count]
-        val contactCountExp = contacts.reference => [
+        val contactCountRef = contacts.reference => [
             indices += valObjects.get(cwStatement.segment.toString()).reference
             indices += valObjects.get(cwStatement.contact + "Contact").reference
             indices += createIntValue(1)
         ]
         
-        val contactCountExp2 = contacts.reference => [
-            indices += valObjects.get(cwStatement.segment.toString()).reference
-            indices += valObjects.get(cwStatement.contact + "Contact").reference
-            indices += createIntValue(1)
-        ]
+        //create Region that waits until contact is reached/passed
+        createContactWaitRegion(regionState, cwStatement.event.equals(ContactEvent.REACH), contactCountRef)
         
-        val contactCountExp3 = contacts.reference => [
-            indices += valObjects.get(cwStatement.segment.toString()).reference
-            indices += valObjects.get(cwStatement.contact + "Contact").reference
-            indices += createIntValue(1)
-        ]
-       
-        // contactChange = contacts[track][first|second][count] != pre(contacts[track][first|second][count])
-        val contactChangeExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
-            operator = OperatorType.NE
-            subExpressions += contactCountExp
-            subExpressions += createPreExpression(contactCountExp2)
-        ]
-        
-        // contactMod = contacts[track][first|second][count] % 2
-        val contactModExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
-            operator = OperatorType.MOD
-            subExpressions += contactCountExp3
-            subExpressions += createIntValue(2)
-        ]
-        
-        // contactModEQ = contactMod == modCounter
-        val contactModEQExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
-            operator = OperatorType.EQ
-            subExpressions += contactModExp
-            subExpressions += createIntValue(modCounter)
-        ]
-        
-        // contactTrigger = contactChange && contactModEQ
-        val contactTriggerExp = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
-            operator = OperatorType.LOGICAL_AND
-            subExpressions += contactChangeExp
-            subExpressions += contactModEQExp
-        ]
-        
-        var lastState = startState
-        val newState = region.createState("_CW" + getStateID())
-        // Create all required states
-        var transition = lastState.createImmediateTransitionTo(newState)
-        
-        /*
-         cont = contacts[track][first|second][count]
-         cont != pre(cont) && (cont % 2) == modCounter
-         */
-        transition.trigger = contactTriggerExp
-        return newState
+        return finalConnector
     }
 
     /**
