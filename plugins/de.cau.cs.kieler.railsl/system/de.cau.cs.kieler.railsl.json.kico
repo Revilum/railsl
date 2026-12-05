@@ -2,8 +2,5 @@ public system de.cau.cs.kieler.railsl.^json
     label "RailSL JSON"
 
 de.cau.cs.kieler.railsl.railsl
-de.cau.cs.kieler.sccharts.processors.regionactions
-//pre process de.cau.cs.kieler.sccharts.processors.period
 de.cau.cs.kieler.sccharts.processors.timedautomata
-de.cau.cs.kieler.sccharts.processors.^pre
 system de.cau.cs.kieler.sccharts.SCTXToJSON
