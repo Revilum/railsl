@@ -147,28 +147,46 @@ ruleBlock returns [EObject current=null]
 				}
 			)
 		)+
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getBlockAccess().getEndBlockEndEnumRuleCall_3_0());
-				}
-				lv_end_4_0=ruleBlockEnd
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getBlockRule());
-					}
-					set(
-						$current,
-						"end",
-						lv_end_4_0,
-						"de.cau.cs.kieler.railsl.RailSL.BlockEnd");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
+		{
+			newCompositeNode(grammarAccess.getBlockAccess().getBlockEndParserRuleCall_3());
+		}
+		ruleBlockEnd
+		{
+			afterParserOrEnumRuleCall();
+		}
 		otherlv_5='.'
 		{
 			newLeafNode(otherlv_5, grammarAccess.getBlockAccess().getFullStopKeyword_4());
+		}
+	)
+;
+
+// Entry rule entryRuleBlockEnd
+entryRuleBlockEnd returns [String current=null]:
+	{ newCompositeNode(grammarAccess.getBlockEndRule()); }
+	iv_ruleBlockEnd=ruleBlockEnd
+	{ $current=$iv_ruleBlockEnd.current.getText(); }
+	EOF;
+
+// Rule BlockEnd
+ruleBlockEnd returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		kw='End'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getBlockEndAccess().getEndKeyword_0());
+		}
+		    |
+		kw='end'
+		{
+			$current.merge(kw);
+			newLeafNode(kw, grammarAccess.getBlockEndAccess().getEndKeyword_1());
 		}
 	)
 ;
@@ -277,6 +295,174 @@ ruleSetStatement returns [EObject current=null]
 		{
 			$current = $this_PointStatement_1.current;
 			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getSetStatementAccess().getLineStatementParserRuleCall_2());
+		}
+		this_LineStatement_2=ruleLineStatement
+		{
+			$current = $this_LineStatement_2.current;
+			afterParserOrEnumRuleCall();
+		}
+		    |
+		{
+			newCompositeNode(grammarAccess.getSetStatementAccess().getBellStatementParserRuleCall_3());
+		}
+		this_BellStatement_3=ruleBellStatement
+		{
+			$current = $this_BellStatement_3.current;
+			afterParserOrEnumRuleCall();
+		}
+	)
+;
+
+// Entry rule entryRuleLineStatement
+entryRuleLineStatement returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getLineStatementRule()); }
+	iv_ruleLineStatement=ruleLineStatement
+	{ $current=$iv_ruleLineStatement.current; }
+	EOF;
+
+// Rule LineStatement
+ruleLineStatement returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			otherlv_0='Set'
+			{
+				newLeafNode(otherlv_0, grammarAccess.getLineStatementAccess().getSetKeyword_0_0());
+			}
+			    |
+			otherlv_1='set'
+			{
+				newLeafNode(otherlv_1, grammarAccess.getLineStatementAccess().getSetKeyword_0_1());
+			}
+		)
+		otherlv_2='line'
+		{
+			newLeafNode(otherlv_2, grammarAccess.getLineStatementAccess().getLineKeyword_1());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getLineStatementAccess().getRailLinesRailLineEnumRuleCall_2_0());
+				}
+				lv_railLines_3_0=ruleRailLine
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getLineStatementRule());
+					}
+					add(
+						$current,
+						"railLines",
+						lv_railLines_3_0,
+						"de.cau.cs.kieler.railsl.RailSL.RailLine");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		(
+			(
+				otherlv_4=','
+				{
+					newLeafNode(otherlv_4, grammarAccess.getLineStatementAccess().getCommaKeyword_3_0_0());
+				}
+				    |
+				otherlv_5='and'
+				{
+					newLeafNode(otherlv_5, grammarAccess.getLineStatementAccess().getAndKeyword_3_0_1());
+				}
+			)
+			(
+				(
+					{
+						newCompositeNode(grammarAccess.getLineStatementAccess().getRailLinesRailLineEnumRuleCall_3_1_0());
+					}
+					lv_railLines_6_0=ruleRailLine
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getLineStatementRule());
+						}
+						add(
+							$current,
+							"railLines",
+							lv_railLines_6_0,
+							"de.cau.cs.kieler.railsl.RailSL.RailLine");
+						afterParserOrEnumRuleCall();
+					}
+				)
+			)
+		)*
+		otherlv_7='to'
+		{
+			newLeafNode(otherlv_7, grammarAccess.getLineStatementAccess().getToKeyword_4());
+		}
+		(
+			(
+				(
+					{
+						newCompositeNode(grammarAccess.getLineStatementAccess().getSpeedTrackSpeedStopEnumRuleCall_5_0_0());
+					}
+					lv_speed_8_0=ruleTrackSpeedStop
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getLineStatementRule());
+						}
+						set(
+							$current,
+							"speed",
+							lv_speed_8_0,
+							"de.cau.cs.kieler.railsl.RailSL.TrackSpeedStop");
+						afterParserOrEnumRuleCall();
+					}
+				)
+			)
+			    |
+			(
+				(
+					(
+						{
+							newCompositeNode(grammarAccess.getLineStatementAccess().getSpeedTrackSpeedDriveEnumRuleCall_5_1_0_0());
+						}
+						lv_speed_9_0=ruleTrackSpeedDrive
+						{
+							if ($current==null) {
+								$current = createModelElementForParent(grammarAccess.getLineStatementRule());
+							}
+							set(
+								$current,
+								"speed",
+								lv_speed_9_0,
+								"de.cau.cs.kieler.railsl.RailSL.TrackSpeedDrive");
+							afterParserOrEnumRuleCall();
+						}
+					)
+				)
+				(
+					(
+						lv_reverse_10_0='reverse'
+						{
+							newLeafNode(lv_reverse_10_0, grammarAccess.getLineStatementAccess().getReverseReverseKeyword_5_1_1_0());
+						}
+						{
+							if ($current==null) {
+								$current = createModelElement(grammarAccess.getLineStatementRule());
+							}
+							setWithLastConsumed($current, "reverse", lv_reverse_10_0 != null, "reverse");
+						}
+					)
+				)?
+			)
+		)
+		otherlv_11='.'
+		{
+			newLeafNode(otherlv_11, grammarAccess.getLineStatementAccess().getFullStopKeyword_6());
 		}
 	)
 ;
@@ -663,30 +849,26 @@ ruleContactWaitStatement returns [EObject current=null]
 }:
 	(
 		(
-			(
-				{
-					newCompositeNode(grammarAccess.getContactWaitStatementAccess().getEventContactEventEnumRuleCall_0_0());
-				}
-				lv_event_0_0=ruleContactEvent
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getContactWaitStatementRule());
-					}
-					set(
-						$current,
-						"event",
-						lv_event_0_0,
-						"de.cau.cs.kieler.railsl.RailSL.ContactEvent");
-					afterParserOrEnumRuleCall();
-				}
-			)
+			otherlv_0='Wait'
+			{
+				newLeafNode(otherlv_0, grammarAccess.getContactWaitStatementAccess().getWaitKeyword_0_0());
+			}
+			    |
+			otherlv_1='wait'
+			{
+				newLeafNode(otherlv_1, grammarAccess.getContactWaitStatementAccess().getWaitKeyword_0_1());
+			}
 		)
+		otherlv_2='until'
+		{
+			newLeafNode(otherlv_2, grammarAccess.getContactWaitStatementAccess().getUntilKeyword_1());
+		}
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getContactWaitStatementAccess().getContactContactPositionEnumRuleCall_1_0());
+					newCompositeNode(grammarAccess.getContactWaitStatementAccess().getContactContactPositionEnumRuleCall_2_0());
 				}
-				lv_contact_1_0=ruleContactPosition
+				lv_contact_3_0=ruleContactPosition
 				{
 					if ($current==null) {
 						$current = createModelElementForParent(grammarAccess.getContactWaitStatementRule());
@@ -694,28 +876,28 @@ ruleContactWaitStatement returns [EObject current=null]
 					set(
 						$current,
 						"contact",
-						lv_contact_1_0,
+						lv_contact_3_0,
 						"de.cau.cs.kieler.railsl.RailSL.ContactPosition");
 					afterParserOrEnumRuleCall();
 				}
 			)
 		)
-		otherlv_2='contact'
+		otherlv_4='contact'
 		{
-			newLeafNode(otherlv_2, grammarAccess.getContactWaitStatementAccess().getContactKeyword_2());
+			newLeafNode(otherlv_4, grammarAccess.getContactWaitStatementAccess().getContactKeyword_3());
 		}
 		(
-			otherlv_3='of'
+			otherlv_5='of'
 			{
-				newLeafNode(otherlv_3, grammarAccess.getContactWaitStatementAccess().getOfKeyword_3());
+				newLeafNode(otherlv_5, grammarAccess.getContactWaitStatementAccess().getOfKeyword_4());
 			}
 		)?
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getContactWaitStatementAccess().getSegmentRailSegmentEnumRuleCall_4_0());
+					newCompositeNode(grammarAccess.getContactWaitStatementAccess().getSegmentRailSegmentEnumRuleCall_5_0());
 				}
-				lv_segment_4_0=ruleRailSegment
+				lv_segment_6_0=ruleRailSegment
 				{
 					if ($current==null) {
 						$current = createModelElementForParent(grammarAccess.getContactWaitStatementRule());
@@ -723,15 +905,38 @@ ruleContactWaitStatement returns [EObject current=null]
 					set(
 						$current,
 						"segment",
-						lv_segment_4_0,
+						lv_segment_6_0,
 						"de.cau.cs.kieler.railsl.RailSL.RailSegment");
 					afterParserOrEnumRuleCall();
 				}
 			)
 		)
-		otherlv_5='.'
+		otherlv_7='is'
 		{
-			newLeafNode(otherlv_5, grammarAccess.getContactWaitStatementAccess().getFullStopKeyword_5());
+			newLeafNode(otherlv_7, grammarAccess.getContactWaitStatementAccess().getIsKeyword_6());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getContactWaitStatementAccess().getEventContactEventEnumRuleCall_7_0());
+				}
+				lv_event_8_0=ruleContactEvent
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getContactWaitStatementRule());
+					}
+					set(
+						$current,
+						"event",
+						lv_event_8_0,
+						"de.cau.cs.kieler.railsl.RailSL.ContactEvent");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_9='.'
+		{
+			newLeafNode(otherlv_9, grammarAccess.getContactWaitStatementAccess().getFullStopKeyword_8());
 		}
 	)
 ;
@@ -924,6 +1129,52 @@ ruleLightStatement returns [EObject current=null]
 	)
 ;
 
+// Entry rule entryRuleBellStatement
+entryRuleBellStatement returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getBellStatementRule()); }
+	iv_ruleBellStatement=ruleBellStatement
+	{ $current=$iv_ruleBellStatement.current; }
+	EOF;
+
+// Rule BellStatement
+ruleBellStatement returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getBellStatementAccess().getMuterMuteOPEnumRuleCall_0_0());
+				}
+				lv_muter_0_0=ruleMuteOP
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getBellStatementRule());
+					}
+					set(
+						$current,
+						"muter",
+						lv_muter_0_0,
+						"de.cau.cs.kieler.railsl.RailSL.MuteOP");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_1='bell'
+		{
+			newLeafNode(otherlv_1, grammarAccess.getBellStatementAccess().getBellKeyword_1());
+		}
+		otherlv_2='.'
+		{
+			newLeafNode(otherlv_2, grammarAccess.getBellStatementAccess().getFullStopKeyword_2());
+		}
+	)
+;
+
 // Entry rule entryRuleConditionalStatement
 entryRuleConditionalStatement returns [EObject current=null]:
 	{ newCompositeNode(grammarAccess.getConditionalStatementRule()); }
@@ -941,44 +1192,26 @@ ruleConditionalStatement returns [EObject current=null]
 }:
 	(
 		(
-			otherlv_0='Branch'
+			otherlv_0='Wait'
 			{
-				newLeafNode(otherlv_0, grammarAccess.getConditionalStatementAccess().getBranchKeyword_0_0());
+				newLeafNode(otherlv_0, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_0());
 			}
 			    |
-			otherlv_1='branch'
+			otherlv_1='wait'
 			{
-				newLeafNode(otherlv_1, grammarAccess.getConditionalStatementAccess().getBranchKeyword_0_1());
+				newLeafNode(otherlv_1, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_1());
 			}
-			    |
-			(
-				(
-					otherlv_2='wait'
-					{
-						newLeafNode(otherlv_2, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_2_0_0());
-					}
-					    |
-					otherlv_3='Wait'
-					{
-						newLeafNode(otherlv_3, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_2_0_1());
-					}
-				)
-				otherlv_4='any'
-				{
-					newLeafNode(otherlv_4, grammarAccess.getConditionalStatementAccess().getAnyKeyword_0_2_1());
-				}
-			)
 		)
-		otherlv_5=':'
+		otherlv_2=':'
 		{
-			newLeafNode(otherlv_5, grammarAccess.getConditionalStatementAccess().getColonKeyword_1());
+			newLeafNode(otherlv_2, grammarAccess.getConditionalStatementAccess().getColonKeyword_1());
 		}
 		(
 			(
 				{
 					newCompositeNode(grammarAccess.getConditionalStatementAccess().getLinesConditionalLineParserRuleCall_2_0());
 				}
-				lv_lines_6_0=ruleConditionalLine
+				lv_lines_3_0=ruleConditionalLine
 				{
 					if ($current==null) {
 						$current = createModelElementForParent(grammarAccess.getConditionalStatementRule());
@@ -986,45 +1219,185 @@ ruleConditionalStatement returns [EObject current=null]
 					add(
 						$current,
 						"lines",
-						lv_lines_6_0,
-						"de.cau.cs.kieler.railsl.RailSL.ConditionalLine");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getConditionalStatementAccess().getLinesConditionalLineParserRuleCall_3_0());
-				}
-				lv_lines_7_0=ruleConditionalLine
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getConditionalStatementRule());
-					}
-					add(
-						$current,
-						"lines",
-						lv_lines_7_0,
+						lv_lines_3_0,
 						"de.cau.cs.kieler.railsl.RailSL.ConditionalLine");
 					afterParserOrEnumRuleCall();
 				}
 			)
 		)+
+		{
+			newCompositeNode(grammarAccess.getConditionalStatementAccess().getBlockEndParserRuleCall_3());
+		}
+		ruleBlockEnd
+		{
+			afterParserOrEnumRuleCall();
+		}
+		otherlv_5='.'
+		{
+			newLeafNode(otherlv_5, grammarAccess.getConditionalStatementAccess().getFullStopKeyword_4());
+		}
+	)
+;
+
+// Entry rule entryRuleContactConditionalLine
+entryRuleContactConditionalLine returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getContactConditionalLineRule()); }
+	iv_ruleContactConditionalLine=ruleContactConditionalLine
+	{ $current=$iv_ruleContactConditionalLine.current; }
+	EOF;
+
+// Rule ContactConditionalLine
+ruleContactConditionalLine returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
 		(
-			otherlv_8='End'
+			otherlv_0='Until'
 			{
-				newLeafNode(otherlv_8, grammarAccess.getConditionalStatementAccess().getEndKeyword_4_0());
+				newLeafNode(otherlv_0, grammarAccess.getContactConditionalLineAccess().getUntilKeyword_0_0());
 			}
 			    |
-			otherlv_9='end'
+			otherlv_1='until'
 			{
-				newLeafNode(otherlv_9, grammarAccess.getConditionalStatementAccess().getEndKeyword_4_1());
+				newLeafNode(otherlv_1, grammarAccess.getContactConditionalLineAccess().getUntilKeyword_0_1());
 			}
 		)
-		otherlv_10='.'
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getContactConditionalLineAccess().getContactContactPositionEnumRuleCall_1_0());
+				}
+				lv_contact_2_0=ruleContactPosition
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getContactConditionalLineRule());
+					}
+					set(
+						$current,
+						"contact",
+						lv_contact_2_0,
+						"de.cau.cs.kieler.railsl.RailSL.ContactPosition");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_3='contact'
 		{
-			newLeafNode(otherlv_10, grammarAccess.getConditionalStatementAccess().getFullStopKeyword_5());
+			newLeafNode(otherlv_3, grammarAccess.getContactConditionalLineAccess().getContactKeyword_2());
+		}
+		(
+			otherlv_4='of'
+			{
+				newLeafNode(otherlv_4, grammarAccess.getContactConditionalLineAccess().getOfKeyword_3());
+			}
+		)?
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getContactConditionalLineAccess().getSegmentRailSegmentEnumRuleCall_4_0());
+				}
+				lv_segment_5_0=ruleRailSegment
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getContactConditionalLineRule());
+					}
+					set(
+						$current,
+						"segment",
+						lv_segment_5_0,
+						"de.cau.cs.kieler.railsl.RailSL.RailSegment");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_6='is'
+		{
+			newLeafNode(otherlv_6, grammarAccess.getContactConditionalLineAccess().getIsKeyword_5());
+		}
+		(
+			(
+				{
+					newCompositeNode(grammarAccess.getContactConditionalLineAccess().getEventContactEventEnumRuleCall_6_0());
+				}
+				lv_event_7_0=ruleContactEvent
+				{
+					if ($current==null) {
+						$current = createModelElementForParent(grammarAccess.getContactConditionalLineRule());
+					}
+					set(
+						$current,
+						"event",
+						lv_event_7_0,
+						"de.cau.cs.kieler.railsl.RailSL.ContactEvent");
+					afterParserOrEnumRuleCall();
+				}
+			)
+		)
+		otherlv_8=':'
+		{
+			newLeafNode(otherlv_8, grammarAccess.getContactConditionalLineAccess().getColonKeyword_7());
+		}
+	)
+;
+
+// Entry rule entryRuleTimeConditionalLine
+entryRuleTimeConditionalLine returns [EObject current=null]:
+	{ newCompositeNode(grammarAccess.getTimeConditionalLineRule()); }
+	iv_ruleTimeConditionalLine=ruleTimeConditionalLine
+	{ $current=$iv_ruleTimeConditionalLine.current; }
+	EOF;
+
+// Rule TimeConditionalLine
+ruleTimeConditionalLine returns [EObject current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			otherlv_0='for'
+			{
+				newLeafNode(otherlv_0, grammarAccess.getTimeConditionalLineAccess().getForKeyword_0());
+			}
+		)?
+		(
+			(
+				lv_time_1_0=RULE_INT
+				{
+					newLeafNode(lv_time_1_0, grammarAccess.getTimeConditionalLineAccess().getTimeINTTerminalRuleCall_1_0());
+				}
+				{
+					if ($current==null) {
+						$current = createModelElement(grammarAccess.getTimeConditionalLineRule());
+					}
+					setWithLastConsumed(
+						$current,
+						"time",
+						lv_time_1_0,
+						"org.eclipse.xtext.common.Terminals.INT");
+				}
+			)
+		)
+		(
+			otherlv_2='seconds'
+			{
+				newLeafNode(otherlv_2, grammarAccess.getTimeConditionalLineAccess().getSecondsKeyword_2_0());
+			}
+			    |
+			otherlv_3='second'
+			{
+				newLeafNode(otherlv_3, grammarAccess.getTimeConditionalLineAccess().getSecondKeyword_2_1());
+			}
+		)
+		otherlv_4=':'
+		{
+			newLeafNode(otherlv_4, grammarAccess.getTimeConditionalLineAccess().getColonKeyword_3());
 		}
 	)
 ;
@@ -1046,92 +1419,48 @@ ruleConditionalLine returns [EObject current=null]
 }:
 	(
 		(
-			otherlv_0='If'
-			{
-				newLeafNode(otherlv_0, grammarAccess.getConditionalLineAccess().getIfKeyword_0_0());
-			}
-			    |
-			otherlv_1='if'
-			{
-				newLeafNode(otherlv_1, grammarAccess.getConditionalLineAccess().getIfKeyword_0_1());
-			}
-		)
-		(
 			(
-				{
-					newCompositeNode(grammarAccess.getConditionalLineAccess().getContactContactPositionEnumRuleCall_1_0());
-				}
-				lv_contact_2_0=ruleContactPosition
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
+				(
+					{
+						newCompositeNode(grammarAccess.getConditionalLineAccess().getConditionContactConditionalLineParserRuleCall_0_0_0());
 					}
-					set(
-						$current,
-						"contact",
-						lv_contact_2_0,
-						"de.cau.cs.kieler.railsl.RailSL.ContactPosition");
-					afterParserOrEnumRuleCall();
-				}
+					lv_condition_0_1=ruleContactConditionalLine
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
+						}
+						set(
+							$current,
+							"condition",
+							lv_condition_0_1,
+							"de.cau.cs.kieler.railsl.RailSL.ContactConditionalLine");
+						afterParserOrEnumRuleCall();
+					}
+					    |
+					{
+						newCompositeNode(grammarAccess.getConditionalLineAccess().getConditionTimeConditionalLineParserRuleCall_0_0_1());
+					}
+					lv_condition_0_2=ruleTimeConditionalLine
+					{
+						if ($current==null) {
+							$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
+						}
+						set(
+							$current,
+							"condition",
+							lv_condition_0_2,
+							"de.cau.cs.kieler.railsl.RailSL.TimeConditionalLine");
+						afterParserOrEnumRuleCall();
+					}
+				)
 			)
 		)
-		otherlv_3='contact'
-		{
-			newLeafNode(otherlv_3, grammarAccess.getConditionalLineAccess().getContactKeyword_2());
-		}
-		(
-			otherlv_4='of'
-			{
-				newLeafNode(otherlv_4, grammarAccess.getConditionalLineAccess().getOfKeyword_3());
-			}
-		)?
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getConditionalLineAccess().getSegmentRailSegmentEnumRuleCall_4_0());
+					newCompositeNode(grammarAccess.getConditionalLineAccess().getStatementsStatementParserRuleCall_1_0());
 				}
-				lv_segment_5_0=ruleRailSegment
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
-					}
-					set(
-						$current,
-						"segment",
-						lv_segment_5_0,
-						"de.cau.cs.kieler.railsl.RailSL.RailSegment");
-					afterParserOrEnumRuleCall();
-				}
-			)
-		)
-		otherlv_6='is'
-		{
-			newLeafNode(otherlv_6, grammarAccess.getConditionalLineAccess().getIsKeyword_5());
-		}
-		otherlv_7='reached'
-		{
-			newLeafNode(otherlv_7, grammarAccess.getConditionalLineAccess().getReachedKeyword_6());
-		}
-		otherlv_8='first'
-		{
-			newLeafNode(otherlv_8, grammarAccess.getConditionalLineAccess().getFirstKeyword_7());
-		}
-		(
-			otherlv_9=','
-			{
-				newLeafNode(otherlv_9, grammarAccess.getConditionalLineAccess().getCommaKeyword_8());
-			}
-		)?
-		otherlv_10='do'
-		{
-			newLeafNode(otherlv_10, grammarAccess.getConditionalLineAccess().getDoKeyword_9());
-		}
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getConditionalLineAccess().getStatementsStatementParserRuleCall_10_0());
-				}
-				lv_statements_11_0=ruleStatement
+				lv_statements_1_0=ruleStatement
 				{
 					if ($current==null) {
 						$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
@@ -1139,7 +1468,7 @@ ruleConditionalLine returns [EObject current=null]
 					add(
 						$current,
 						"statements",
-						lv_statements_11_0,
+						lv_statements_1_0,
 						"de.cau.cs.kieler.railsl.RailSL.Statement");
 					afterParserOrEnumRuleCall();
 				}
@@ -1148,9 +1477,9 @@ ruleConditionalLine returns [EObject current=null]
 		(
 			(
 				{
-					newCompositeNode(grammarAccess.getConditionalLineAccess().getEndConditionalEndEnumRuleCall_11_0());
+					newCompositeNode(grammarAccess.getConditionalLineAccess().getEndConditionalEndEnumRuleCall_2_0());
 				}
-				lv_end_12_0=ruleConditionalEnd
+				lv_end_2_0=ruleConditionalEnd
 				{
 					if ($current==null) {
 						$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
@@ -1158,15 +1487,15 @@ ruleConditionalLine returns [EObject current=null]
 					set(
 						$current,
 						"end",
-						lv_end_12_0,
+						lv_end_2_0,
 						"de.cau.cs.kieler.railsl.RailSL.ConditionalEnd");
 					afterParserOrEnumRuleCall();
 				}
 			)
 		)
-		otherlv_13='.'
+		otherlv_3='.'
 		{
-			newLeafNode(otherlv_13, grammarAccess.getConditionalLineAccess().getFullStopKeyword_12());
+			newLeafNode(otherlv_3, grammarAccess.getConditionalLineAccess().getFullStopKeyword_3());
 		}
 	)
 ;
@@ -1220,84 +1549,22 @@ ruleParallelStatement returns [EObject current=null]
 					afterParserOrEnumRuleCall();
 				}
 			)
-		)
-		(
-			(
-				{
-					newCompositeNode(grammarAccess.getParallelStatementAccess().getBlocksBlockParserRuleCall_3_0());
-				}
-				lv_blocks_4_0=ruleBlock
-				{
-					if ($current==null) {
-						$current = createModelElementForParent(grammarAccess.getParallelStatementRule());
-					}
-					add(
-						$current,
-						"blocks",
-						lv_blocks_4_0,
-						"de.cau.cs.kieler.railsl.RailSL.Block");
-					afterParserOrEnumRuleCall();
-				}
-			)
 		)+
 		(
-			otherlv_5='Join'
+			otherlv_4='Join'
 			{
-				newLeafNode(otherlv_5, grammarAccess.getParallelStatementAccess().getJoinKeyword_4_0());
+				newLeafNode(otherlv_4, grammarAccess.getParallelStatementAccess().getJoinKeyword_3_0());
 			}
 			    |
-			otherlv_6='join'
+			otherlv_5='join'
 			{
-				newLeafNode(otherlv_6, grammarAccess.getParallelStatementAccess().getJoinKeyword_4_1());
+				newLeafNode(otherlv_5, grammarAccess.getParallelStatementAccess().getJoinKeyword_3_1());
 			}
 		)
-		otherlv_7='.'
+		otherlv_6='.'
 		{
-			newLeafNode(otherlv_7, grammarAccess.getParallelStatementAccess().getFullStopKeyword_5());
+			newLeafNode(otherlv_6, grammarAccess.getParallelStatementAccess().getFullStopKeyword_4());
 		}
-	)
-;
-
-// Rule BlockEnd
-ruleBlockEnd returns [Enumerator current=null]
-@init {
-	enterRule();
-}
-@after {
-	leaveRule();
-}:
-	(
-		(
-			enumLiteral_0='End'
-			{
-				$current = grammarAccess.getBlockEndAccess().getENDEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_0, grammarAccess.getBlockEndAccess().getENDEnumLiteralDeclaration_0());
-			}
-		)
-		    |
-		(
-			enumLiteral_1='end'
-			{
-				$current = grammarAccess.getBlockEndAccess().getENDEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_1, grammarAccess.getBlockEndAccess().getENDEnumLiteralDeclaration_1());
-			}
-		)
-		    |
-		(
-			enumLiteral_2='Loop'
-			{
-				$current = grammarAccess.getBlockEndAccess().getLOOPEnumLiteralDeclaration_2().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_2, grammarAccess.getBlockEndAccess().getLOOPEnumLiteralDeclaration_2());
-			}
-		)
-		    |
-		(
-			enumLiteral_3='loop'
-			{
-				$current = grammarAccess.getBlockEndAccess().getLOOPEnumLiteralDeclaration_3().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_3, grammarAccess.getBlockEndAccess().getLOOPEnumLiteralDeclaration_3());
-			}
-		)
 	)
 ;
 
@@ -1382,7 +1649,7 @@ ruleContactEvent returns [Enumerator current=null]
 }:
 	(
 		(
-			enumLiteral_0='Reach'
+			enumLiteral_0='reached'
 			{
 				$current = grammarAccess.getContactEventAccess().getREACHEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
 				newLeafNode(enumLiteral_0, grammarAccess.getContactEventAccess().getREACHEnumLiteralDeclaration_0());
@@ -1390,26 +1657,10 @@ ruleContactEvent returns [Enumerator current=null]
 		)
 		    |
 		(
-			enumLiteral_1='reach'
+			enumLiteral_1='passed'
 			{
-				$current = grammarAccess.getContactEventAccess().getREACHEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_1, grammarAccess.getContactEventAccess().getREACHEnumLiteralDeclaration_1());
-			}
-		)
-		    |
-		(
-			enumLiteral_2='Pass'
-			{
-				$current = grammarAccess.getContactEventAccess().getPASSEnumLiteralDeclaration_2().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_2, grammarAccess.getContactEventAccess().getPASSEnumLiteralDeclaration_2());
-			}
-		)
-		    |
-		(
-			enumLiteral_3='pass'
-			{
-				$current = grammarAccess.getContactEventAccess().getPASSEnumLiteralDeclaration_3().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_3, grammarAccess.getContactEventAccess().getPASSEnumLiteralDeclaration_3());
+				$current = grammarAccess.getContactEventAccess().getPASSEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_1, grammarAccess.getContactEventAccess().getPASSEnumLiteralDeclaration_1());
 			}
 		)
 	)
@@ -1485,6 +1736,49 @@ ruleCrossingMode returns [Enumerator current=null]
 	)
 ;
 
+// Rule MuteOP
+ruleMuteOP returns [Enumerator current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			enumLiteral_0='mute'
+			{
+				$current = grammarAccess.getMuteOPAccess().getMUTEEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_0, grammarAccess.getMuteOPAccess().getMUTEEnumLiteralDeclaration_0());
+			}
+		)
+		    |
+		(
+			enumLiteral_1='Mute'
+			{
+				$current = grammarAccess.getMuteOPAccess().getMUTEEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_1, grammarAccess.getMuteOPAccess().getMUTEEnumLiteralDeclaration_1());
+			}
+		)
+		    |
+		(
+			enumLiteral_2='unmute'
+			{
+				$current = grammarAccess.getMuteOPAccess().getUNMUTEEnumLiteralDeclaration_2().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_2, grammarAccess.getMuteOPAccess().getUNMUTEEnumLiteralDeclaration_2());
+			}
+		)
+		    |
+		(
+			enumLiteral_3='Unmute'
+			{
+				$current = grammarAccess.getMuteOPAccess().getUNMUTEEnumLiteralDeclaration_3().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_3, grammarAccess.getMuteOPAccess().getUNMUTEEnumLiteralDeclaration_3());
+			}
+		)
+	)
+;
+
 // Rule LightMode
 ruleLightMode returns [Enumerator current=null]
 @init {
@@ -1550,6 +1844,41 @@ ruleConditionalEnd returns [Enumerator current=null]
 			{
 				$current = grammarAccess.getConditionalEndAccess().getCONTINUEEnumLiteralDeclaration_3().getEnumLiteral().getInstance();
 				newLeafNode(enumLiteral_3, grammarAccess.getConditionalEndAccess().getCONTINUEEnumLiteralDeclaration_3());
+			}
+		)
+	)
+;
+
+// Rule RailLine
+ruleRailLine returns [Enumerator current=null]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		(
+			enumLiteral_0='KH'
+			{
+				$current = grammarAccess.getRailLineAccess().getKHEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_0, grammarAccess.getRailLineAccess().getKHEnumLiteralDeclaration_0());
+			}
+		)
+		    |
+		(
+			enumLiteral_1='OC'
+			{
+				$current = grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_1, grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_1());
+			}
+		)
+		    |
+		(
+			enumLiteral_2='IC'
+			{
+				$current = grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_2().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_2, grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_2());
 			}
 		)
 	)

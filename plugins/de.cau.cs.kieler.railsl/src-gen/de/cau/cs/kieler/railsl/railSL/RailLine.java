@@ -11,91 +11,113 @@ import org.eclipse.emf.common.util.Enumerator;
 
 /**
  * <!-- begin-user-doc -->
- * A representation of the literals of the enumeration '<em><b>Block End</b></em>',
+ * A representation of the literals of the enumeration '<em><b>Rail Line</b></em>',
  * and utility methods for working with them.
  * <!-- end-user-doc -->
- * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getBlockEnd()
+ * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getRailLine()
  * @model
  * @generated
  */
-public enum BlockEnd implements Enumerator
+public enum RailLine implements Enumerator
 {
   /**
-   * The '<em><b>END</b></em>' literal object.
+   * The '<em><b>KH</b></em>' literal object.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #END_VALUE
+   * @see #KH_VALUE
    * @generated
    * @ordered
    */
-  END(0, "END", "End"),
+  KH(0, "KH", "KH"),
 
   /**
-   * The '<em><b>LOOP</b></em>' literal object.
+   * The '<em><b>OC</b></em>' literal object.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #LOOP_VALUE
+   * @see #OC_VALUE
    * @generated
    * @ordered
    */
-  LOOP(1, "LOOP", "Loop");
+  OC(1, "OC", "OC"),
 
   /**
-   * The '<em><b>END</b></em>' literal value.
+   * The '<em><b>IC</b></em>' literal object.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #END
-   * @model literal="End"
+   * @see #IC_VALUE
    * @generated
    * @ordered
    */
-  public static final int END_VALUE = 0;
+  IC(2, "IC", "IC");
 
   /**
-   * The '<em><b>LOOP</b></em>' literal value.
+   * The '<em><b>KH</b></em>' literal value.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #LOOP
-   * @model literal="Loop"
+   * @see #KH
+   * @model
    * @generated
    * @ordered
    */
-  public static final int LOOP_VALUE = 1;
+  public static final int KH_VALUE = 0;
 
   /**
-   * An array of all the '<em><b>Block End</b></em>' enumerators.
+   * The '<em><b>OC</b></em>' literal value.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #OC
+   * @model
+   * @generated
+   * @ordered
+   */
+  public static final int OC_VALUE = 1;
+
+  /**
+   * The '<em><b>IC</b></em>' literal value.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #IC
+   * @model
+   * @generated
+   * @ordered
+   */
+  public static final int IC_VALUE = 2;
+
+  /**
+   * An array of all the '<em><b>Rail Line</b></em>' enumerators.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    */
-  private static final BlockEnd[] VALUES_ARRAY =
-    new BlockEnd[]
+  private static final RailLine[] VALUES_ARRAY =
+    new RailLine[]
     {
-      END,
-      LOOP,
+      KH,
+      OC,
+      IC,
     };
 
   /**
-   * A public read-only list of all the '<em><b>Block End</b></em>' enumerators.
+   * A public read-only list of all the '<em><b>Rail Line</b></em>' enumerators.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    */
-  public static final List<BlockEnd> VALUES = Collections.unmodifiableList(Arrays.asList(VALUES_ARRAY));
+  public static final List<RailLine> VALUES = Collections.unmodifiableList(Arrays.asList(VALUES_ARRAY));
 
   /**
-   * Returns the '<em><b>Block End</b></em>' literal with the specified literal value.
+   * Returns the '<em><b>Rail Line</b></em>' literal with the specified literal value.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @param literal the literal.
    * @return the matching enumerator or <code>null</code>.
    * @generated
    */
-  public static BlockEnd get(String literal)
+  public static RailLine get(String literal)
   {
     for (int i = 0; i < VALUES_ARRAY.length; ++i)
     {
-      BlockEnd result = VALUES_ARRAY[i];
+      RailLine result = VALUES_ARRAY[i];
       if (result.toString().equals(literal))
       {
         return result;
@@ -105,18 +127,18 @@ public enum BlockEnd implements Enumerator
   }
 
   /**
-   * Returns the '<em><b>Block End</b></em>' literal with the specified name.
+   * Returns the '<em><b>Rail Line</b></em>' literal with the specified name.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @param name the name.
    * @return the matching enumerator or <code>null</code>.
    * @generated
    */
-  public static BlockEnd getByName(String name)
+  public static RailLine getByName(String name)
   {
     for (int i = 0; i < VALUES_ARRAY.length; ++i)
     {
-      BlockEnd result = VALUES_ARRAY[i];
+      RailLine result = VALUES_ARRAY[i];
       if (result.getName().equals(name))
       {
         return result;
@@ -126,19 +148,20 @@ public enum BlockEnd implements Enumerator
   }
 
   /**
-   * Returns the '<em><b>Block End</b></em>' literal with the specified integer value.
+   * Returns the '<em><b>Rail Line</b></em>' literal with the specified integer value.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @param value the integer value.
    * @return the matching enumerator or <code>null</code>.
    * @generated
    */
-  public static BlockEnd get(int value)
+  public static RailLine get(int value)
   {
     switch (value)
     {
-      case END_VALUE: return END;
-      case LOOP_VALUE: return LOOP;
+      case KH_VALUE: return KH;
+      case OC_VALUE: return OC;
+      case IC_VALUE: return IC;
     }
     return null;
   }
@@ -170,7 +193,7 @@ public enum BlockEnd implements Enumerator
    * <!-- end-user-doc -->
    * @generated
    */
-  private BlockEnd(int value, String name, String literal)
+  private RailLine(int value, String name, String literal)
   {
     this.value = value;
     this.name = name;
@@ -222,4 +245,4 @@ public enum BlockEnd implements Enumerator
     return literal;
   }
   
-} //BlockEnd
+} //RailLine

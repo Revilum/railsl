@@ -6,10 +6,6 @@
     complianceLevel="17.0" copyrightFields="false" runtimeVersion="2.36">
   <genPackages prefix="RailSL" basePackage="de.cau.cs.kieler.railsl" disposableProviderFactory="true"
       fileExtensions="railsl" ecorePackage="RailSL.ecore#/">
-    <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//BlockEnd">
-      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//BlockEnd/END"/>
-      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//BlockEnd/LOOP"/>
-    </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//TrackSpeed">
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//TrackSpeed/STOP"/>
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//TrackSpeed/FULL"/>
@@ -31,6 +27,10 @@
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//CrossingMode/OPEN"/>
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//CrossingMode/CLOSE"/>
     </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//MuteOP">
+      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//MuteOP/MUTE"/>
+      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//MuteOP/UNMUTE"/>
+    </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//LightMode">
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//LightMode/ON"/>
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//LightMode/OFF"/>
@@ -38,6 +38,11 @@
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//ConditionalEnd">
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//ConditionalEnd/DONE"/>
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//ConditionalEnd/CONTINUE"/>
+    </genEnums>
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//RailLine">
+      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//RailLine/KH"/>
+      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//RailLine/OC"/>
+      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//RailLine/IC"/>
     </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//RailSegment">
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//RailSegment/KH_ST_0"/>
@@ -94,10 +99,14 @@
     </genClasses>
     <genClasses ecoreClass="RailSL.ecore#//Block">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference RailSL.ecore#//Block/statements"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//Block/end"/>
     </genClasses>
     <genClasses ecoreClass="RailSL.ecore#//Statement"/>
     <genClasses ecoreClass="RailSL.ecore#//SetStatement"/>
+    <genClasses ecoreClass="RailSL.ecore#//LineStatement">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//LineStatement/railLines"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//LineStatement/speed"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//LineStatement/reverse"/>
+    </genClasses>
     <genClasses ecoreClass="RailSL.ecore#//TrackStatement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//TrackStatement/segments"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//TrackStatement/speed"/>
@@ -112,9 +121,9 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//TimeWaitStatement/time"/>
     </genClasses>
     <genClasses ecoreClass="RailSL.ecore#//ContactWaitStatement">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ContactWaitStatement/event"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ContactWaitStatement/contact"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ContactWaitStatement/segment"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ContactWaitStatement/event"/>
     </genClasses>
     <genClasses ecoreClass="RailSL.ecore#//OpStatement"/>
     <genClasses ecoreClass="RailSL.ecore#//CrossingStatement">
@@ -124,12 +133,22 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//LightStatement/lights"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//LightStatement/state"/>
     </genClasses>
+    <genClasses ecoreClass="RailSL.ecore#//BellStatement">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//BellStatement/muter"/>
+    </genClasses>
     <genClasses ecoreClass="RailSL.ecore#//ConditionalStatement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference RailSL.ecore#//ConditionalStatement/lines"/>
     </genClasses>
+    <genClasses ecoreClass="RailSL.ecore#//ContactConditionalLine">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ContactConditionalLine/contact"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ContactConditionalLine/segment"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ContactConditionalLine/event"/>
+    </genClasses>
+    <genClasses ecoreClass="RailSL.ecore#//TimeConditionalLine">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//TimeConditionalLine/time"/>
+    </genClasses>
     <genClasses ecoreClass="RailSL.ecore#//ConditionalLine">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ConditionalLine/contact"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ConditionalLine/segment"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference RailSL.ecore#//ConditionalLine/condition"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference RailSL.ecore#//ConditionalLine/statements"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute RailSL.ecore#//ConditionalLine/end"/>
     </genClasses>

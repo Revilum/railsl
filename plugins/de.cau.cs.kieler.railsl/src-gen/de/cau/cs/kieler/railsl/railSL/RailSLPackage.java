@@ -125,22 +125,13 @@ public interface RailSLPackage extends EPackage
   int BLOCK__STATEMENTS = STATEMENT_FEATURE_COUNT + 0;
 
   /**
-   * The feature id for the '<em><b>End</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int BLOCK__END = STATEMENT_FEATURE_COUNT + 1;
-
-  /**
    * The number of structural features of the '<em>Block</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int BLOCK_FEATURE_COUNT = STATEMENT_FEATURE_COUNT + 2;
+  int BLOCK_FEATURE_COUNT = STATEMENT_FEATURE_COUNT + 1;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.SetStatementImpl <em>Set Statement</em>}' class.
@@ -162,6 +153,52 @@ public interface RailSLPackage extends EPackage
   int SET_STATEMENT_FEATURE_COUNT = STATEMENT_FEATURE_COUNT + 0;
 
   /**
+   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.LineStatementImpl <em>Line Statement</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see de.cau.cs.kieler.railsl.railSL.impl.LineStatementImpl
+   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getLineStatement()
+   * @generated
+   */
+  int LINE_STATEMENT = 4;
+
+  /**
+   * The feature id for the '<em><b>Rail Lines</b></em>' attribute list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LINE_STATEMENT__RAIL_LINES = SET_STATEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Speed</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LINE_STATEMENT__SPEED = SET_STATEMENT_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Reverse</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LINE_STATEMENT__REVERSE = SET_STATEMENT_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Line Statement</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LINE_STATEMENT_FEATURE_COUNT = SET_STATEMENT_FEATURE_COUNT + 3;
+
+  /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.TrackStatementImpl <em>Track Statement</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -169,7 +206,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getTrackStatement()
    * @generated
    */
-  int TRACK_STATEMENT = 4;
+  int TRACK_STATEMENT = 5;
 
   /**
    * The feature id for the '<em><b>Segments</b></em>' attribute list.
@@ -215,7 +252,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getPointStatement()
    * @generated
    */
-  int POINT_STATEMENT = 5;
+  int POINT_STATEMENT = 6;
 
   /**
    * The feature id for the '<em><b>Points</b></em>' attribute list.
@@ -252,7 +289,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getWaitStatement()
    * @generated
    */
-  int WAIT_STATEMENT = 6;
+  int WAIT_STATEMENT = 7;
 
   /**
    * The number of structural features of the '<em>Wait Statement</em>' class.
@@ -271,7 +308,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getTimeWaitStatement()
    * @generated
    */
-  int TIME_WAIT_STATEMENT = 7;
+  int TIME_WAIT_STATEMENT = 8;
 
   /**
    * The feature id for the '<em><b>Time</b></em>' attribute.
@@ -299,16 +336,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getContactWaitStatement()
    * @generated
    */
-  int CONTACT_WAIT_STATEMENT = 8;
-
-  /**
-   * The feature id for the '<em><b>Event</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CONTACT_WAIT_STATEMENT__EVENT = WAIT_STATEMENT_FEATURE_COUNT + 0;
+  int CONTACT_WAIT_STATEMENT = 9;
 
   /**
    * The feature id for the '<em><b>Contact</b></em>' attribute.
@@ -317,7 +345,7 @@ public interface RailSLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONTACT_WAIT_STATEMENT__CONTACT = WAIT_STATEMENT_FEATURE_COUNT + 1;
+  int CONTACT_WAIT_STATEMENT__CONTACT = WAIT_STATEMENT_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Segment</b></em>' attribute.
@@ -326,7 +354,16 @@ public interface RailSLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONTACT_WAIT_STATEMENT__SEGMENT = WAIT_STATEMENT_FEATURE_COUNT + 2;
+  int CONTACT_WAIT_STATEMENT__SEGMENT = WAIT_STATEMENT_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Event</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CONTACT_WAIT_STATEMENT__EVENT = WAIT_STATEMENT_FEATURE_COUNT + 2;
 
   /**
    * The number of structural features of the '<em>Contact Wait Statement</em>' class.
@@ -345,7 +382,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getOpStatement()
    * @generated
    */
-  int OP_STATEMENT = 9;
+  int OP_STATEMENT = 10;
 
   /**
    * The number of structural features of the '<em>Op Statement</em>' class.
@@ -364,7 +401,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getCrossingStatement()
    * @generated
    */
-  int CROSSING_STATEMENT = 10;
+  int CROSSING_STATEMENT = 11;
 
   /**
    * The feature id for the '<em><b>Mode</b></em>' attribute.
@@ -392,7 +429,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getLightStatement()
    * @generated
    */
-  int LIGHT_STATEMENT = 11;
+  int LIGHT_STATEMENT = 12;
 
   /**
    * The feature id for the '<em><b>Lights</b></em>' attribute list.
@@ -422,6 +459,34 @@ public interface RailSLPackage extends EPackage
   int LIGHT_STATEMENT_FEATURE_COUNT = OP_STATEMENT_FEATURE_COUNT + 2;
 
   /**
+   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.BellStatementImpl <em>Bell Statement</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see de.cau.cs.kieler.railsl.railSL.impl.BellStatementImpl
+   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getBellStatement()
+   * @generated
+   */
+  int BELL_STATEMENT = 13;
+
+  /**
+   * The feature id for the '<em><b>Muter</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BELL_STATEMENT__MUTER = SET_STATEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Bell Statement</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BELL_STATEMENT_FEATURE_COUNT = SET_STATEMENT_FEATURE_COUNT + 1;
+
+  /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalStatementImpl <em>Conditional Statement</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -429,7 +494,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getConditionalStatement()
    * @generated
    */
-  int CONDITIONAL_STATEMENT = 12;
+  int CONDITIONAL_STATEMENT = 14;
 
   /**
    * The feature id for the '<em><b>Lines</b></em>' containment reference list.
@@ -450,14 +515,14 @@ public interface RailSLPackage extends EPackage
   int CONDITIONAL_STATEMENT_FEATURE_COUNT = STATEMENT_FEATURE_COUNT + 1;
 
   /**
-   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl <em>Conditional Line</em>}' class.
+   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ContactConditionalLineImpl <em>Contact Conditional Line</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl
-   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getConditionalLine()
+   * @see de.cau.cs.kieler.railsl.railSL.impl.ContactConditionalLineImpl
+   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getContactConditionalLine()
    * @generated
    */
-  int CONDITIONAL_LINE = 13;
+  int CONTACT_CONDITIONAL_LINE = 15;
 
   /**
    * The feature id for the '<em><b>Contact</b></em>' attribute.
@@ -466,7 +531,7 @@ public interface RailSLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONDITIONAL_LINE__CONTACT = 0;
+  int CONTACT_CONDITIONAL_LINE__CONTACT = 0;
 
   /**
    * The feature id for the '<em><b>Segment</b></em>' attribute.
@@ -475,7 +540,72 @@ public interface RailSLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONDITIONAL_LINE__SEGMENT = 1;
+  int CONTACT_CONDITIONAL_LINE__SEGMENT = 1;
+
+  /**
+   * The feature id for the '<em><b>Event</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CONTACT_CONDITIONAL_LINE__EVENT = 2;
+
+  /**
+   * The number of structural features of the '<em>Contact Conditional Line</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CONTACT_CONDITIONAL_LINE_FEATURE_COUNT = 3;
+
+  /**
+   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.TimeConditionalLineImpl <em>Time Conditional Line</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see de.cau.cs.kieler.railsl.railSL.impl.TimeConditionalLineImpl
+   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getTimeConditionalLine()
+   * @generated
+   */
+  int TIME_CONDITIONAL_LINE = 16;
+
+  /**
+   * The feature id for the '<em><b>Time</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TIME_CONDITIONAL_LINE__TIME = 0;
+
+  /**
+   * The number of structural features of the '<em>Time Conditional Line</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TIME_CONDITIONAL_LINE_FEATURE_COUNT = 1;
+
+  /**
+   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl <em>Conditional Line</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl
+   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getConditionalLine()
+   * @generated
+   */
+  int CONDITIONAL_LINE = 17;
+
+  /**
+   * The feature id for the '<em><b>Condition</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CONDITIONAL_LINE__CONDITION = 0;
 
   /**
    * The feature id for the '<em><b>Statements</b></em>' containment reference list.
@@ -484,7 +614,7 @@ public interface RailSLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONDITIONAL_LINE__STATEMENTS = 2;
+  int CONDITIONAL_LINE__STATEMENTS = 1;
 
   /**
    * The feature id for the '<em><b>End</b></em>' attribute.
@@ -493,7 +623,7 @@ public interface RailSLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONDITIONAL_LINE__END = 3;
+  int CONDITIONAL_LINE__END = 2;
 
   /**
    * The number of structural features of the '<em>Conditional Line</em>' class.
@@ -502,7 +632,7 @@ public interface RailSLPackage extends EPackage
    * @generated
    * @ordered
    */
-  int CONDITIONAL_LINE_FEATURE_COUNT = 4;
+  int CONDITIONAL_LINE_FEATURE_COUNT = 3;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ParallelStatementImpl <em>Parallel Statement</em>}' class.
@@ -512,7 +642,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getParallelStatement()
    * @generated
    */
-  int PARALLEL_STATEMENT = 14;
+  int PARALLEL_STATEMENT = 18;
 
   /**
    * The feature id for the '<em><b>Blocks</b></em>' containment reference list.
@@ -533,16 +663,6 @@ public interface RailSLPackage extends EPackage
   int PARALLEL_STATEMENT_FEATURE_COUNT = STATEMENT_FEATURE_COUNT + 1;
 
   /**
-   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.BlockEnd <em>Block End</em>}' enum.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see de.cau.cs.kieler.railsl.railSL.BlockEnd
-   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getBlockEnd()
-   * @generated
-   */
-  int BLOCK_END = 15;
-
-  /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.TrackSpeed <em>Track Speed</em>}' enum.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -550,7 +670,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getTrackSpeed()
    * @generated
    */
-  int TRACK_SPEED = 16;
+  int TRACK_SPEED = 19;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.PointOrientation <em>Point Orientation</em>}' enum.
@@ -560,7 +680,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getPointOrientation()
    * @generated
    */
-  int POINT_ORIENTATION = 17;
+  int POINT_ORIENTATION = 20;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.ContactEvent <em>Contact Event</em>}' enum.
@@ -570,7 +690,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getContactEvent()
    * @generated
    */
-  int CONTACT_EVENT = 18;
+  int CONTACT_EVENT = 21;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.ContactPosition <em>Contact Position</em>}' enum.
@@ -580,7 +700,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getContactPosition()
    * @generated
    */
-  int CONTACT_POSITION = 19;
+  int CONTACT_POSITION = 22;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.CrossingMode <em>Crossing Mode</em>}' enum.
@@ -590,7 +710,17 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getCrossingMode()
    * @generated
    */
-  int CROSSING_MODE = 20;
+  int CROSSING_MODE = 23;
+
+  /**
+   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.MuteOP <em>Mute OP</em>}' enum.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see de.cau.cs.kieler.railsl.railSL.MuteOP
+   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getMuteOP()
+   * @generated
+   */
+  int MUTE_OP = 24;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.LightMode <em>Light Mode</em>}' enum.
@@ -600,7 +730,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getLightMode()
    * @generated
    */
-  int LIGHT_MODE = 21;
+  int LIGHT_MODE = 25;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.ConditionalEnd <em>Conditional End</em>}' enum.
@@ -610,7 +740,17 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getConditionalEnd()
    * @generated
    */
-  int CONDITIONAL_END = 22;
+  int CONDITIONAL_END = 26;
+
+  /**
+   * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.RailLine <em>Rail Line</em>}' enum.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see de.cau.cs.kieler.railsl.railSL.RailLine
+   * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getRailLine()
+   * @generated
+   */
+  int RAIL_LINE = 27;
 
   /**
    * The meta object id for the '{@link de.cau.cs.kieler.railsl.railSL.RailSegment <em>Rail Segment</em>}' enum.
@@ -620,7 +760,7 @@ public interface RailSLPackage extends EPackage
    * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getRailSegment()
    * @generated
    */
-  int RAIL_SEGMENT = 23;
+  int RAIL_SEGMENT = 28;
 
 
   /**
@@ -666,17 +806,6 @@ public interface RailSLPackage extends EPackage
   EReference getBlock_Statements();
 
   /**
-   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.Block#getEnd <em>End</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>End</em>'.
-   * @see de.cau.cs.kieler.railsl.railSL.Block#getEnd()
-   * @see #getBlock()
-   * @generated
-   */
-  EAttribute getBlock_End();
-
-  /**
    * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.Statement <em>Statement</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -695,6 +824,49 @@ public interface RailSLPackage extends EPackage
    * @generated
    */
   EClass getSetStatement();
+
+  /**
+   * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.LineStatement <em>Line Statement</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Line Statement</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.LineStatement
+   * @generated
+   */
+  EClass getLineStatement();
+
+  /**
+   * Returns the meta object for the attribute list '{@link de.cau.cs.kieler.railsl.railSL.LineStatement#getRailLines <em>Rail Lines</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute list '<em>Rail Lines</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.LineStatement#getRailLines()
+   * @see #getLineStatement()
+   * @generated
+   */
+  EAttribute getLineStatement_RailLines();
+
+  /**
+   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.LineStatement#getSpeed <em>Speed</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Speed</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.LineStatement#getSpeed()
+   * @see #getLineStatement()
+   * @generated
+   */
+  EAttribute getLineStatement_Speed();
+
+  /**
+   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.LineStatement#isReverse <em>Reverse</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Reverse</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.LineStatement#isReverse()
+   * @see #getLineStatement()
+   * @generated
+   */
+  EAttribute getLineStatement_Reverse();
 
   /**
    * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.TrackStatement <em>Track Statement</em>}'.
@@ -813,17 +985,6 @@ public interface RailSLPackage extends EPackage
   EClass getContactWaitStatement();
 
   /**
-   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getEvent <em>Event</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Event</em>'.
-   * @see de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getEvent()
-   * @see #getContactWaitStatement()
-   * @generated
-   */
-  EAttribute getContactWaitStatement_Event();
-
-  /**
    * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getContact <em>Contact</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -844,6 +1005,17 @@ public interface RailSLPackage extends EPackage
    * @generated
    */
   EAttribute getContactWaitStatement_Segment();
+
+  /**
+   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getEvent <em>Event</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Event</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getEvent()
+   * @see #getContactWaitStatement()
+   * @generated
+   */
+  EAttribute getContactWaitStatement_Event();
 
   /**
    * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.OpStatement <em>Op Statement</em>}'.
@@ -909,6 +1081,27 @@ public interface RailSLPackage extends EPackage
   EAttribute getLightStatement_State();
 
   /**
+   * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.BellStatement <em>Bell Statement</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Bell Statement</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.BellStatement
+   * @generated
+   */
+  EClass getBellStatement();
+
+  /**
+   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.BellStatement#getMuter <em>Muter</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Muter</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.BellStatement#getMuter()
+   * @see #getBellStatement()
+   * @generated
+   */
+  EAttribute getBellStatement_Muter();
+
+  /**
    * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.ConditionalStatement <em>Conditional Statement</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -930,6 +1123,70 @@ public interface RailSLPackage extends EPackage
   EReference getConditionalStatement_Lines();
 
   /**
+   * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.ContactConditionalLine <em>Contact Conditional Line</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Contact Conditional Line</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ContactConditionalLine
+   * @generated
+   */
+  EClass getContactConditionalLine();
+
+  /**
+   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.ContactConditionalLine#getContact <em>Contact</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Contact</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ContactConditionalLine#getContact()
+   * @see #getContactConditionalLine()
+   * @generated
+   */
+  EAttribute getContactConditionalLine_Contact();
+
+  /**
+   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.ContactConditionalLine#getSegment <em>Segment</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Segment</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ContactConditionalLine#getSegment()
+   * @see #getContactConditionalLine()
+   * @generated
+   */
+  EAttribute getContactConditionalLine_Segment();
+
+  /**
+   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.ContactConditionalLine#getEvent <em>Event</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Event</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ContactConditionalLine#getEvent()
+   * @see #getContactConditionalLine()
+   * @generated
+   */
+  EAttribute getContactConditionalLine_Event();
+
+  /**
+   * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.TimeConditionalLine <em>Time Conditional Line</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Time Conditional Line</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.TimeConditionalLine
+   * @generated
+   */
+  EClass getTimeConditionalLine();
+
+  /**
+   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.TimeConditionalLine#getTime <em>Time</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Time</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.TimeConditionalLine#getTime()
+   * @see #getTimeConditionalLine()
+   * @generated
+   */
+  EAttribute getTimeConditionalLine_Time();
+
+  /**
    * Returns the meta object for class '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine <em>Conditional Line</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -940,26 +1197,15 @@ public interface RailSLPackage extends EPackage
   EClass getConditionalLine();
 
   /**
-   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getContact <em>Contact</em>}'.
+   * Returns the meta object for the containment reference '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getCondition <em>Condition</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Contact</em>'.
-   * @see de.cau.cs.kieler.railsl.railSL.ConditionalLine#getContact()
+   * @return the meta object for the containment reference '<em>Condition</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ConditionalLine#getCondition()
    * @see #getConditionalLine()
    * @generated
    */
-  EAttribute getConditionalLine_Contact();
-
-  /**
-   * Returns the meta object for the attribute '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getSegment <em>Segment</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Segment</em>'.
-   * @see de.cau.cs.kieler.railsl.railSL.ConditionalLine#getSegment()
-   * @see #getConditionalLine()
-   * @generated
-   */
-  EAttribute getConditionalLine_Segment();
+  EReference getConditionalLine_Condition();
 
   /**
    * Returns the meta object for the containment reference list '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getStatements <em>Statements</em>}'.
@@ -1003,16 +1249,6 @@ public interface RailSLPackage extends EPackage
    * @generated
    */
   EReference getParallelStatement_Blocks();
-
-  /**
-   * Returns the meta object for enum '{@link de.cau.cs.kieler.railsl.railSL.BlockEnd <em>Block End</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for enum '<em>Block End</em>'.
-   * @see de.cau.cs.kieler.railsl.railSL.BlockEnd
-   * @generated
-   */
-  EEnum getBlockEnd();
 
   /**
    * Returns the meta object for enum '{@link de.cau.cs.kieler.railsl.railSL.TrackSpeed <em>Track Speed</em>}'.
@@ -1065,6 +1301,16 @@ public interface RailSLPackage extends EPackage
   EEnum getCrossingMode();
 
   /**
+   * Returns the meta object for enum '{@link de.cau.cs.kieler.railsl.railSL.MuteOP <em>Mute OP</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for enum '<em>Mute OP</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.MuteOP
+   * @generated
+   */
+  EEnum getMuteOP();
+
+  /**
    * Returns the meta object for enum '{@link de.cau.cs.kieler.railsl.railSL.LightMode <em>Light Mode</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1083,6 +1329,16 @@ public interface RailSLPackage extends EPackage
    * @generated
    */
   EEnum getConditionalEnd();
+
+  /**
+   * Returns the meta object for enum '{@link de.cau.cs.kieler.railsl.railSL.RailLine <em>Rail Line</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for enum '<em>Rail Line</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.RailLine
+   * @generated
+   */
+  EEnum getRailLine();
 
   /**
    * Returns the meta object for enum '{@link de.cau.cs.kieler.railsl.railSL.RailSegment <em>Rail Segment</em>}'.
@@ -1154,14 +1410,6 @@ public interface RailSLPackage extends EPackage
     EReference BLOCK__STATEMENTS = eINSTANCE.getBlock_Statements();
 
     /**
-     * The meta object literal for the '<em><b>End</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute BLOCK__END = eINSTANCE.getBlock_End();
-
-    /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.StatementImpl <em>Statement</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -1180,6 +1428,40 @@ public interface RailSLPackage extends EPackage
      * @generated
      */
     EClass SET_STATEMENT = eINSTANCE.getSetStatement();
+
+    /**
+     * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.LineStatementImpl <em>Line Statement</em>}' class.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see de.cau.cs.kieler.railsl.railSL.impl.LineStatementImpl
+     * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getLineStatement()
+     * @generated
+     */
+    EClass LINE_STATEMENT = eINSTANCE.getLineStatement();
+
+    /**
+     * The meta object literal for the '<em><b>Rail Lines</b></em>' attribute list feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute LINE_STATEMENT__RAIL_LINES = eINSTANCE.getLineStatement_RailLines();
+
+    /**
+     * The meta object literal for the '<em><b>Speed</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute LINE_STATEMENT__SPEED = eINSTANCE.getLineStatement_Speed();
+
+    /**
+     * The meta object literal for the '<em><b>Reverse</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute LINE_STATEMENT__REVERSE = eINSTANCE.getLineStatement_Reverse();
 
     /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.TrackStatementImpl <em>Track Statement</em>}' class.
@@ -1280,14 +1562,6 @@ public interface RailSLPackage extends EPackage
     EClass CONTACT_WAIT_STATEMENT = eINSTANCE.getContactWaitStatement();
 
     /**
-     * The meta object literal for the '<em><b>Event</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute CONTACT_WAIT_STATEMENT__EVENT = eINSTANCE.getContactWaitStatement_Event();
-
-    /**
      * The meta object literal for the '<em><b>Contact</b></em>' attribute feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -1302,6 +1576,14 @@ public interface RailSLPackage extends EPackage
      * @generated
      */
     EAttribute CONTACT_WAIT_STATEMENT__SEGMENT = eINSTANCE.getContactWaitStatement_Segment();
+
+    /**
+     * The meta object literal for the '<em><b>Event</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute CONTACT_WAIT_STATEMENT__EVENT = eINSTANCE.getContactWaitStatement_Event();
 
     /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.OpStatementImpl <em>Op Statement</em>}' class.
@@ -1358,6 +1640,24 @@ public interface RailSLPackage extends EPackage
     EAttribute LIGHT_STATEMENT__STATE = eINSTANCE.getLightStatement_State();
 
     /**
+     * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.BellStatementImpl <em>Bell Statement</em>}' class.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see de.cau.cs.kieler.railsl.railSL.impl.BellStatementImpl
+     * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getBellStatement()
+     * @generated
+     */
+    EClass BELL_STATEMENT = eINSTANCE.getBellStatement();
+
+    /**
+     * The meta object literal for the '<em><b>Muter</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute BELL_STATEMENT__MUTER = eINSTANCE.getBellStatement_Muter();
+
+    /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalStatementImpl <em>Conditional Statement</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -1376,6 +1676,58 @@ public interface RailSLPackage extends EPackage
     EReference CONDITIONAL_STATEMENT__LINES = eINSTANCE.getConditionalStatement_Lines();
 
     /**
+     * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ContactConditionalLineImpl <em>Contact Conditional Line</em>}' class.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see de.cau.cs.kieler.railsl.railSL.impl.ContactConditionalLineImpl
+     * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getContactConditionalLine()
+     * @generated
+     */
+    EClass CONTACT_CONDITIONAL_LINE = eINSTANCE.getContactConditionalLine();
+
+    /**
+     * The meta object literal for the '<em><b>Contact</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute CONTACT_CONDITIONAL_LINE__CONTACT = eINSTANCE.getContactConditionalLine_Contact();
+
+    /**
+     * The meta object literal for the '<em><b>Segment</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute CONTACT_CONDITIONAL_LINE__SEGMENT = eINSTANCE.getContactConditionalLine_Segment();
+
+    /**
+     * The meta object literal for the '<em><b>Event</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute CONTACT_CONDITIONAL_LINE__EVENT = eINSTANCE.getContactConditionalLine_Event();
+
+    /**
+     * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.TimeConditionalLineImpl <em>Time Conditional Line</em>}' class.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see de.cau.cs.kieler.railsl.railSL.impl.TimeConditionalLineImpl
+     * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getTimeConditionalLine()
+     * @generated
+     */
+    EClass TIME_CONDITIONAL_LINE = eINSTANCE.getTimeConditionalLine();
+
+    /**
+     * The meta object literal for the '<em><b>Time</b></em>' attribute feature.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @generated
+     */
+    EAttribute TIME_CONDITIONAL_LINE__TIME = eINSTANCE.getTimeConditionalLine_Time();
+
+    /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl <em>Conditional Line</em>}' class.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -1386,20 +1738,12 @@ public interface RailSLPackage extends EPackage
     EClass CONDITIONAL_LINE = eINSTANCE.getConditionalLine();
 
     /**
-     * The meta object literal for the '<em><b>Contact</b></em>' attribute feature.
+     * The meta object literal for the '<em><b>Condition</b></em>' containment reference feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      * @generated
      */
-    EAttribute CONDITIONAL_LINE__CONTACT = eINSTANCE.getConditionalLine_Contact();
-
-    /**
-     * The meta object literal for the '<em><b>Segment</b></em>' attribute feature.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @generated
-     */
-    EAttribute CONDITIONAL_LINE__SEGMENT = eINSTANCE.getConditionalLine_Segment();
+    EReference CONDITIONAL_LINE__CONDITION = eINSTANCE.getConditionalLine_Condition();
 
     /**
      * The meta object literal for the '<em><b>Statements</b></em>' containment reference list feature.
@@ -1434,16 +1778,6 @@ public interface RailSLPackage extends EPackage
      * @generated
      */
     EReference PARALLEL_STATEMENT__BLOCKS = eINSTANCE.getParallelStatement_Blocks();
-
-    /**
-     * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.BlockEnd <em>Block End</em>}' enum.
-     * <!-- begin-user-doc -->
-     * <!-- end-user-doc -->
-     * @see de.cau.cs.kieler.railsl.railSL.BlockEnd
-     * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getBlockEnd()
-     * @generated
-     */
-    EEnum BLOCK_END = eINSTANCE.getBlockEnd();
 
     /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.TrackSpeed <em>Track Speed</em>}' enum.
@@ -1496,6 +1830,16 @@ public interface RailSLPackage extends EPackage
     EEnum CROSSING_MODE = eINSTANCE.getCrossingMode();
 
     /**
+     * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.MuteOP <em>Mute OP</em>}' enum.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see de.cau.cs.kieler.railsl.railSL.MuteOP
+     * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getMuteOP()
+     * @generated
+     */
+    EEnum MUTE_OP = eINSTANCE.getMuteOP();
+
+    /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.LightMode <em>Light Mode</em>}' enum.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
@@ -1514,6 +1858,16 @@ public interface RailSLPackage extends EPackage
      * @generated
      */
     EEnum CONDITIONAL_END = eINSTANCE.getConditionalEnd();
+
+    /**
+     * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.RailLine <em>Rail Line</em>}' enum.
+     * <!-- begin-user-doc -->
+     * <!-- end-user-doc -->
+     * @see de.cau.cs.kieler.railsl.railSL.RailLine
+     * @see de.cau.cs.kieler.railsl.railSL.impl.RailSLPackageImpl#getRailLine()
+     * @generated
+     */
+    EEnum RAIL_LINE = eINSTANCE.getRailLine();
 
     /**
      * The meta object literal for the '{@link de.cau.cs.kieler.railsl.railSL.RailSegment <em>Rail Segment</em>}' enum.

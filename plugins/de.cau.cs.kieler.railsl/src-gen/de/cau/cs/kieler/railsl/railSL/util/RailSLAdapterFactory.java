@@ -96,6 +96,11 @@ public class RailSLAdapterFactory extends AdapterFactoryImpl
         return createSetStatementAdapter();
       }
       @Override
+      public Adapter caseLineStatement(LineStatement object)
+      {
+        return createLineStatementAdapter();
+      }
+      @Override
       public Adapter caseTrackStatement(TrackStatement object)
       {
         return createTrackStatementAdapter();
@@ -136,9 +141,24 @@ public class RailSLAdapterFactory extends AdapterFactoryImpl
         return createLightStatementAdapter();
       }
       @Override
+      public Adapter caseBellStatement(BellStatement object)
+      {
+        return createBellStatementAdapter();
+      }
+      @Override
       public Adapter caseConditionalStatement(ConditionalStatement object)
       {
         return createConditionalStatementAdapter();
+      }
+      @Override
+      public Adapter caseContactConditionalLine(ContactConditionalLine object)
+      {
+        return createContactConditionalLineAdapter();
+      }
+      @Override
+      public Adapter caseTimeConditionalLine(TimeConditionalLine object)
+      {
+        return createTimeConditionalLineAdapter();
       }
       @Override
       public Adapter caseConditionalLine(ConditionalLine object)
@@ -228,6 +248,21 @@ public class RailSLAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createSetStatementAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link de.cau.cs.kieler.railsl.railSL.LineStatement <em>Line Statement</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see de.cau.cs.kieler.railsl.railSL.LineStatement
+   * @generated
+   */
+  public Adapter createLineStatementAdapter()
   {
     return null;
   }
@@ -353,6 +388,21 @@ public class RailSLAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link de.cau.cs.kieler.railsl.railSL.BellStatement <em>Bell Statement</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see de.cau.cs.kieler.railsl.railSL.BellStatement
+   * @generated
+   */
+  public Adapter createBellStatementAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link de.cau.cs.kieler.railsl.railSL.ConditionalStatement <em>Conditional Statement</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -363,6 +413,36 @@ public class RailSLAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createConditionalStatementAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link de.cau.cs.kieler.railsl.railSL.ContactConditionalLine <em>Contact Conditional Line</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see de.cau.cs.kieler.railsl.railSL.ContactConditionalLine
+   * @generated
+   */
+  public Adapter createContactConditionalLineAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link de.cau.cs.kieler.railsl.railSL.TimeConditionalLine <em>Time Conditional Line</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see de.cau.cs.kieler.railsl.railSL.TimeConditionalLine
+   * @generated
+   */
+  public Adapter createTimeConditionalLineAdapter()
   {
     return null;
   }

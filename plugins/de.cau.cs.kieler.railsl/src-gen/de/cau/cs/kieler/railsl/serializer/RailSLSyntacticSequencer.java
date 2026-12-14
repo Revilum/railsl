@@ -12,7 +12,6 @@ import org.eclipse.xtext.RuleCall;
 import org.eclipse.xtext.nodemodel.INode;
 import org.eclipse.xtext.serializer.analysis.GrammarAlias.AbstractElementAlias;
 import org.eclipse.xtext.serializer.analysis.GrammarAlias.AlternativeAlias;
-import org.eclipse.xtext.serializer.analysis.GrammarAlias.GroupAlias;
 import org.eclipse.xtext.serializer.analysis.GrammarAlias.TokenAlias;
 import org.eclipse.xtext.serializer.analysis.ISyntacticSequencerPDAProvider.ISynNavigable;
 import org.eclipse.xtext.serializer.analysis.ISyntacticSequencerPDAProvider.ISynTransition;
@@ -23,18 +22,21 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 
 	protected RailSLGrammarAccess grammarAccess;
 	protected AbstractElementAlias match_Block_StartKeyword_0_0_or_StartKeyword_0_1;
-	protected AbstractElementAlias match_ConditionalLine_CommaKeyword_8_q;
-	protected AbstractElementAlias match_ConditionalLine_IfKeyword_0_0_or_IfKeyword_0_1;
-	protected AbstractElementAlias match_ConditionalLine_OfKeyword_3_q;
-	protected AbstractElementAlias match_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__;
-	protected AbstractElementAlias match_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1;
-	protected AbstractElementAlias match_ContactWaitStatement_OfKeyword_3_q;
+	protected AbstractElementAlias match_ConditionalStatement_WaitKeyword_0_0_or_WaitKeyword_0_1;
+	protected AbstractElementAlias match_ContactConditionalLine_OfKeyword_3_q;
+	protected AbstractElementAlias match_ContactConditionalLine_UntilKeyword_0_0_or_UntilKeyword_0_1;
+	protected AbstractElementAlias match_ContactWaitStatement_OfKeyword_4_q;
+	protected AbstractElementAlias match_ContactWaitStatement_WaitKeyword_0_0_or_WaitKeyword_0_1;
 	protected AbstractElementAlias match_LightStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0;
 	protected AbstractElementAlias match_LightStatement_TurnKeyword_0_0_or_TurnKeyword_0_1;
-	protected AbstractElementAlias match_ParallelStatement_JoinKeyword_4_0_or_JoinKeyword_4_1;
+	protected AbstractElementAlias match_LineStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0;
+	protected AbstractElementAlias match_LineStatement_SetKeyword_0_0_or_SetKeyword_0_1;
+	protected AbstractElementAlias match_ParallelStatement_JoinKeyword_3_0_or_JoinKeyword_3_1;
 	protected AbstractElementAlias match_ParallelStatement_ParallelKeyword_0_0_or_ParallelKeyword_0_1;
 	protected AbstractElementAlias match_PointStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0;
 	protected AbstractElementAlias match_PointStatement_SetKeyword_0_0_or_SetKeyword_0_1;
+	protected AbstractElementAlias match_TimeConditionalLine_ForKeyword_0_q;
+	protected AbstractElementAlias match_TimeConditionalLine_SecondKeyword_2_1_or_SecondsKeyword_2_0;
 	protected AbstractElementAlias match_TimeWaitStatement_ForKeyword_1_q;
 	protected AbstractElementAlias match_TimeWaitStatement_SecondKeyword_3_1_or_SecondsKeyword_3_0;
 	protected AbstractElementAlias match_TimeWaitStatement_WaitKeyword_0_0_or_WaitKeyword_0_1;
@@ -45,18 +47,21 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	protected void init(IGrammarAccess access) {
 		grammarAccess = (RailSLGrammarAccess) access;
 		match_Block_StartKeyword_0_0_or_StartKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getBlockAccess().getStartKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getBlockAccess().getStartKeyword_0_1()));
-		match_ConditionalLine_CommaKeyword_8_q = new TokenAlias(false, true, grammarAccess.getConditionalLineAccess().getCommaKeyword_8());
-		match_ConditionalLine_IfKeyword_0_0_or_IfKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getConditionalLineAccess().getIfKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getConditionalLineAccess().getIfKeyword_0_1()));
-		match_ConditionalLine_OfKeyword_3_q = new TokenAlias(false, true, grammarAccess.getConditionalLineAccess().getOfKeyword_3());
-		match_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__ = new AlternativeAlias(false, false, new GroupAlias(false, false, new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_2_0_0()), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_2_0_1())), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getAnyKeyword_0_2_1())), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getBranchKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getBranchKeyword_0_1()));
-		match_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getEndKeyword_4_0()), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getEndKeyword_4_1()));
-		match_ContactWaitStatement_OfKeyword_3_q = new TokenAlias(false, true, grammarAccess.getContactWaitStatementAccess().getOfKeyword_3());
+		match_ConditionalStatement_WaitKeyword_0_0_or_WaitKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getConditionalStatementAccess().getWaitKeyword_0_1()));
+		match_ContactConditionalLine_OfKeyword_3_q = new TokenAlias(false, true, grammarAccess.getContactConditionalLineAccess().getOfKeyword_3());
+		match_ContactConditionalLine_UntilKeyword_0_0_or_UntilKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getContactConditionalLineAccess().getUntilKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getContactConditionalLineAccess().getUntilKeyword_0_1()));
+		match_ContactWaitStatement_OfKeyword_4_q = new TokenAlias(false, true, grammarAccess.getContactWaitStatementAccess().getOfKeyword_4());
+		match_ContactWaitStatement_WaitKeyword_0_0_or_WaitKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getContactWaitStatementAccess().getWaitKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getContactWaitStatementAccess().getWaitKeyword_0_1()));
 		match_LightStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getLightStatementAccess().getAndKeyword_3_0_1()), new TokenAlias(false, false, grammarAccess.getLightStatementAccess().getCommaKeyword_3_0_0()));
 		match_LightStatement_TurnKeyword_0_0_or_TurnKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getLightStatementAccess().getTurnKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getLightStatementAccess().getTurnKeyword_0_1()));
-		match_ParallelStatement_JoinKeyword_4_0_or_JoinKeyword_4_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getParallelStatementAccess().getJoinKeyword_4_0()), new TokenAlias(false, false, grammarAccess.getParallelStatementAccess().getJoinKeyword_4_1()));
+		match_LineStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getLineStatementAccess().getAndKeyword_3_0_1()), new TokenAlias(false, false, grammarAccess.getLineStatementAccess().getCommaKeyword_3_0_0()));
+		match_LineStatement_SetKeyword_0_0_or_SetKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getLineStatementAccess().getSetKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getLineStatementAccess().getSetKeyword_0_1()));
+		match_ParallelStatement_JoinKeyword_3_0_or_JoinKeyword_3_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getParallelStatementAccess().getJoinKeyword_3_0()), new TokenAlias(false, false, grammarAccess.getParallelStatementAccess().getJoinKeyword_3_1()));
 		match_ParallelStatement_ParallelKeyword_0_0_or_ParallelKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getParallelStatementAccess().getParallelKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getParallelStatementAccess().getParallelKeyword_0_1()));
 		match_PointStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getPointStatementAccess().getAndKeyword_3_0_1()), new TokenAlias(false, false, grammarAccess.getPointStatementAccess().getCommaKeyword_3_0_0()));
 		match_PointStatement_SetKeyword_0_0_or_SetKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getPointStatementAccess().getSetKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getPointStatementAccess().getSetKeyword_0_1()));
+		match_TimeConditionalLine_ForKeyword_0_q = new TokenAlias(false, true, grammarAccess.getTimeConditionalLineAccess().getForKeyword_0());
+		match_TimeConditionalLine_SecondKeyword_2_1_or_SecondsKeyword_2_0 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getTimeConditionalLineAccess().getSecondKeyword_2_1()), new TokenAlias(false, false, grammarAccess.getTimeConditionalLineAccess().getSecondsKeyword_2_0()));
 		match_TimeWaitStatement_ForKeyword_1_q = new TokenAlias(false, true, grammarAccess.getTimeWaitStatementAccess().getForKeyword_1());
 		match_TimeWaitStatement_SecondKeyword_3_1_or_SecondsKeyword_3_0 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getTimeWaitStatementAccess().getSecondKeyword_3_1()), new TokenAlias(false, false, grammarAccess.getTimeWaitStatementAccess().getSecondsKeyword_3_0()));
 		match_TimeWaitStatement_WaitKeyword_0_0_or_WaitKeyword_0_1 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getTimeWaitStatementAccess().getWaitKeyword_0_0()), new TokenAlias(false, false, grammarAccess.getTimeWaitStatementAccess().getWaitKeyword_0_1()));
@@ -66,9 +71,20 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	
 	@Override
 	protected String getUnassignedRuleCallToken(EObject semanticObject, RuleCall ruleCall, INode node) {
+		if (ruleCall.getRule() == grammarAccess.getBlockEndRule())
+			return getBlockEndToken(semanticObject, ruleCall, node);
 		return "";
 	}
 	
+	/**
+	 * BlockEnd:
+	 *     'End' | 'end';
+	 */
+	protected String getBlockEndToken(EObject semanticObject, RuleCall ruleCall, INode node) {
+		if (node != null)
+			return getTokenText(node);
+		return "End";
+	}
 	
 	@Override
 	protected void emitUnassignedTokens(EObject semanticObject, ISynTransition transition, INode fromNode, INode toNode) {
@@ -78,30 +94,36 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 			List<INode> syntaxNodes = getNodesFor(transitionNodes, syntax);
 			if (match_Block_StartKeyword_0_0_or_StartKeyword_0_1.equals(syntax))
 				emit_Block_StartKeyword_0_0_or_StartKeyword_0_1(semanticObject, getLastNavigableState(), syntaxNodes);
-			else if (match_ConditionalLine_CommaKeyword_8_q.equals(syntax))
-				emit_ConditionalLine_CommaKeyword_8_q(semanticObject, getLastNavigableState(), syntaxNodes);
-			else if (match_ConditionalLine_IfKeyword_0_0_or_IfKeyword_0_1.equals(syntax))
-				emit_ConditionalLine_IfKeyword_0_0_or_IfKeyword_0_1(semanticObject, getLastNavigableState(), syntaxNodes);
-			else if (match_ConditionalLine_OfKeyword_3_q.equals(syntax))
-				emit_ConditionalLine_OfKeyword_3_q(semanticObject, getLastNavigableState(), syntaxNodes);
-			else if (match_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__.equals(syntax))
-				emit_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__(semanticObject, getLastNavigableState(), syntaxNodes);
-			else if (match_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1.equals(syntax))
-				emit_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1(semanticObject, getLastNavigableState(), syntaxNodes);
-			else if (match_ContactWaitStatement_OfKeyword_3_q.equals(syntax))
-				emit_ContactWaitStatement_OfKeyword_3_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ConditionalStatement_WaitKeyword_0_0_or_WaitKeyword_0_1.equals(syntax))
+				emit_ConditionalStatement_WaitKeyword_0_0_or_WaitKeyword_0_1(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ContactConditionalLine_OfKeyword_3_q.equals(syntax))
+				emit_ContactConditionalLine_OfKeyword_3_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ContactConditionalLine_UntilKeyword_0_0_or_UntilKeyword_0_1.equals(syntax))
+				emit_ContactConditionalLine_UntilKeyword_0_0_or_UntilKeyword_0_1(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ContactWaitStatement_OfKeyword_4_q.equals(syntax))
+				emit_ContactWaitStatement_OfKeyword_4_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ContactWaitStatement_WaitKeyword_0_0_or_WaitKeyword_0_1.equals(syntax))
+				emit_ContactWaitStatement_WaitKeyword_0_0_or_WaitKeyword_0_1(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_LightStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0.equals(syntax))
 				emit_LightStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_LightStatement_TurnKeyword_0_0_or_TurnKeyword_0_1.equals(syntax))
 				emit_LightStatement_TurnKeyword_0_0_or_TurnKeyword_0_1(semanticObject, getLastNavigableState(), syntaxNodes);
-			else if (match_ParallelStatement_JoinKeyword_4_0_or_JoinKeyword_4_1.equals(syntax))
-				emit_ParallelStatement_JoinKeyword_4_0_or_JoinKeyword_4_1(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_LineStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0.equals(syntax))
+				emit_LineStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_LineStatement_SetKeyword_0_0_or_SetKeyword_0_1.equals(syntax))
+				emit_LineStatement_SetKeyword_0_0_or_SetKeyword_0_1(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ParallelStatement_JoinKeyword_3_0_or_JoinKeyword_3_1.equals(syntax))
+				emit_ParallelStatement_JoinKeyword_3_0_or_JoinKeyword_3_1(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_ParallelStatement_ParallelKeyword_0_0_or_ParallelKeyword_0_1.equals(syntax))
 				emit_ParallelStatement_ParallelKeyword_0_0_or_ParallelKeyword_0_1(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_PointStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0.equals(syntax))
 				emit_PointStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_PointStatement_SetKeyword_0_0_or_SetKeyword_0_1.equals(syntax))
 				emit_PointStatement_SetKeyword_0_0_or_SetKeyword_0_1(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_TimeConditionalLine_ForKeyword_0_q.equals(syntax))
+				emit_TimeConditionalLine_ForKeyword_0_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_TimeConditionalLine_SecondKeyword_2_1_or_SecondsKeyword_2_0.equals(syntax))
+				emit_TimeConditionalLine_SecondKeyword_2_1_or_SecondsKeyword_2_0(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_TimeWaitStatement_ForKeyword_1_q.equals(syntax))
 				emit_TimeWaitStatement_ForKeyword_1_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_TimeWaitStatement_SecondKeyword_3_1_or_SecondsKeyword_3_0.equals(syntax))
@@ -133,70 +155,14 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	/**
 	 * <pre>
 	 * Ambiguous syntax:
-	 *     ','?
-	 *
-	 * This ambiguous syntax occurs at:
-	 *     segment=RailSegment 'is' 'reached' 'first' (ambiguity) 'do' statements+=Statement
-	 
-	 * </pre>
-	 */
-	protected void emit_ConditionalLine_CommaKeyword_8_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
-		acceptNodes(transition, nodes);
-	}
-	
-	/**
-	 * <pre>
-	 * Ambiguous syntax:
-	 *     'If' | 'if'
-	 *
-	 * This ambiguous syntax occurs at:
-	 *     (rule start) (ambiguity) contact=ContactPosition
-	 
-	 * </pre>
-	 */
-	protected void emit_ConditionalLine_IfKeyword_0_0_or_IfKeyword_0_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
-		acceptNodes(transition, nodes);
-	}
-	
-	/**
-	 * <pre>
-	 * Ambiguous syntax:
-	 *     'of'?
-	 *
-	 * This ambiguous syntax occurs at:
-	 *     contact=ContactPosition 'contact' (ambiguity) segment=RailSegment
-	 
-	 * </pre>
-	 */
-	protected void emit_ConditionalLine_OfKeyword_3_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
-		acceptNodes(transition, nodes);
-	}
-	
-	/**
-	 * <pre>
-	 * Ambiguous syntax:
-	 *     'Branch' | 'branch' | (('wait' | 'Wait') 'any')
+	 *     'Wait' | 'wait'
 	 *
 	 * This ambiguous syntax occurs at:
 	 *     (rule start) (ambiguity) ':' lines+=ConditionalLine
 	 
 	 * </pre>
 	 */
-	protected void emit_ConditionalStatement_BranchKeyword_0_0_or_BranchKeyword_0_1_or_____WaitKeyword_0_2_0_0_or_WaitKeyword_0_2_0_1___AnyKeyword_0_2_1__(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
-		acceptNodes(transition, nodes);
-	}
-	
-	/**
-	 * <pre>
-	 * Ambiguous syntax:
-	 *     'End' | 'end'
-	 *
-	 * This ambiguous syntax occurs at:
-	 *     lines+=ConditionalLine (ambiguity) '.' (rule end)
-	 
-	 * </pre>
-	 */
-	protected void emit_ConditionalStatement_EndKeyword_4_0_or_EndKeyword_4_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+	protected void emit_ConditionalStatement_WaitKeyword_0_0_or_WaitKeyword_0_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
 		acceptNodes(transition, nodes);
 	}
 	
@@ -210,7 +176,49 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	 
 	 * </pre>
 	 */
-	protected void emit_ContactWaitStatement_OfKeyword_3_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+	protected void emit_ContactConditionalLine_OfKeyword_3_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     'Until' | 'until'
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (ambiguity) contact=ContactPosition
+	 
+	 * </pre>
+	 */
+	protected void emit_ContactConditionalLine_UntilKeyword_0_0_or_UntilKeyword_0_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     'of'?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     contact=ContactPosition 'contact' (ambiguity) segment=RailSegment
+	 
+	 * </pre>
+	 */
+	protected void emit_ContactWaitStatement_OfKeyword_4_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     'Wait' | 'wait'
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (ambiguity) 'until' contact=ContactPosition
+	 
+	 * </pre>
+	 */
+	protected void emit_ContactWaitStatement_WaitKeyword_0_0_or_WaitKeyword_0_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
 		acceptNodes(transition, nodes);
 	}
 	
@@ -245,6 +253,34 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	/**
 	 * <pre>
 	 * Ambiguous syntax:
+	 *     ',' | 'and'
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     railLines+=RailLine (ambiguity) railLines+=RailLine
+	 
+	 * </pre>
+	 */
+	protected void emit_LineStatement_AndKeyword_3_0_1_or_CommaKeyword_3_0_0(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     'Set' | 'set'
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (ambiguity) 'line' railLines+=RailLine
+	 
+	 * </pre>
+	 */
+	protected void emit_LineStatement_SetKeyword_0_0_or_SetKeyword_0_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
 	 *     'Join' | 'join'
 	 *
 	 * This ambiguous syntax occurs at:
@@ -252,7 +288,7 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	 
 	 * </pre>
 	 */
-	protected void emit_ParallelStatement_JoinKeyword_4_0_or_JoinKeyword_4_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+	protected void emit_ParallelStatement_JoinKeyword_3_0_or_JoinKeyword_3_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
 		acceptNodes(transition, nodes);
 	}
 	
@@ -295,6 +331,34 @@ public class RailSLSyntacticSequencer extends AbstractSyntacticSequencer {
 	 * </pre>
 	 */
 	protected void emit_PointStatement_SetKeyword_0_0_or_SetKeyword_0_1(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     'for'?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     (rule start) (ambiguity) time=INT
+	 
+	 * </pre>
+	 */
+	protected void emit_TimeConditionalLine_ForKeyword_0_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     'seconds' | 'second'
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     time=INT (ambiguity) ':' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_TimeConditionalLine_SecondKeyword_2_1_or_SecondsKeyword_2_0(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
 		acceptNodes(transition, nodes);
 	}
 	

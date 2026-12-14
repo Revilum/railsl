@@ -8,14 +8,15 @@
   <eClassifiers xsi:type="ecore:EClass" name="Block" eSuperTypes="#//Statement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="statements" upperBound="-1"
         eType="#//Statement" containment="true"/>
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="end" eType="#//BlockEnd"/>
-  </eClassifiers>
-  <eClassifiers xsi:type="ecore:EEnum" name="BlockEnd">
-    <eLiterals name="END" literal="End"/>
-    <eLiterals name="LOOP" value="1" literal="Loop"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="Statement"/>
   <eClassifiers xsi:type="ecore:EClass" name="SetStatement" eSuperTypes="#//Statement"/>
+  <eClassifiers xsi:type="ecore:EClass" name="LineStatement" eSuperTypes="#//SetStatement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="railLines" unique="false"
+        upperBound="-1" eType="#//RailLine"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="speed" eType="#//TrackSpeed"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="reverse" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="TrackStatement" eSuperTypes="#//SetStatement">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="segments" unique="false"
         upperBound="-1" eType="#//RailSegment"/>
@@ -41,13 +42,13 @@
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="time" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="ContactWaitStatement" eSuperTypes="#//WaitStatement">
-    <eStructuralFeatures xsi:type="ecore:EAttribute" name="event" eType="#//ContactEvent"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="contact" eType="#//ContactPosition"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="segment" eType="#//RailSegment"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="event" eType="#//ContactEvent"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="ContactEvent">
-    <eLiterals name="REACH" literal="Reach"/>
-    <eLiterals name="PASS" value="1" literal="Pass"/>
+    <eLiterals name="REACH" literal="reached"/>
+    <eLiterals name="PASS" value="1" literal="passed"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="ContactPosition">
     <eLiterals name="FIRST" literal="first"/>
@@ -66,6 +67,13 @@
         upperBound="-1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="state" eType="#//LightMode"/>
   </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="MuteOP">
+    <eLiterals name="MUTE" literal="mute"/>
+    <eLiterals name="UNMUTE" value="1" literal="unmute"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="BellStatement" eSuperTypes="#//SetStatement">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="muter" eType="#//MuteOP"/>
+  </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="LightMode">
     <eLiterals name="ON" literal="on"/>
     <eLiterals name="OFF" value="1" literal="off"/>
@@ -78,9 +86,17 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="lines" upperBound="-1"
         eType="#//ConditionalLine" containment="true"/>
   </eClassifiers>
-  <eClassifiers xsi:type="ecore:EClass" name="ConditionalLine">
+  <eClassifiers xsi:type="ecore:EClass" name="ContactConditionalLine">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="contact" eType="#//ContactPosition"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="segment" eType="#//RailSegment"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="event" eType="#//ContactEvent"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="TimeConditionalLine">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="time" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="ConditionalLine">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="condition" eType="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject"
+        containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EReference" name="statements" upperBound="-1"
         eType="#//Statement" containment="true"/>
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="end" eType="#//ConditionalEnd"/>
@@ -88,6 +104,11 @@
   <eClassifiers xsi:type="ecore:EClass" name="ParallelStatement" eSuperTypes="#//Statement">
     <eStructuralFeatures xsi:type="ecore:EReference" name="blocks" upperBound="-1"
         eType="#//Block" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="RailLine">
+    <eLiterals name="KH" literal="KH"/>
+    <eLiterals name="OC" value="1" literal="OC"/>
+    <eLiterals name="IC" value="2" literal="IC"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="RailSegment">
     <eLiterals name="KH_ST_0" literal="KH_ST_0"/>

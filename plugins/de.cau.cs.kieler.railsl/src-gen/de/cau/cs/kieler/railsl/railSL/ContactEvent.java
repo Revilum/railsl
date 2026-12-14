@@ -28,7 +28,7 @@ public enum ContactEvent implements Enumerator
    * @generated
    * @ordered
    */
-  REACH(0, "REACH", "Reach"),
+  REACH(0, "REACH", "reached"),
 
   /**
    * The '<em><b>PASS</b></em>' literal object.
@@ -38,14 +38,14 @@ public enum ContactEvent implements Enumerator
    * @generated
    * @ordered
    */
-  PASS(1, "PASS", "Pass");
+  PASS(1, "PASS", "passed");
 
   /**
    * The '<em><b>REACH</b></em>' literal value.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @see #REACH
-   * @model literal="Reach"
+   * @model literal="reached"
    * @generated
    * @ordered
    */
@@ -56,7 +56,7 @@ public enum ContactEvent implements Enumerator
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @see #PASS
-   * @model literal="Pass"
+   * @model literal="passed"
    * @generated
    * @ordered
    */

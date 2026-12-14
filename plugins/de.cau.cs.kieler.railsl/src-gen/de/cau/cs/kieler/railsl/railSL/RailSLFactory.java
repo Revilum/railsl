@@ -60,6 +60,15 @@ public interface RailSLFactory extends EFactory
   SetStatement createSetStatement();
 
   /**
+   * Returns a new object of class '<em>Line Statement</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Line Statement</em>'.
+   * @generated
+   */
+  LineStatement createLineStatement();
+
+  /**
    * Returns a new object of class '<em>Track Statement</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -132,6 +141,15 @@ public interface RailSLFactory extends EFactory
   LightStatement createLightStatement();
 
   /**
+   * Returns a new object of class '<em>Bell Statement</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Bell Statement</em>'.
+   * @generated
+   */
+  BellStatement createBellStatement();
+
+  /**
    * Returns a new object of class '<em>Conditional Statement</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -139,6 +157,24 @@ public interface RailSLFactory extends EFactory
    * @generated
    */
   ConditionalStatement createConditionalStatement();
+
+  /**
+   * Returns a new object of class '<em>Contact Conditional Line</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Contact Conditional Line</em>'.
+   * @generated
+   */
+  ContactConditionalLine createContactConditionalLine();
+
+  /**
+   * Returns a new object of class '<em>Time Conditional Line</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Time Conditional Line</em>'.
+   * @generated
+   */
+  TimeConditionalLine createTimeConditionalLine();
 
   /**
    * Returns a new object of class '<em>Conditional Line</em>'.

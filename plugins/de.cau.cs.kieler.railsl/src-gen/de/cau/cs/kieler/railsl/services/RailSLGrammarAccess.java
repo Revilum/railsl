@@ -48,19 +48,18 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cColonKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		private final Assignment cStatementsAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cStatementsStatementParserRuleCall_2_0 = (RuleCall)cStatementsAssignment_2.eContents().get(0);
-		private final Assignment cEndAssignment_3 = (Assignment)cGroup.eContents().get(3);
-		private final RuleCall cEndBlockEndEnumRuleCall_3_0 = (RuleCall)cEndAssignment_3.eContents().get(0);
+		private final RuleCall cBlockEndParserRuleCall_3 = (RuleCall)cGroup.eContents().get(3);
 		private final Keyword cFullStopKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
 		//Block:
 		//    ('Start' | 'start') ':'
 		//    (statements+=Statement)+
-		//    end=BlockEnd '.';
+		//    BlockEnd '.';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//('Start' | 'start') ':'
 		//(statements+=Statement)+
-		//end=BlockEnd '.'
+		//BlockEnd '.'
 		public Group getGroup() { return cGroup; }
 		
 		//('Start' | 'start')
@@ -81,14 +80,30 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//Statement
 		public RuleCall getStatementsStatementParserRuleCall_2_0() { return cStatementsStatementParserRuleCall_2_0; }
 		
-		//end=BlockEnd
-		public Assignment getEndAssignment_3() { return cEndAssignment_3; }
-		
 		//BlockEnd
-		public RuleCall getEndBlockEndEnumRuleCall_3_0() { return cEndBlockEndEnumRuleCall_3_0; }
+		public RuleCall getBlockEndParserRuleCall_3() { return cBlockEndParserRuleCall_3; }
 		
 		//'.'
 		public Keyword getFullStopKeyword_4() { return cFullStopKeyword_4; }
+	}
+	public class BlockEndElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.BlockEnd");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final Keyword cEndKeyword_0 = (Keyword)cAlternatives.eContents().get(0);
+		private final Keyword cEndKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
+		
+		//BlockEnd:
+		//    'End' | 'end';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'End' | 'end'
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//'End'
+		public Keyword getEndKeyword_0() { return cEndKeyword_0; }
+		
+		//'end'
+		public Keyword getEndKeyword_1() { return cEndKeyword_1; }
 	}
 	public class StatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.Statement");
@@ -130,12 +145,14 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
 		private final RuleCall cTrackStatementParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
 		private final RuleCall cPointStatementParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cLineStatementParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		private final RuleCall cBellStatementParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
 		
 		//SetStatement:
-		//    TrackStatement | PointStatement;
+		//    TrackStatement | PointStatement | LineStatement | BellStatement;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//TrackStatement | PointStatement
+		//TrackStatement | PointStatement | LineStatement | BellStatement
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//TrackStatement
@@ -143,6 +160,118 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		
 		//PointStatement
 		public RuleCall getPointStatementParserRuleCall_1() { return cPointStatementParserRuleCall_1; }
+		
+		//LineStatement
+		public RuleCall getLineStatementParserRuleCall_2() { return cLineStatementParserRuleCall_2; }
+		
+		//BellStatement
+		public RuleCall getBellStatementParserRuleCall_3() { return cBellStatementParserRuleCall_3; }
+	}
+	public class LineStatementElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.LineStatement");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Alternatives cAlternatives_0 = (Alternatives)cGroup.eContents().get(0);
+		private final Keyword cSetKeyword_0_0 = (Keyword)cAlternatives_0.eContents().get(0);
+		private final Keyword cSetKeyword_0_1 = (Keyword)cAlternatives_0.eContents().get(1);
+		private final Keyword cLineKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cRailLinesAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cRailLinesRailLineEnumRuleCall_2_0 = (RuleCall)cRailLinesAssignment_2.eContents().get(0);
+		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
+		private final Alternatives cAlternatives_3_0 = (Alternatives)cGroup_3.eContents().get(0);
+		private final Keyword cCommaKeyword_3_0_0 = (Keyword)cAlternatives_3_0.eContents().get(0);
+		private final Keyword cAndKeyword_3_0_1 = (Keyword)cAlternatives_3_0.eContents().get(1);
+		private final Assignment cRailLinesAssignment_3_1 = (Assignment)cGroup_3.eContents().get(1);
+		private final RuleCall cRailLinesRailLineEnumRuleCall_3_1_0 = (RuleCall)cRailLinesAssignment_3_1.eContents().get(0);
+		private final Keyword cToKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		private final Alternatives cAlternatives_5 = (Alternatives)cGroup.eContents().get(5);
+		private final Assignment cSpeedAssignment_5_0 = (Assignment)cAlternatives_5.eContents().get(0);
+		private final RuleCall cSpeedTrackSpeedStopEnumRuleCall_5_0_0 = (RuleCall)cSpeedAssignment_5_0.eContents().get(0);
+		private final Group cGroup_5_1 = (Group)cAlternatives_5.eContents().get(1);
+		private final Assignment cSpeedAssignment_5_1_0 = (Assignment)cGroup_5_1.eContents().get(0);
+		private final RuleCall cSpeedTrackSpeedDriveEnumRuleCall_5_1_0_0 = (RuleCall)cSpeedAssignment_5_1_0.eContents().get(0);
+		private final Assignment cReverseAssignment_5_1_1 = (Assignment)cGroup_5_1.eContents().get(1);
+		private final Keyword cReverseReverseKeyword_5_1_1_0 = (Keyword)cReverseAssignment_5_1_1.eContents().get(0);
+		private final Keyword cFullStopKeyword_6 = (Keyword)cGroup.eContents().get(6);
+		
+		//LineStatement:
+		//    ("Set" | "set") "line"
+		//    (railLines+=RailLine)
+		//    ((',' | 'and') railLines+=RailLine)*
+		//    'to' (speed=TrackSpeedStop | speed=TrackSpeedDrive (reverse?='reverse')?) '.'
+		//;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//("Set" | "set") "line"
+		//(railLines+=RailLine)
+		//((',' | 'and') railLines+=RailLine)*
+		//'to' (speed=TrackSpeedStop | speed=TrackSpeedDrive (reverse?='reverse')?) '.'
+		public Group getGroup() { return cGroup; }
+		
+		//("Set" | "set")
+		public Alternatives getAlternatives_0() { return cAlternatives_0; }
+		
+		//"Set"
+		public Keyword getSetKeyword_0_0() { return cSetKeyword_0_0; }
+		
+		//"set"
+		public Keyword getSetKeyword_0_1() { return cSetKeyword_0_1; }
+		
+		//"line"
+		public Keyword getLineKeyword_1() { return cLineKeyword_1; }
+		
+		//(railLines+=RailLine)
+		public Assignment getRailLinesAssignment_2() { return cRailLinesAssignment_2; }
+		
+		//RailLine
+		public RuleCall getRailLinesRailLineEnumRuleCall_2_0() { return cRailLinesRailLineEnumRuleCall_2_0; }
+		
+		//((',' | 'and') railLines+=RailLine)*
+		public Group getGroup_3() { return cGroup_3; }
+		
+		//(',' | 'and')
+		public Alternatives getAlternatives_3_0() { return cAlternatives_3_0; }
+		
+		//','
+		public Keyword getCommaKeyword_3_0_0() { return cCommaKeyword_3_0_0; }
+		
+		//'and'
+		public Keyword getAndKeyword_3_0_1() { return cAndKeyword_3_0_1; }
+		
+		//railLines+=RailLine
+		public Assignment getRailLinesAssignment_3_1() { return cRailLinesAssignment_3_1; }
+		
+		//RailLine
+		public RuleCall getRailLinesRailLineEnumRuleCall_3_1_0() { return cRailLinesRailLineEnumRuleCall_3_1_0; }
+		
+		//'to'
+		public Keyword getToKeyword_4() { return cToKeyword_4; }
+		
+		//(speed=TrackSpeedStop | speed=TrackSpeedDrive (reverse?='reverse')?)
+		public Alternatives getAlternatives_5() { return cAlternatives_5; }
+		
+		//speed=TrackSpeedStop
+		public Assignment getSpeedAssignment_5_0() { return cSpeedAssignment_5_0; }
+		
+		//TrackSpeedStop
+		public RuleCall getSpeedTrackSpeedStopEnumRuleCall_5_0_0() { return cSpeedTrackSpeedStopEnumRuleCall_5_0_0; }
+		
+		//speed=TrackSpeedDrive (reverse?='reverse')?
+		public Group getGroup_5_1() { return cGroup_5_1; }
+		
+		//speed=TrackSpeedDrive
+		public Assignment getSpeedAssignment_5_1_0() { return cSpeedAssignment_5_1_0; }
+		
+		//TrackSpeedDrive
+		public RuleCall getSpeedTrackSpeedDriveEnumRuleCall_5_1_0_0() { return cSpeedTrackSpeedDriveEnumRuleCall_5_1_0_0; }
+		
+		//(reverse?='reverse')?
+		public Assignment getReverseAssignment_5_1_1() { return cReverseAssignment_5_1_1; }
+		
+		//'reverse'
+		public Keyword getReverseReverseKeyword_5_1_1_0() { return cReverseReverseKeyword_5_1_1_0; }
+		
+		//'.'
+		public Keyword getFullStopKeyword_6() { return cFullStopKeyword_6; }
 	}
 	public class TrackStatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.TrackStatement");
@@ -364,12 +493,12 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cFullStopKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
 		//TimeWaitStatement:
-		//    ('Wait' | 'wait') 'for'?
+		//    ('Wait' | 'wait') "for"?
 		//    time=INT
 		//    ('seconds' | 'second') '.';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//('Wait' | 'wait') 'for'?
+		//('Wait' | 'wait') "for"?
 		//time=INT
 		//('seconds' | 'second') '.'
 		public Group getGroup() { return cGroup; }
@@ -383,7 +512,7 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//'wait'
 		public Keyword getWaitKeyword_0_1() { return cWaitKeyword_0_1; }
 		
-		//'for'?
+		//"for"?
 		public Keyword getForKeyword_1() { return cForKeyword_1; }
 		
 		//time=INT
@@ -407,55 +536,79 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	public class ContactWaitStatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.ContactWaitStatement");
 		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cEventAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final RuleCall cEventContactEventEnumRuleCall_0_0 = (RuleCall)cEventAssignment_0.eContents().get(0);
-		private final Assignment cContactAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cContactContactPositionEnumRuleCall_1_0 = (RuleCall)cContactAssignment_1.eContents().get(0);
-		private final Keyword cContactKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Keyword cOfKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		private final Assignment cSegmentAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cSegmentRailSegmentEnumRuleCall_4_0 = (RuleCall)cSegmentAssignment_4.eContents().get(0);
-		private final Keyword cFullStopKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Alternatives cAlternatives_0 = (Alternatives)cGroup.eContents().get(0);
+		private final Keyword cWaitKeyword_0_0 = (Keyword)cAlternatives_0.eContents().get(0);
+		private final Keyword cWaitKeyword_0_1 = (Keyword)cAlternatives_0.eContents().get(1);
+		private final Keyword cUntilKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cContactAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cContactContactPositionEnumRuleCall_2_0 = (RuleCall)cContactAssignment_2.eContents().get(0);
+		private final Keyword cContactKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Keyword cOfKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		private final Assignment cSegmentAssignment_5 = (Assignment)cGroup.eContents().get(5);
+		private final RuleCall cSegmentRailSegmentEnumRuleCall_5_0 = (RuleCall)cSegmentAssignment_5.eContents().get(0);
+		private final Keyword cIsKeyword_6 = (Keyword)cGroup.eContents().get(6);
+		private final Assignment cEventAssignment_7 = (Assignment)cGroup.eContents().get(7);
+		private final RuleCall cEventContactEventEnumRuleCall_7_0 = (RuleCall)cEventAssignment_7.eContents().get(0);
+		private final Keyword cFullStopKeyword_8 = (Keyword)cGroup.eContents().get(8);
 		
 		//ContactWaitStatement:
-		//    event=ContactEvent
+		//    ("Wait" | "wait") "until"
 		//    contact=ContactPosition
 		//    'contact' 'of'?
-		//    segment=RailSegment '.';
+		//    segment=RailSegment "is"
+		//    event=ContactEvent
+		//    '.';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//event=ContactEvent
+		//("Wait" | "wait") "until"
 		//contact=ContactPosition
 		//'contact' 'of'?
-		//segment=RailSegment '.'
+		//segment=RailSegment "is"
+		//event=ContactEvent
+		//'.'
 		public Group getGroup() { return cGroup; }
 		
-		//event=ContactEvent
-		public Assignment getEventAssignment_0() { return cEventAssignment_0; }
+		//("Wait" | "wait")
+		public Alternatives getAlternatives_0() { return cAlternatives_0; }
 		
-		//ContactEvent
-		public RuleCall getEventContactEventEnumRuleCall_0_0() { return cEventContactEventEnumRuleCall_0_0; }
+		//"Wait"
+		public Keyword getWaitKeyword_0_0() { return cWaitKeyword_0_0; }
+		
+		//"wait"
+		public Keyword getWaitKeyword_0_1() { return cWaitKeyword_0_1; }
+		
+		//"until"
+		public Keyword getUntilKeyword_1() { return cUntilKeyword_1; }
 		
 		//contact=ContactPosition
-		public Assignment getContactAssignment_1() { return cContactAssignment_1; }
+		public Assignment getContactAssignment_2() { return cContactAssignment_2; }
 		
 		//ContactPosition
-		public RuleCall getContactContactPositionEnumRuleCall_1_0() { return cContactContactPositionEnumRuleCall_1_0; }
+		public RuleCall getContactContactPositionEnumRuleCall_2_0() { return cContactContactPositionEnumRuleCall_2_0; }
 		
 		//'contact'
-		public Keyword getContactKeyword_2() { return cContactKeyword_2; }
+		public Keyword getContactKeyword_3() { return cContactKeyword_3; }
 		
 		//'of'?
-		public Keyword getOfKeyword_3() { return cOfKeyword_3; }
+		public Keyword getOfKeyword_4() { return cOfKeyword_4; }
 		
 		//segment=RailSegment
-		public Assignment getSegmentAssignment_4() { return cSegmentAssignment_4; }
+		public Assignment getSegmentAssignment_5() { return cSegmentAssignment_5; }
 		
 		//RailSegment
-		public RuleCall getSegmentRailSegmentEnumRuleCall_4_0() { return cSegmentRailSegmentEnumRuleCall_4_0; }
+		public RuleCall getSegmentRailSegmentEnumRuleCall_5_0() { return cSegmentRailSegmentEnumRuleCall_5_0; }
+		
+		//"is"
+		public Keyword getIsKeyword_6() { return cIsKeyword_6; }
+		
+		//event=ContactEvent
+		public Assignment getEventAssignment_7() { return cEventAssignment_7; }
+		
+		//ContactEvent
+		public RuleCall getEventContactEventEnumRuleCall_7_0() { return cEventContactEventEnumRuleCall_7_0; }
 		
 		//'.'
-		public Keyword getFullStopKeyword_5() { return cFullStopKeyword_5; }
+		public Keyword getFullStopKeyword_8() { return cFullStopKeyword_8; }
 	}
 	public class OpStatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.OpStatement");
@@ -582,97 +735,87 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//'.'
 		public Keyword getFullStopKeyword_5() { return cFullStopKeyword_5; }
 	}
+	public class BellStatementElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.BellStatement");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cMuterAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cMuterMuteOPEnumRuleCall_0_0 = (RuleCall)cMuterAssignment_0.eContents().get(0);
+		private final Keyword cBellKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Keyword cFullStopKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		
+		//BellStatement:
+		//    muter=MuteOP "bell" "."
+		//;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//muter=MuteOP "bell" "."
+		public Group getGroup() { return cGroup; }
+		
+		//muter=MuteOP
+		public Assignment getMuterAssignment_0() { return cMuterAssignment_0; }
+		
+		//MuteOP
+		public RuleCall getMuterMuteOPEnumRuleCall_0_0() { return cMuterMuteOPEnumRuleCall_0_0; }
+		
+		//"bell"
+		public Keyword getBellKeyword_1() { return cBellKeyword_1; }
+		
+		//"."
+		public Keyword getFullStopKeyword_2() { return cFullStopKeyword_2; }
+	}
 	public class ConditionalStatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.ConditionalStatement");
 		private final Group cGroup = (Group)rule.eContents().get(1);
 		private final Alternatives cAlternatives_0 = (Alternatives)cGroup.eContents().get(0);
-		private final Keyword cBranchKeyword_0_0 = (Keyword)cAlternatives_0.eContents().get(0);
-		private final Keyword cBranchKeyword_0_1 = (Keyword)cAlternatives_0.eContents().get(1);
-		private final Group cGroup_0_2 = (Group)cAlternatives_0.eContents().get(2);
-		private final Alternatives cAlternatives_0_2_0 = (Alternatives)cGroup_0_2.eContents().get(0);
-		private final Keyword cWaitKeyword_0_2_0_0 = (Keyword)cAlternatives_0_2_0.eContents().get(0);
-		private final Keyword cWaitKeyword_0_2_0_1 = (Keyword)cAlternatives_0_2_0.eContents().get(1);
-		private final Keyword cAnyKeyword_0_2_1 = (Keyword)cGroup_0_2.eContents().get(1);
+		private final Keyword cWaitKeyword_0_0 = (Keyword)cAlternatives_0.eContents().get(0);
+		private final Keyword cWaitKeyword_0_1 = (Keyword)cAlternatives_0.eContents().get(1);
 		private final Keyword cColonKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		private final Assignment cLinesAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cLinesConditionalLineParserRuleCall_2_0 = (RuleCall)cLinesAssignment_2.eContents().get(0);
-		private final Assignment cLinesAssignment_3 = (Assignment)cGroup.eContents().get(3);
-		private final RuleCall cLinesConditionalLineParserRuleCall_3_0 = (RuleCall)cLinesAssignment_3.eContents().get(0);
-		private final Alternatives cAlternatives_4 = (Alternatives)cGroup.eContents().get(4);
-		private final Keyword cEndKeyword_4_0 = (Keyword)cAlternatives_4.eContents().get(0);
-		private final Keyword cEndKeyword_4_1 = (Keyword)cAlternatives_4.eContents().get(1);
-		private final Keyword cFullStopKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final RuleCall cBlockEndParserRuleCall_3 = (RuleCall)cGroup.eContents().get(3);
+		private final Keyword cFullStopKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
 		//ConditionalStatement:
-		//    ('Branch' | 'branch' | ('wait' | 'Wait') 'any') ':'
-		//    lines+=ConditionalLine
+		//    ('Wait' | 'wait') ':'
 		//    (lines+=ConditionalLine)+
-		//    ('End' | 'end') '.';
+		//    BlockEnd '.';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//('Branch' | 'branch' | ('wait' | 'Wait') 'any') ':'
-		//lines+=ConditionalLine
+		//('Wait' | 'wait') ':'
 		//(lines+=ConditionalLine)+
-		//('End' | 'end') '.'
+		//BlockEnd '.'
 		public Group getGroup() { return cGroup; }
 		
-		//('Branch' | 'branch' | ('wait' | 'Wait') 'any')
+		//('Wait' | 'wait')
 		public Alternatives getAlternatives_0() { return cAlternatives_0; }
 		
-		//'Branch'
-		public Keyword getBranchKeyword_0_0() { return cBranchKeyword_0_0; }
-		
-		//'branch'
-		public Keyword getBranchKeyword_0_1() { return cBranchKeyword_0_1; }
-		
-		//('wait' | 'Wait') 'any'
-		public Group getGroup_0_2() { return cGroup_0_2; }
-		
-		//('wait' | 'Wait')
-		public Alternatives getAlternatives_0_2_0() { return cAlternatives_0_2_0; }
+		//'Wait'
+		public Keyword getWaitKeyword_0_0() { return cWaitKeyword_0_0; }
 		
 		//'wait'
-		public Keyword getWaitKeyword_0_2_0_0() { return cWaitKeyword_0_2_0_0; }
-		
-		//'Wait'
-		public Keyword getWaitKeyword_0_2_0_1() { return cWaitKeyword_0_2_0_1; }
-		
-		//'any'
-		public Keyword getAnyKeyword_0_2_1() { return cAnyKeyword_0_2_1; }
+		public Keyword getWaitKeyword_0_1() { return cWaitKeyword_0_1; }
 		
 		//':'
 		public Keyword getColonKeyword_1() { return cColonKeyword_1; }
 		
-		//lines+=ConditionalLine
+		//(lines+=ConditionalLine)+
 		public Assignment getLinesAssignment_2() { return cLinesAssignment_2; }
 		
 		//ConditionalLine
 		public RuleCall getLinesConditionalLineParserRuleCall_2_0() { return cLinesConditionalLineParserRuleCall_2_0; }
 		
-		//(lines+=ConditionalLine)+
-		public Assignment getLinesAssignment_3() { return cLinesAssignment_3; }
-		
-		//ConditionalLine
-		public RuleCall getLinesConditionalLineParserRuleCall_3_0() { return cLinesConditionalLineParserRuleCall_3_0; }
-		
-		//('End' | 'end')
-		public Alternatives getAlternatives_4() { return cAlternatives_4; }
-		
-		//'End'
-		public Keyword getEndKeyword_4_0() { return cEndKeyword_4_0; }
-		
-		//'end'
-		public Keyword getEndKeyword_4_1() { return cEndKeyword_4_1; }
+		//BlockEnd
+		public RuleCall getBlockEndParserRuleCall_3() { return cBlockEndParserRuleCall_3; }
 		
 		//'.'
-		public Keyword getFullStopKeyword_5() { return cFullStopKeyword_5; }
+		public Keyword getFullStopKeyword_4() { return cFullStopKeyword_4; }
 	}
-	public class ConditionalLineElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.ConditionalLine");
+	public class ContactConditionalLineElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.ContactConditionalLine");
 		private final Group cGroup = (Group)rule.eContents().get(1);
 		private final Alternatives cAlternatives_0 = (Alternatives)cGroup.eContents().get(0);
-		private final Keyword cIfKeyword_0_0 = (Keyword)cAlternatives_0.eContents().get(0);
-		private final Keyword cIfKeyword_0_1 = (Keyword)cAlternatives_0.eContents().get(1);
+		private final Keyword cUntilKeyword_0_0 = (Keyword)cAlternatives_0.eContents().get(0);
+		private final Keyword cUntilKeyword_0_1 = (Keyword)cAlternatives_0.eContents().get(1);
 		private final Assignment cContactAssignment_1 = (Assignment)cGroup.eContents().get(1);
 		private final RuleCall cContactContactPositionEnumRuleCall_1_0 = (RuleCall)cContactAssignment_1.eContents().get(0);
 		private final Keyword cContactKeyword_2 = (Keyword)cGroup.eContents().get(2);
@@ -680,41 +823,36 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Assignment cSegmentAssignment_4 = (Assignment)cGroup.eContents().get(4);
 		private final RuleCall cSegmentRailSegmentEnumRuleCall_4_0 = (RuleCall)cSegmentAssignment_4.eContents().get(0);
 		private final Keyword cIsKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Keyword cReachedKeyword_6 = (Keyword)cGroup.eContents().get(6);
-		private final Keyword cFirstKeyword_7 = (Keyword)cGroup.eContents().get(7);
-		private final Keyword cCommaKeyword_8 = (Keyword)cGroup.eContents().get(8);
-		private final Keyword cDoKeyword_9 = (Keyword)cGroup.eContents().get(9);
-		private final Assignment cStatementsAssignment_10 = (Assignment)cGroup.eContents().get(10);
-		private final RuleCall cStatementsStatementParserRuleCall_10_0 = (RuleCall)cStatementsAssignment_10.eContents().get(0);
-		private final Assignment cEndAssignment_11 = (Assignment)cGroup.eContents().get(11);
-		private final RuleCall cEndConditionalEndEnumRuleCall_11_0 = (RuleCall)cEndAssignment_11.eContents().get(0);
-		private final Keyword cFullStopKeyword_12 = (Keyword)cGroup.eContents().get(12);
+		private final Assignment cEventAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cEventContactEventEnumRuleCall_6_0 = (RuleCall)cEventAssignment_6.eContents().get(0);
+		private final Keyword cColonKeyword_7 = (Keyword)cGroup.eContents().get(7);
 		
-		//ConditionalLine:
-		//    ('If' | 'if')
+		//ContactConditionalLine:
+		//    ("Until" | "until")
 		//    contact=ContactPosition
-		//    'contact' 'of'? segment=RailSegment
-		//    'is' 'reached' 'first' ','? 'do'
-		//    (statements+=Statement)+
-		//    end=ConditionalEnd '.';
+		//    'contact' 'of'?
+		//    segment=RailSegment "is"
+		//    event=ContactEvent
+		//    ":"
+		//;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//('If' | 'if')
+		//("Until" | "until")
 		//contact=ContactPosition
-		//'contact' 'of'? segment=RailSegment
-		//'is' 'reached' 'first' ','? 'do'
-		//(statements+=Statement)+
-		//end=ConditionalEnd '.'
+		//'contact' 'of'?
+		//segment=RailSegment "is"
+		//event=ContactEvent
+		//":"
 		public Group getGroup() { return cGroup; }
 		
-		//('If' | 'if')
+		//("Until" | "until")
 		public Alternatives getAlternatives_0() { return cAlternatives_0; }
 		
-		//'If'
-		public Keyword getIfKeyword_0_0() { return cIfKeyword_0_0; }
+		//"Until"
+		public Keyword getUntilKeyword_0_0() { return cUntilKeyword_0_0; }
 		
-		//'if'
-		public Keyword getIfKeyword_0_1() { return cIfKeyword_0_1; }
+		//"until"
+		public Keyword getUntilKeyword_0_1() { return cUntilKeyword_0_1; }
 		
 		//contact=ContactPosition
 		public Assignment getContactAssignment_1() { return cContactAssignment_1; }
@@ -734,35 +872,112 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//RailSegment
 		public RuleCall getSegmentRailSegmentEnumRuleCall_4_0() { return cSegmentRailSegmentEnumRuleCall_4_0; }
 		
-		//'is'
+		//"is"
 		public Keyword getIsKeyword_5() { return cIsKeyword_5; }
 		
-		//'reached'
-		public Keyword getReachedKeyword_6() { return cReachedKeyword_6; }
+		//event=ContactEvent
+		public Assignment getEventAssignment_6() { return cEventAssignment_6; }
 		
-		//'first'
-		public Keyword getFirstKeyword_7() { return cFirstKeyword_7; }
+		//ContactEvent
+		public RuleCall getEventContactEventEnumRuleCall_6_0() { return cEventContactEventEnumRuleCall_6_0; }
 		
-		//','?
-		public Keyword getCommaKeyword_8() { return cCommaKeyword_8; }
+		//":"
+		public Keyword getColonKeyword_7() { return cColonKeyword_7; }
+	}
+	public class TimeConditionalLineElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.TimeConditionalLine");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cForKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cTimeAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cTimeINTTerminalRuleCall_1_0 = (RuleCall)cTimeAssignment_1.eContents().get(0);
+		private final Alternatives cAlternatives_2 = (Alternatives)cGroup.eContents().get(2);
+		private final Keyword cSecondsKeyword_2_0 = (Keyword)cAlternatives_2.eContents().get(0);
+		private final Keyword cSecondKeyword_2_1 = (Keyword)cAlternatives_2.eContents().get(1);
+		private final Keyword cColonKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
-		//'do'
-		public Keyword getDoKeyword_9() { return cDoKeyword_9; }
+		//TimeConditionalLine:
+		//    "for"?
+		//    time=INT
+		//    ('seconds' | 'second') ':'
+		//;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//"for"?
+		//time=INT
+		//('seconds' | 'second') ':'
+		public Group getGroup() { return cGroup; }
+		
+		//"for"?
+		public Keyword getForKeyword_0() { return cForKeyword_0; }
+		
+		//time=INT
+		public Assignment getTimeAssignment_1() { return cTimeAssignment_1; }
+		
+		//INT
+		public RuleCall getTimeINTTerminalRuleCall_1_0() { return cTimeINTTerminalRuleCall_1_0; }
+		
+		//('seconds' | 'second')
+		public Alternatives getAlternatives_2() { return cAlternatives_2; }
+		
+		//'seconds'
+		public Keyword getSecondsKeyword_2_0() { return cSecondsKeyword_2_0; }
+		
+		//'second'
+		public Keyword getSecondKeyword_2_1() { return cSecondKeyword_2_1; }
+		
+		//':'
+		public Keyword getColonKeyword_3() { return cColonKeyword_3; }
+	}
+	public class ConditionalLineElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.ConditionalLine");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cConditionAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final Alternatives cConditionAlternatives_0_0 = (Alternatives)cConditionAssignment_0.eContents().get(0);
+		private final RuleCall cConditionContactConditionalLineParserRuleCall_0_0_0 = (RuleCall)cConditionAlternatives_0_0.eContents().get(0);
+		private final RuleCall cConditionTimeConditionalLineParserRuleCall_0_0_1 = (RuleCall)cConditionAlternatives_0_0.eContents().get(1);
+		private final Assignment cStatementsAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cStatementsStatementParserRuleCall_1_0 = (RuleCall)cStatementsAssignment_1.eContents().get(0);
+		private final Assignment cEndAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cEndConditionalEndEnumRuleCall_2_0 = (RuleCall)cEndAssignment_2.eContents().get(0);
+		private final Keyword cFullStopKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		
+		//ConditionalLine:
+		//    condition=(ContactConditionalLine | TimeConditionalLine)
+		//    (statements+=Statement)+
+		//    end=ConditionalEnd '.';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//condition=(ContactConditionalLine | TimeConditionalLine)
+		//(statements+=Statement)+
+		//end=ConditionalEnd '.'
+		public Group getGroup() { return cGroup; }
+		
+		//condition=(ContactConditionalLine | TimeConditionalLine)
+		public Assignment getConditionAssignment_0() { return cConditionAssignment_0; }
+		
+		//(ContactConditionalLine | TimeConditionalLine)
+		public Alternatives getConditionAlternatives_0_0() { return cConditionAlternatives_0_0; }
+		
+		//ContactConditionalLine
+		public RuleCall getConditionContactConditionalLineParserRuleCall_0_0_0() { return cConditionContactConditionalLineParserRuleCall_0_0_0; }
+		
+		//TimeConditionalLine
+		public RuleCall getConditionTimeConditionalLineParserRuleCall_0_0_1() { return cConditionTimeConditionalLineParserRuleCall_0_0_1; }
 		
 		//(statements+=Statement)+
-		public Assignment getStatementsAssignment_10() { return cStatementsAssignment_10; }
+		public Assignment getStatementsAssignment_1() { return cStatementsAssignment_1; }
 		
 		//Statement
-		public RuleCall getStatementsStatementParserRuleCall_10_0() { return cStatementsStatementParserRuleCall_10_0; }
+		public RuleCall getStatementsStatementParserRuleCall_1_0() { return cStatementsStatementParserRuleCall_1_0; }
 		
 		//end=ConditionalEnd
-		public Assignment getEndAssignment_11() { return cEndAssignment_11; }
+		public Assignment getEndAssignment_2() { return cEndAssignment_2; }
 		
 		//ConditionalEnd
-		public RuleCall getEndConditionalEndEnumRuleCall_11_0() { return cEndConditionalEndEnumRuleCall_11_0; }
+		public RuleCall getEndConditionalEndEnumRuleCall_2_0() { return cEndConditionalEndEnumRuleCall_2_0; }
 		
 		//'.'
-		public Keyword getFullStopKeyword_12() { return cFullStopKeyword_12; }
+		public Keyword getFullStopKeyword_3() { return cFullStopKeyword_3; }
 	}
 	public class ParallelStatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.ParallelStatement");
@@ -773,22 +988,18 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cColonKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		private final Assignment cBlocksAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cBlocksBlockParserRuleCall_2_0 = (RuleCall)cBlocksAssignment_2.eContents().get(0);
-		private final Assignment cBlocksAssignment_3 = (Assignment)cGroup.eContents().get(3);
-		private final RuleCall cBlocksBlockParserRuleCall_3_0 = (RuleCall)cBlocksAssignment_3.eContents().get(0);
-		private final Alternatives cAlternatives_4 = (Alternatives)cGroup.eContents().get(4);
-		private final Keyword cJoinKeyword_4_0 = (Keyword)cAlternatives_4.eContents().get(0);
-		private final Keyword cJoinKeyword_4_1 = (Keyword)cAlternatives_4.eContents().get(1);
-		private final Keyword cFullStopKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Alternatives cAlternatives_3 = (Alternatives)cGroup.eContents().get(3);
+		private final Keyword cJoinKeyword_3_0 = (Keyword)cAlternatives_3.eContents().get(0);
+		private final Keyword cJoinKeyword_3_1 = (Keyword)cAlternatives_3.eContents().get(1);
+		private final Keyword cFullStopKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
 		//ParallelStatement:
 		//    ('Parallel' | 'parallel') ':'
-		//    blocks+=Block
 		//    (blocks+=Block)+
 		//    ('Join' | 'join') '.';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//('Parallel' | 'parallel') ':'
-		//blocks+=Block
 		//(blocks+=Block)+
 		//('Join' | 'join') '.'
 		public Group getGroup() { return cGroup; }
@@ -805,76 +1016,25 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//':'
 		public Keyword getColonKeyword_1() { return cColonKeyword_1; }
 		
-		//blocks+=Block
+		//(blocks+=Block)+
 		public Assignment getBlocksAssignment_2() { return cBlocksAssignment_2; }
 		
 		//Block
 		public RuleCall getBlocksBlockParserRuleCall_2_0() { return cBlocksBlockParserRuleCall_2_0; }
 		
-		//(blocks+=Block)+
-		public Assignment getBlocksAssignment_3() { return cBlocksAssignment_3; }
-		
-		//Block
-		public RuleCall getBlocksBlockParserRuleCall_3_0() { return cBlocksBlockParserRuleCall_3_0; }
-		
 		//('Join' | 'join')
-		public Alternatives getAlternatives_4() { return cAlternatives_4; }
+		public Alternatives getAlternatives_3() { return cAlternatives_3; }
 		
 		//'Join'
-		public Keyword getJoinKeyword_4_0() { return cJoinKeyword_4_0; }
+		public Keyword getJoinKeyword_3_0() { return cJoinKeyword_3_0; }
 		
 		//'join'
-		public Keyword getJoinKeyword_4_1() { return cJoinKeyword_4_1; }
+		public Keyword getJoinKeyword_3_1() { return cJoinKeyword_3_1; }
 		
 		//'.'
-		public Keyword getFullStopKeyword_5() { return cFullStopKeyword_5; }
+		public Keyword getFullStopKeyword_4() { return cFullStopKeyword_4; }
 	}
 	
-	public class BlockEndElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
-		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.BlockEnd");
-		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
-		private final EnumLiteralDeclaration cENDEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
-		private final Keyword cENDEndKeyword_0_0 = (Keyword)cENDEnumLiteralDeclaration_0.eContents().get(0);
-		private final EnumLiteralDeclaration cENDEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
-		private final Keyword cENDEndKeyword_1_0 = (Keyword)cENDEnumLiteralDeclaration_1.eContents().get(0);
-		private final EnumLiteralDeclaration cLOOPEnumLiteralDeclaration_2 = (EnumLiteralDeclaration)cAlternatives.eContents().get(2);
-		private final Keyword cLOOPLoopKeyword_2_0 = (Keyword)cLOOPEnumLiteralDeclaration_2.eContents().get(0);
-		private final EnumLiteralDeclaration cLOOPEnumLiteralDeclaration_3 = (EnumLiteralDeclaration)cAlternatives.eContents().get(3);
-		private final Keyword cLOOPLoopKeyword_3_0 = (Keyword)cLOOPEnumLiteralDeclaration_3.eContents().get(0);
-		
-		//enum BlockEnd:
-		//    END='End' | END='end' |
-		//    LOOP='Loop' | LOOP='loop';
-		public EnumRule getRule() { return rule; }
-		
-		//END='End' | END='end' |
-		//LOOP='Loop' | LOOP='loop'
-		public Alternatives getAlternatives() { return cAlternatives; }
-		
-		//END='End'
-		public EnumLiteralDeclaration getENDEnumLiteralDeclaration_0() { return cENDEnumLiteralDeclaration_0; }
-		
-		//'End'
-		public Keyword getENDEndKeyword_0_0() { return cENDEndKeyword_0_0; }
-		
-		//END='end'
-		public EnumLiteralDeclaration getENDEnumLiteralDeclaration_1() { return cENDEnumLiteralDeclaration_1; }
-		
-		//'end'
-		public Keyword getENDEndKeyword_1_0() { return cENDEndKeyword_1_0; }
-		
-		//LOOP='Loop'
-		public EnumLiteralDeclaration getLOOPEnumLiteralDeclaration_2() { return cLOOPEnumLiteralDeclaration_2; }
-		
-		//'Loop'
-		public Keyword getLOOPLoopKeyword_2_0() { return cLOOPLoopKeyword_2_0; }
-		
-		//LOOP='loop'
-		public EnumLiteralDeclaration getLOOPEnumLiteralDeclaration_3() { return cLOOPEnumLiteralDeclaration_3; }
-		
-		//'loop'
-		public Keyword getLOOPLoopKeyword_3_0() { return cLOOPLoopKeyword_3_0; }
-	}
 	public class TrackSpeedStopElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.TrackSpeedStop");
 		private final EnumLiteralDeclaration cSTOPEnumLiteralDeclaration = (EnumLiteralDeclaration)rule.eContents().get(1);
@@ -948,46 +1108,30 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.ContactEvent");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
 		private final EnumLiteralDeclaration cREACHEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
-		private final Keyword cREACHReachKeyword_0_0 = (Keyword)cREACHEnumLiteralDeclaration_0.eContents().get(0);
-		private final EnumLiteralDeclaration cREACHEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
-		private final Keyword cREACHReachKeyword_1_0 = (Keyword)cREACHEnumLiteralDeclaration_1.eContents().get(0);
-		private final EnumLiteralDeclaration cPASSEnumLiteralDeclaration_2 = (EnumLiteralDeclaration)cAlternatives.eContents().get(2);
-		private final Keyword cPASSPassKeyword_2_0 = (Keyword)cPASSEnumLiteralDeclaration_2.eContents().get(0);
-		private final EnumLiteralDeclaration cPASSEnumLiteralDeclaration_3 = (EnumLiteralDeclaration)cAlternatives.eContents().get(3);
-		private final Keyword cPASSPassKeyword_3_0 = (Keyword)cPASSEnumLiteralDeclaration_3.eContents().get(0);
+		private final Keyword cREACHReachedKeyword_0_0 = (Keyword)cREACHEnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration cPASSEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword cPASSPassedKeyword_1_0 = (Keyword)cPASSEnumLiteralDeclaration_1.eContents().get(0);
 		
 		//enum ContactEvent:
-		//    REACH='Reach' | REACH='reach' |
-		//    PASS='Pass' | PASS='pass';
+		//    REACH='reached' |
+		//    PASS='passed';
 		public EnumRule getRule() { return rule; }
 		
-		//REACH='Reach' | REACH='reach' |
-		//PASS='Pass' | PASS='pass'
+		//REACH='reached' |
+		//PASS='passed'
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
-		//REACH='Reach'
+		//REACH='reached'
 		public EnumLiteralDeclaration getREACHEnumLiteralDeclaration_0() { return cREACHEnumLiteralDeclaration_0; }
 		
-		//'Reach'
-		public Keyword getREACHReachKeyword_0_0() { return cREACHReachKeyword_0_0; }
+		//'reached'
+		public Keyword getREACHReachedKeyword_0_0() { return cREACHReachedKeyword_0_0; }
 		
-		//REACH='reach'
-		public EnumLiteralDeclaration getREACHEnumLiteralDeclaration_1() { return cREACHEnumLiteralDeclaration_1; }
+		//PASS='passed'
+		public EnumLiteralDeclaration getPASSEnumLiteralDeclaration_1() { return cPASSEnumLiteralDeclaration_1; }
 		
-		//'reach'
-		public Keyword getREACHReachKeyword_1_0() { return cREACHReachKeyword_1_0; }
-		
-		//PASS='Pass'
-		public EnumLiteralDeclaration getPASSEnumLiteralDeclaration_2() { return cPASSEnumLiteralDeclaration_2; }
-		
-		//'Pass'
-		public Keyword getPASSPassKeyword_2_0() { return cPASSPassKeyword_2_0; }
-		
-		//PASS='pass'
-		public EnumLiteralDeclaration getPASSEnumLiteralDeclaration_3() { return cPASSEnumLiteralDeclaration_3; }
-		
-		//'pass'
-		public Keyword getPASSPassKeyword_3_0() { return cPASSPassKeyword_3_0; }
+		//'passed'
+		public Keyword getPASSPassedKeyword_1_0() { return cPASSPassedKeyword_1_0; }
 	}
 	public class ContactPositionElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.ContactPosition");
@@ -1061,6 +1205,52 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		//'close'
 		public Keyword getCLOSECloseKeyword_3_0() { return cCLOSECloseKeyword_3_0; }
 	}
+	public class MuteOPElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
+		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.MuteOP");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final EnumLiteralDeclaration cMUTEEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
+		private final Keyword cMUTEMuteKeyword_0_0 = (Keyword)cMUTEEnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration cMUTEEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword cMUTEMuteKeyword_1_0 = (Keyword)cMUTEEnumLiteralDeclaration_1.eContents().get(0);
+		private final EnumLiteralDeclaration cUNMUTEEnumLiteralDeclaration_2 = (EnumLiteralDeclaration)cAlternatives.eContents().get(2);
+		private final Keyword cUNMUTEUnmuteKeyword_2_0 = (Keyword)cUNMUTEEnumLiteralDeclaration_2.eContents().get(0);
+		private final EnumLiteralDeclaration cUNMUTEEnumLiteralDeclaration_3 = (EnumLiteralDeclaration)cAlternatives.eContents().get(3);
+		private final Keyword cUNMUTEUnmuteKeyword_3_0 = (Keyword)cUNMUTEEnumLiteralDeclaration_3.eContents().get(0);
+		
+		//enum MuteOP:
+		//    MUTE = "mute" | MUTE = "Mute" |
+		//    UNMUTE = "unmute" | UNMUTE = "Unmute"
+		//;
+		public EnumRule getRule() { return rule; }
+		
+		//MUTE = "mute" | MUTE = "Mute" |
+		//UNMUTE = "unmute" | UNMUTE = "Unmute"
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//MUTE = "mute"
+		public EnumLiteralDeclaration getMUTEEnumLiteralDeclaration_0() { return cMUTEEnumLiteralDeclaration_0; }
+		
+		//"mute"
+		public Keyword getMUTEMuteKeyword_0_0() { return cMUTEMuteKeyword_0_0; }
+		
+		//MUTE = "Mute"
+		public EnumLiteralDeclaration getMUTEEnumLiteralDeclaration_1() { return cMUTEEnumLiteralDeclaration_1; }
+		
+		//"Mute"
+		public Keyword getMUTEMuteKeyword_1_0() { return cMUTEMuteKeyword_1_0; }
+		
+		//UNMUTE = "unmute"
+		public EnumLiteralDeclaration getUNMUTEEnumLiteralDeclaration_2() { return cUNMUTEEnumLiteralDeclaration_2; }
+		
+		//"unmute"
+		public Keyword getUNMUTEUnmuteKeyword_2_0() { return cUNMUTEUnmuteKeyword_2_0; }
+		
+		//UNMUTE = "Unmute"
+		public EnumLiteralDeclaration getUNMUTEEnumLiteralDeclaration_3() { return cUNMUTEEnumLiteralDeclaration_3; }
+		
+		//"Unmute"
+		public Keyword getUNMUTEUnmuteKeyword_3_0() { return cUNMUTEUnmuteKeyword_3_0; }
+	}
 	public class LightModeElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.LightMode");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
@@ -1132,6 +1322,43 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		
 		//"continue"
 		public Keyword getCONTINUEContinueKeyword_3_0() { return cCONTINUEContinueKeyword_3_0; }
+	}
+	public class RailLineElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
+		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.RailLine");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final EnumLiteralDeclaration cKHEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
+		private final Keyword cKHKHKeyword_0_0 = (Keyword)cKHEnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration cOCEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword cOCOCKeyword_1_0 = (Keyword)cOCEnumLiteralDeclaration_1.eContents().get(0);
+		private final EnumLiteralDeclaration cICEnumLiteralDeclaration_2 = (EnumLiteralDeclaration)cAlternatives.eContents().get(2);
+		private final Keyword cICICKeyword_2_0 = (Keyword)cICEnumLiteralDeclaration_2.eContents().get(0);
+		
+		//enum RailLine:
+		//    KH |
+		//    OC |
+		//    IC
+		//;
+		public EnumRule getRule() { return rule; }
+		
+		//KH |
+		//OC |
+		//IC
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//KH
+		public EnumLiteralDeclaration getKHEnumLiteralDeclaration_0() { return cKHEnumLiteralDeclaration_0; }
+		
+		public Keyword getKHKHKeyword_0_0() { return cKHKHKeyword_0_0; }
+		
+		//OC
+		public EnumLiteralDeclaration getOCEnumLiteralDeclaration_1() { return cOCEnumLiteralDeclaration_1; }
+		
+		public Keyword getOCOCKeyword_1_0() { return cOCOCKeyword_1_0; }
+		
+		//IC
+		public EnumLiteralDeclaration getICEnumLiteralDeclaration_2() { return cICEnumLiteralDeclaration_2; }
+		
+		public Keyword getICICKeyword_2_0() { return cICICKeyword_2_0; }
 	}
 	public class RailSegmentElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.RailSegment");
@@ -1577,9 +1804,10 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	
 	private final RailProgramElements pRailProgram;
 	private final BlockElements pBlock;
-	private final BlockEndElements eBlockEnd;
+	private final BlockEndElements pBlockEnd;
 	private final StatementElements pStatement;
 	private final SetStatementElements pSetStatement;
+	private final LineStatementElements pLineStatement;
 	private final TrackStatementElements pTrackStatement;
 	private final TrackSpeedStopElements eTrackSpeedStop;
 	private final TrackSpeedDriveElements eTrackSpeedDrive;
@@ -1594,11 +1822,16 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	private final CrossingStatementElements pCrossingStatement;
 	private final CrossingModeElements eCrossingMode;
 	private final LightStatementElements pLightStatement;
+	private final MuteOPElements eMuteOP;
+	private final BellStatementElements pBellStatement;
 	private final LightModeElements eLightMode;
 	private final ConditionalEndElements eConditionalEnd;
 	private final ConditionalStatementElements pConditionalStatement;
+	private final ContactConditionalLineElements pContactConditionalLine;
+	private final TimeConditionalLineElements pTimeConditionalLine;
 	private final ConditionalLineElements pConditionalLine;
 	private final ParallelStatementElements pParallelStatement;
+	private final RailLineElements eRailLine;
 	private final RailSegmentElements eRailSegment;
 	
 	private final Grammar grammar;
@@ -1612,9 +1845,10 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		this.gaTerminals = gaTerminals;
 		this.pRailProgram = new RailProgramElements();
 		this.pBlock = new BlockElements();
-		this.eBlockEnd = new BlockEndElements();
+		this.pBlockEnd = new BlockEndElements();
 		this.pStatement = new StatementElements();
 		this.pSetStatement = new SetStatementElements();
+		this.pLineStatement = new LineStatementElements();
 		this.pTrackStatement = new TrackStatementElements();
 		this.eTrackSpeedStop = new TrackSpeedStopElements();
 		this.eTrackSpeedDrive = new TrackSpeedDriveElements();
@@ -1629,11 +1863,16 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		this.pCrossingStatement = new CrossingStatementElements();
 		this.eCrossingMode = new CrossingModeElements();
 		this.pLightStatement = new LightStatementElements();
+		this.eMuteOP = new MuteOPElements();
+		this.pBellStatement = new BellStatementElements();
 		this.eLightMode = new LightModeElements();
 		this.eConditionalEnd = new ConditionalEndElements();
 		this.pConditionalStatement = new ConditionalStatementElements();
+		this.pContactConditionalLine = new ContactConditionalLineElements();
+		this.pTimeConditionalLine = new TimeConditionalLineElements();
 		this.pConditionalLine = new ConditionalLineElements();
 		this.pParallelStatement = new ParallelStatementElements();
+		this.eRailLine = new RailLineElements();
 		this.eRailSegment = new RailSegmentElements();
 	}
 	
@@ -1677,7 +1916,7 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	//Block:
 	//    ('Start' | 'start') ':'
 	//    (statements+=Statement)+
-	//    end=BlockEnd '.';
+	//    BlockEnd '.';
 	public BlockElements getBlockAccess() {
 		return pBlock;
 	}
@@ -1686,14 +1925,13 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getBlockAccess().getRule();
 	}
 	
-	//enum BlockEnd:
-	//    END='End' | END='end' |
-	//    LOOP='Loop' | LOOP='loop';
+	//BlockEnd:
+	//    'End' | 'end';
 	public BlockEndElements getBlockEndAccess() {
-		return eBlockEnd;
+		return pBlockEnd;
 	}
 	
-	public EnumRule getBlockEndRule() {
+	public ParserRule getBlockEndRule() {
 		return getBlockEndAccess().getRule();
 	}
 	
@@ -1708,13 +1946,27 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//SetStatement:
-	//    TrackStatement | PointStatement;
+	//    TrackStatement | PointStatement | LineStatement | BellStatement;
 	public SetStatementElements getSetStatementAccess() {
 		return pSetStatement;
 	}
 	
 	public ParserRule getSetStatementRule() {
 		return getSetStatementAccess().getRule();
+	}
+	
+	//LineStatement:
+	//    ("Set" | "set") "line"
+	//    (railLines+=RailLine)
+	//    ((',' | 'and') railLines+=RailLine)*
+	//    'to' (speed=TrackSpeedStop | speed=TrackSpeedDrive (reverse?='reverse')?) '.'
+	//;
+	public LineStatementElements getLineStatementAccess() {
+		return pLineStatement;
+	}
+	
+	public ParserRule getLineStatementRule() {
+		return getLineStatementAccess().getRule();
 	}
 	
 	//TrackStatement:
@@ -1784,7 +2036,7 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//TimeWaitStatement:
-	//    ('Wait' | 'wait') 'for'?
+	//    ('Wait' | 'wait') "for"?
 	//    time=INT
 	//    ('seconds' | 'second') '.';
 	public TimeWaitStatementElements getTimeWaitStatementAccess() {
@@ -1796,10 +2048,12 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//ContactWaitStatement:
-	//    event=ContactEvent
+	//    ("Wait" | "wait") "until"
 	//    contact=ContactPosition
 	//    'contact' 'of'?
-	//    segment=RailSegment '.';
+	//    segment=RailSegment "is"
+	//    event=ContactEvent
+	//    '.';
 	public ContactWaitStatementElements getContactWaitStatementAccess() {
 		return pContactWaitStatement;
 	}
@@ -1809,8 +2063,8 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//enum ContactEvent:
-	//    REACH='Reach' | REACH='reach' |
-	//    PASS='Pass' | PASS='pass';
+	//    REACH='reached' |
+	//    PASS='passed';
 	public ContactEventElements getContactEventAccess() {
 		return eContactEvent;
 	}
@@ -1874,6 +2128,29 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getLightStatementAccess().getRule();
 	}
 	
+	//enum MuteOP:
+	//    MUTE = "mute" | MUTE = "Mute" |
+	//    UNMUTE = "unmute" | UNMUTE = "Unmute"
+	//;
+	public MuteOPElements getMuteOPAccess() {
+		return eMuteOP;
+	}
+	
+	public EnumRule getMuteOPRule() {
+		return getMuteOPAccess().getRule();
+	}
+	
+	//BellStatement:
+	//    muter=MuteOP "bell" "."
+	//;
+	public BellStatementElements getBellStatementAccess() {
+		return pBellStatement;
+	}
+	
+	public ParserRule getBellStatementRule() {
+		return getBellStatementAccess().getRule();
+	}
+	
 	//enum LightMode:
 	//    ON='on' | OFF='off';
 	public LightModeElements getLightModeAccess() {
@@ -1896,10 +2173,9 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//ConditionalStatement:
-	//    ('Branch' | 'branch' | ('wait' | 'Wait') 'any') ':'
-	//    lines+=ConditionalLine
+	//    ('Wait' | 'wait') ':'
 	//    (lines+=ConditionalLine)+
-	//    ('End' | 'end') '.';
+	//    BlockEnd '.';
 	public ConditionalStatementElements getConditionalStatementAccess() {
 		return pConditionalStatement;
 	}
@@ -1908,11 +2184,37 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		return getConditionalStatementAccess().getRule();
 	}
 	
-	//ConditionalLine:
-	//    ('If' | 'if')
+	//ContactConditionalLine:
+	//    ("Until" | "until")
 	//    contact=ContactPosition
-	//    'contact' 'of'? segment=RailSegment
-	//    'is' 'reached' 'first' ','? 'do'
+	//    'contact' 'of'?
+	//    segment=RailSegment "is"
+	//    event=ContactEvent
+	//    ":"
+	//;
+	public ContactConditionalLineElements getContactConditionalLineAccess() {
+		return pContactConditionalLine;
+	}
+	
+	public ParserRule getContactConditionalLineRule() {
+		return getContactConditionalLineAccess().getRule();
+	}
+	
+	//TimeConditionalLine:
+	//    "for"?
+	//    time=INT
+	//    ('seconds' | 'second') ':'
+	//;
+	public TimeConditionalLineElements getTimeConditionalLineAccess() {
+		return pTimeConditionalLine;
+	}
+	
+	public ParserRule getTimeConditionalLineRule() {
+		return getTimeConditionalLineAccess().getRule();
+	}
+	
+	//ConditionalLine:
+	//    condition=(ContactConditionalLine | TimeConditionalLine)
 	//    (statements+=Statement)+
 	//    end=ConditionalEnd '.';
 	public ConditionalLineElements getConditionalLineAccess() {
@@ -1925,7 +2227,6 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	
 	//ParallelStatement:
 	//    ('Parallel' | 'parallel') ':'
-	//    blocks+=Block
 	//    (blocks+=Block)+
 	//    ('Join' | 'join') '.';
 	public ParallelStatementElements getParallelStatementAccess() {
@@ -1934,6 +2235,19 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	
 	public ParserRule getParallelStatementRule() {
 		return getParallelStatementAccess().getRule();
+	}
+	
+	//enum RailLine:
+	//    KH |
+	//    OC |
+	//    IC
+	//;
+	public RailLineElements getRailLineAccess() {
+		return eRailLine;
+	}
+	
+	public EnumRule getRailLineRule() {
+		return getRailLineAccess().getRule();
 	}
 	
 	//enum RailSegment:

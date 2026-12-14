@@ -5,9 +5,7 @@ package de.cau.cs.kieler.railsl.railSL.impl;
 
 import de.cau.cs.kieler.railsl.railSL.ConditionalEnd;
 import de.cau.cs.kieler.railsl.railSL.ConditionalLine;
-import de.cau.cs.kieler.railsl.railSL.ContactPosition;
 import de.cau.cs.kieler.railsl.railSL.RailSLPackage;
-import de.cau.cs.kieler.railsl.railSL.RailSegment;
 import de.cau.cs.kieler.railsl.railSL.Statement;
 
 import java.util.Collection;
@@ -18,6 +16,7 @@ import org.eclipse.emf.common.notify.NotificationChain;
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
@@ -34,8 +33,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getContact <em>Contact</em>}</li>
- *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getSegment <em>Segment</em>}</li>
+ *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getCondition <em>Condition</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getStatements <em>Statements</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getEnd <em>End</em>}</li>
  * </ul>
@@ -45,44 +43,14 @@ import org.eclipse.emf.ecore.util.InternalEList;
 public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements ConditionalLine
 {
   /**
-   * The default value of the '{@link #getContact() <em>Contact</em>}' attribute.
+   * The cached value of the '{@link #getCondition() <em>Condition</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getContact()
+   * @see #getCondition()
    * @generated
    * @ordered
    */
-  protected static final ContactPosition CONTACT_EDEFAULT = ContactPosition.FIRST;
-
-  /**
-   * The cached value of the '{@link #getContact() <em>Contact</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getContact()
-   * @generated
-   * @ordered
-   */
-  protected ContactPosition contact = CONTACT_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #getSegment() <em>Segment</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getSegment()
-   * @generated
-   * @ordered
-   */
-  protected static final RailSegment SEGMENT_EDEFAULT = RailSegment.KH_ST_0;
-
-  /**
-   * The cached value of the '{@link #getSegment() <em>Segment</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getSegment()
-   * @generated
-   * @ordered
-   */
-  protected RailSegment segment = SEGMENT_EDEFAULT;
+  protected EObject condition;
 
   /**
    * The cached value of the '{@link #getStatements() <em>Statements</em>}' containment reference list.
@@ -141,9 +109,9 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
    * @generated
    */
   @Override
-  public ContactPosition getContact()
+  public EObject getCondition()
   {
-    return contact;
+    return condition;
   }
 
   /**
@@ -151,13 +119,16 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
    * <!-- end-user-doc -->
    * @generated
    */
-  @Override
-  public void setContact(ContactPosition newContact)
+  public NotificationChain basicSetCondition(EObject newCondition, NotificationChain msgs)
   {
-    ContactPosition oldContact = contact;
-    contact = newContact == null ? CONTACT_EDEFAULT : newContact;
+    EObject oldCondition = condition;
+    condition = newCondition;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__CONTACT, oldContact, contact));
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__CONDITION, oldCondition, newCondition);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
   }
 
   /**
@@ -166,23 +137,20 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
    * @generated
    */
   @Override
-  public RailSegment getSegment()
+  public void setCondition(EObject newCondition)
   {
-    return segment;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setSegment(RailSegment newSegment)
-  {
-    RailSegment oldSegment = segment;
-    segment = newSegment == null ? SEGMENT_EDEFAULT : newSegment;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__SEGMENT, oldSegment, segment));
+    if (newCondition != condition)
+    {
+      NotificationChain msgs = null;
+      if (condition != null)
+        msgs = ((InternalEObject)condition).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - RailSLPackage.CONDITIONAL_LINE__CONDITION, null, msgs);
+      if (newCondition != null)
+        msgs = ((InternalEObject)newCondition).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - RailSLPackage.CONDITIONAL_LINE__CONDITION, null, msgs);
+      msgs = basicSetCondition(newCondition, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__CONDITION, newCondition, newCondition));
   }
 
   /**
@@ -235,6 +203,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
+      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
+        return basicSetCondition(null, msgs);
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         return ((InternalEList<?>)getStatements()).basicRemove(otherEnd, msgs);
     }
@@ -251,10 +221,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__CONTACT:
-        return getContact();
-      case RailSLPackage.CONDITIONAL_LINE__SEGMENT:
-        return getSegment();
+      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
+        return getCondition();
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         return getStatements();
       case RailSLPackage.CONDITIONAL_LINE__END:
@@ -274,11 +242,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__CONTACT:
-        setContact((ContactPosition)newValue);
-        return;
-      case RailSLPackage.CONDITIONAL_LINE__SEGMENT:
-        setSegment((RailSegment)newValue);
+      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
+        setCondition((EObject)newValue);
         return;
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         getStatements().clear();
@@ -301,11 +266,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__CONTACT:
-        setContact(CONTACT_EDEFAULT);
-        return;
-      case RailSLPackage.CONDITIONAL_LINE__SEGMENT:
-        setSegment(SEGMENT_EDEFAULT);
+      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
+        setCondition((EObject)null);
         return;
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         getStatements().clear();
@@ -327,10 +289,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__CONTACT:
-        return contact != CONTACT_EDEFAULT;
-      case RailSLPackage.CONDITIONAL_LINE__SEGMENT:
-        return segment != SEGMENT_EDEFAULT;
+      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
+        return condition != null;
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         return statements != null && !statements.isEmpty();
       case RailSLPackage.CONDITIONAL_LINE__END:
@@ -350,11 +310,7 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (contact: ");
-    result.append(contact);
-    result.append(", segment: ");
-    result.append(segment);
-    result.append(", end: ");
+    result.append(" (end: ");
     result.append(end);
     result.append(')');
     return result.toString();

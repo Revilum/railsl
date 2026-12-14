@@ -103,6 +103,15 @@ public class RailSLSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case RailSLPackage.LINE_STATEMENT:
+      {
+        LineStatement lineStatement = (LineStatement)theEObject;
+        T result = caseLineStatement(lineStatement);
+        if (result == null) result = caseSetStatement(lineStatement);
+        if (result == null) result = caseStatement(lineStatement);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case RailSLPackage.TRACK_STATEMENT:
       {
         TrackStatement trackStatement = (TrackStatement)theEObject;
@@ -173,11 +182,34 @@ public class RailSLSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case RailSLPackage.BELL_STATEMENT:
+      {
+        BellStatement bellStatement = (BellStatement)theEObject;
+        T result = caseBellStatement(bellStatement);
+        if (result == null) result = caseSetStatement(bellStatement);
+        if (result == null) result = caseStatement(bellStatement);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case RailSLPackage.CONDITIONAL_STATEMENT:
       {
         ConditionalStatement conditionalStatement = (ConditionalStatement)theEObject;
         T result = caseConditionalStatement(conditionalStatement);
         if (result == null) result = caseStatement(conditionalStatement);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case RailSLPackage.CONTACT_CONDITIONAL_LINE:
+      {
+        ContactConditionalLine contactConditionalLine = (ContactConditionalLine)theEObject;
+        T result = caseContactConditionalLine(contactConditionalLine);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case RailSLPackage.TIME_CONDITIONAL_LINE:
+      {
+        TimeConditionalLine timeConditionalLine = (TimeConditionalLine)theEObject;
+        T result = caseTimeConditionalLine(timeConditionalLine);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -260,6 +292,22 @@ public class RailSLSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseSetStatement(SetStatement object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Line Statement</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Line Statement</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseLineStatement(LineStatement object)
   {
     return null;
   }
@@ -393,6 +441,22 @@ public class RailSLSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Bell Statement</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Bell Statement</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseBellStatement(BellStatement object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>Conditional Statement</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -404,6 +468,38 @@ public class RailSLSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseConditionalStatement(ConditionalStatement object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Contact Conditional Line</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Contact Conditional Line</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseContactConditionalLine(ContactConditionalLine object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Time Conditional Line</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Time Conditional Line</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseTimeConditionalLine(TimeConditionalLine object)
   {
     return null;
   }

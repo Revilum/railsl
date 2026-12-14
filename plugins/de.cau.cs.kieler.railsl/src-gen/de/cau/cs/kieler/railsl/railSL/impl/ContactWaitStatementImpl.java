@@ -23,35 +23,15 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ContactWaitStatementImpl#getEvent <em>Event</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ContactWaitStatementImpl#getContact <em>Contact</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ContactWaitStatementImpl#getSegment <em>Segment</em>}</li>
+ *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ContactWaitStatementImpl#getEvent <em>Event</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class ContactWaitStatementImpl extends WaitStatementImpl implements ContactWaitStatement
 {
-  /**
-   * The default value of the '{@link #getEvent() <em>Event</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getEvent()
-   * @generated
-   * @ordered
-   */
-  protected static final ContactEvent EVENT_EDEFAULT = ContactEvent.REACH;
-
-  /**
-   * The cached value of the '{@link #getEvent() <em>Event</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getEvent()
-   * @generated
-   * @ordered
-   */
-  protected ContactEvent event = EVENT_EDEFAULT;
-
   /**
    * The default value of the '{@link #getContact() <em>Contact</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -93,6 +73,26 @@ public class ContactWaitStatementImpl extends WaitStatementImpl implements Conta
   protected RailSegment segment = SEGMENT_EDEFAULT;
 
   /**
+   * The default value of the '{@link #getEvent() <em>Event</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getEvent()
+   * @generated
+   * @ordered
+   */
+  protected static final ContactEvent EVENT_EDEFAULT = ContactEvent.REACH;
+
+  /**
+   * The cached value of the '{@link #getEvent() <em>Event</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getEvent()
+   * @generated
+   * @ordered
+   */
+  protected ContactEvent event = EVENT_EDEFAULT;
+
+  /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
@@ -111,31 +111,6 @@ public class ContactWaitStatementImpl extends WaitStatementImpl implements Conta
   protected EClass eStaticClass()
   {
     return RailSLPackage.Literals.CONTACT_WAIT_STATEMENT;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ContactEvent getEvent()
-  {
-    return event;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setEvent(ContactEvent newEvent)
-  {
-    ContactEvent oldEvent = event;
-    event = newEvent == null ? EVENT_EDEFAULT : newEvent;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT, oldEvent, event));
   }
 
   /**
@@ -194,16 +169,41 @@ public class ContactWaitStatementImpl extends WaitStatementImpl implements Conta
    * @generated
    */
   @Override
+  public ContactEvent getEvent()
+  {
+    return event;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setEvent(ContactEvent newEvent)
+  {
+    ContactEvent oldEvent = event;
+    event = newEvent == null ? EVENT_EDEFAULT : newEvent;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT, oldEvent, event));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public Object eGet(int featureID, boolean resolve, boolean coreType)
   {
     switch (featureID)
     {
-      case RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT:
-        return getEvent();
       case RailSLPackage.CONTACT_WAIT_STATEMENT__CONTACT:
         return getContact();
       case RailSLPackage.CONTACT_WAIT_STATEMENT__SEGMENT:
         return getSegment();
+      case RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT:
+        return getEvent();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -218,14 +218,14 @@ public class ContactWaitStatementImpl extends WaitStatementImpl implements Conta
   {
     switch (featureID)
     {
-      case RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT:
-        setEvent((ContactEvent)newValue);
-        return;
       case RailSLPackage.CONTACT_WAIT_STATEMENT__CONTACT:
         setContact((ContactPosition)newValue);
         return;
       case RailSLPackage.CONTACT_WAIT_STATEMENT__SEGMENT:
         setSegment((RailSegment)newValue);
+        return;
+      case RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT:
+        setEvent((ContactEvent)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -241,14 +241,14 @@ public class ContactWaitStatementImpl extends WaitStatementImpl implements Conta
   {
     switch (featureID)
     {
-      case RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT:
-        setEvent(EVENT_EDEFAULT);
-        return;
       case RailSLPackage.CONTACT_WAIT_STATEMENT__CONTACT:
         setContact(CONTACT_EDEFAULT);
         return;
       case RailSLPackage.CONTACT_WAIT_STATEMENT__SEGMENT:
         setSegment(SEGMENT_EDEFAULT);
+        return;
+      case RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT:
+        setEvent(EVENT_EDEFAULT);
         return;
     }
     super.eUnset(featureID);
@@ -264,12 +264,12 @@ public class ContactWaitStatementImpl extends WaitStatementImpl implements Conta
   {
     switch (featureID)
     {
-      case RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT:
-        return event != EVENT_EDEFAULT;
       case RailSLPackage.CONTACT_WAIT_STATEMENT__CONTACT:
         return contact != CONTACT_EDEFAULT;
       case RailSLPackage.CONTACT_WAIT_STATEMENT__SEGMENT:
         return segment != SEGMENT_EDEFAULT;
+      case RailSLPackage.CONTACT_WAIT_STATEMENT__EVENT:
+        return event != EVENT_EDEFAULT;
     }
     return super.eIsSet(featureID);
   }
@@ -285,12 +285,12 @@ public class ContactWaitStatementImpl extends WaitStatementImpl implements Conta
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (event: ");
-    result.append(event);
-    result.append(", contact: ");
+    result.append(" (contact: ");
     result.append(contact);
     result.append(", segment: ");
     result.append(segment);
+    result.append(", event: ");
+    result.append(event);
     result.append(')');
     return result.toString();
   }

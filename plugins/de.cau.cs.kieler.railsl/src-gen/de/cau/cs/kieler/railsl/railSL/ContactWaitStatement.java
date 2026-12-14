@@ -13,9 +13,9 @@ package de.cau.cs.kieler.railsl.railSL;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getEvent <em>Event</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getContact <em>Contact</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getSegment <em>Segment</em>}</li>
+ *   <li>{@link de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getEvent <em>Event</em>}</li>
  * </ul>
  *
  * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getContactWaitStatement()
@@ -24,31 +24,6 @@ package de.cau.cs.kieler.railsl.railSL;
  */
 public interface ContactWaitStatement extends WaitStatement
 {
-  /**
-   * Returns the value of the '<em><b>Event</b></em>' attribute.
-   * The literals are from the enumeration {@link de.cau.cs.kieler.railsl.railSL.ContactEvent}.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Event</em>' attribute.
-   * @see de.cau.cs.kieler.railsl.railSL.ContactEvent
-   * @see #setEvent(ContactEvent)
-   * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getContactWaitStatement_Event()
-   * @model
-   * @generated
-   */
-  ContactEvent getEvent();
-
-  /**
-   * Sets the value of the '{@link de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getEvent <em>Event</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Event</em>' attribute.
-   * @see de.cau.cs.kieler.railsl.railSL.ContactEvent
-   * @see #getEvent()
-   * @generated
-   */
-  void setEvent(ContactEvent value);
-
   /**
    * Returns the value of the '<em><b>Contact</b></em>' attribute.
    * The literals are from the enumeration {@link de.cau.cs.kieler.railsl.railSL.ContactPosition}.
@@ -98,5 +73,30 @@ public interface ContactWaitStatement extends WaitStatement
    * @generated
    */
   void setSegment(RailSegment value);
+
+  /**
+   * Returns the value of the '<em><b>Event</b></em>' attribute.
+   * The literals are from the enumeration {@link de.cau.cs.kieler.railsl.railSL.ContactEvent}.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Event</em>' attribute.
+   * @see de.cau.cs.kieler.railsl.railSL.ContactEvent
+   * @see #setEvent(ContactEvent)
+   * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getContactWaitStatement_Event()
+   * @model
+   * @generated
+   */
+  ContactEvent getEvent();
+
+  /**
+   * Sets the value of the '{@link de.cau.cs.kieler.railsl.railSL.ContactWaitStatement#getEvent <em>Event</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Event</em>' attribute.
+   * @see de.cau.cs.kieler.railsl.railSL.ContactEvent
+   * @see #getEvent()
+   * @generated
+   */
+  void setEvent(ContactEvent value);
 
 } // ContactWaitStatement

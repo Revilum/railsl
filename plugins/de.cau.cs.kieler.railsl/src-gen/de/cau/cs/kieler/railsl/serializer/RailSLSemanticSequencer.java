@@ -4,16 +4,20 @@
 package de.cau.cs.kieler.railsl.serializer;
 
 import com.google.inject.Inject;
+import de.cau.cs.kieler.railsl.railSL.BellStatement;
 import de.cau.cs.kieler.railsl.railSL.Block;
 import de.cau.cs.kieler.railsl.railSL.ConditionalLine;
 import de.cau.cs.kieler.railsl.railSL.ConditionalStatement;
+import de.cau.cs.kieler.railsl.railSL.ContactConditionalLine;
 import de.cau.cs.kieler.railsl.railSL.ContactWaitStatement;
 import de.cau.cs.kieler.railsl.railSL.CrossingStatement;
 import de.cau.cs.kieler.railsl.railSL.LightStatement;
+import de.cau.cs.kieler.railsl.railSL.LineStatement;
 import de.cau.cs.kieler.railsl.railSL.ParallelStatement;
 import de.cau.cs.kieler.railsl.railSL.PointStatement;
 import de.cau.cs.kieler.railsl.railSL.RailProgram;
 import de.cau.cs.kieler.railsl.railSL.RailSLPackage;
+import de.cau.cs.kieler.railsl.railSL.TimeConditionalLine;
 import de.cau.cs.kieler.railsl.railSL.TimeWaitStatement;
 import de.cau.cs.kieler.railsl.railSL.TrackStatement;
 import de.cau.cs.kieler.railsl.services.RailSLGrammarAccess;
@@ -42,6 +46,9 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 		Set<Parameter> parameters = context.getEnabledBooleanParameters();
 		if (epackage == RailSLPackage.eINSTANCE)
 			switch (semanticObject.eClass().getClassifierID()) {
+			case RailSLPackage.BELL_STATEMENT:
+				sequence_BellStatement(context, (BellStatement) semanticObject); 
+				return; 
 			case RailSLPackage.BLOCK:
 				sequence_Block(context, (Block) semanticObject); 
 				return; 
@@ -50,6 +57,9 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 				return; 
 			case RailSLPackage.CONDITIONAL_STATEMENT:
 				sequence_ConditionalStatement(context, (ConditionalStatement) semanticObject); 
+				return; 
+			case RailSLPackage.CONTACT_CONDITIONAL_LINE:
+				sequence_ContactConditionalLine(context, (ContactConditionalLine) semanticObject); 
 				return; 
 			case RailSLPackage.CONTACT_WAIT_STATEMENT:
 				sequence_ContactWaitStatement(context, (ContactWaitStatement) semanticObject); 
@@ -60,6 +70,9 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 			case RailSLPackage.LIGHT_STATEMENT:
 				sequence_LightStatement(context, (LightStatement) semanticObject); 
 				return; 
+			case RailSLPackage.LINE_STATEMENT:
+				sequence_LineStatement(context, (LineStatement) semanticObject); 
+				return; 
 			case RailSLPackage.PARALLEL_STATEMENT:
 				sequence_ParallelStatement(context, (ParallelStatement) semanticObject); 
 				return; 
@@ -68,6 +81,9 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 				return; 
 			case RailSLPackage.RAIL_PROGRAM:
 				sequence_RailProgram(context, (RailProgram) semanticObject); 
+				return; 
+			case RailSLPackage.TIME_CONDITIONAL_LINE:
+				sequence_TimeConditionalLine(context, (TimeConditionalLine) semanticObject); 
 				return; 
 			case RailSLPackage.TIME_WAIT_STATEMENT:
 				sequence_TimeWaitStatement(context, (TimeWaitStatement) semanticObject); 
@@ -83,11 +99,33 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Statement returns BellStatement
+	 *     SetStatement returns BellStatement
+	 *     BellStatement returns BellStatement
+	 *
+	 * Constraint:
+	 *     muter=MuteOP
+	 * </pre>
+	 */
+	protected void sequence_BellStatement(ISerializationContext context, BellStatement semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.BELL_STATEMENT__MUTER) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.BELL_STATEMENT__MUTER));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getBellStatementAccess().getMuterMuteOPEnumRuleCall_0_0(), semanticObject.getMuter());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     Block returns Block
 	 *     Statement returns Block
 	 *
 	 * Constraint:
-	 *     (statements+=Statement+ end=BlockEnd)
+	 *     statements+=Statement+
 	 * </pre>
 	 */
 	protected void sequence_Block(ISerializationContext context, Block semanticObject) {
@@ -101,7 +139,7 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     ConditionalLine returns ConditionalLine
 	 *
 	 * Constraint:
-	 *     (contact=ContactPosition segment=RailSegment statements+=Statement+ end=ConditionalEnd)
+	 *     ((condition=ContactConditionalLine | condition=TimeConditionalLine) statements+=Statement+ end=ConditionalEnd)
 	 * </pre>
 	 */
 	protected void sequence_ConditionalLine(ISerializationContext context, ConditionalLine semanticObject) {
@@ -116,11 +154,37 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     ConditionalStatement returns ConditionalStatement
 	 *
 	 * Constraint:
-	 *     (lines+=ConditionalLine lines+=ConditionalLine+)
+	 *     lines+=ConditionalLine+
 	 * </pre>
 	 */
 	protected void sequence_ConditionalStatement(ISerializationContext context, ConditionalStatement semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     ContactConditionalLine returns ContactConditionalLine
+	 *
+	 * Constraint:
+	 *     (contact=ContactPosition segment=RailSegment event=ContactEvent)
+	 * </pre>
+	 */
+	protected void sequence_ContactConditionalLine(ISerializationContext context, ContactConditionalLine semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONTACT_CONDITIONAL_LINE__CONTACT) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONTACT_CONDITIONAL_LINE__CONTACT));
+			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONTACT_CONDITIONAL_LINE__SEGMENT) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONTACT_CONDITIONAL_LINE__SEGMENT));
+			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONTACT_CONDITIONAL_LINE__EVENT) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONTACT_CONDITIONAL_LINE__EVENT));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getContactConditionalLineAccess().getContactContactPositionEnumRuleCall_1_0(), semanticObject.getContact());
+		feeder.accept(grammarAccess.getContactConditionalLineAccess().getSegmentRailSegmentEnumRuleCall_4_0(), semanticObject.getSegment());
+		feeder.accept(grammarAccess.getContactConditionalLineAccess().getEventContactEventEnumRuleCall_6_0(), semanticObject.getEvent());
+		feeder.finish();
 	}
 	
 	
@@ -132,22 +196,22 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     ContactWaitStatement returns ContactWaitStatement
 	 *
 	 * Constraint:
-	 *     (event=ContactEvent contact=ContactPosition segment=RailSegment)
+	 *     (contact=ContactPosition segment=RailSegment event=ContactEvent)
 	 * </pre>
 	 */
 	protected void sequence_ContactWaitStatement(ISerializationContext context, ContactWaitStatement semanticObject) {
 		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONTACT_WAIT_STATEMENT__EVENT) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONTACT_WAIT_STATEMENT__EVENT));
 			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONTACT_WAIT_STATEMENT__CONTACT) == ValueTransient.YES)
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONTACT_WAIT_STATEMENT__CONTACT));
 			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONTACT_WAIT_STATEMENT__SEGMENT) == ValueTransient.YES)
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONTACT_WAIT_STATEMENT__SEGMENT));
+			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.CONTACT_WAIT_STATEMENT__EVENT) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.CONTACT_WAIT_STATEMENT__EVENT));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getContactWaitStatementAccess().getEventContactEventEnumRuleCall_0_0(), semanticObject.getEvent());
-		feeder.accept(grammarAccess.getContactWaitStatementAccess().getContactContactPositionEnumRuleCall_1_0(), semanticObject.getContact());
-		feeder.accept(grammarAccess.getContactWaitStatementAccess().getSegmentRailSegmentEnumRuleCall_4_0(), semanticObject.getSegment());
+		feeder.accept(grammarAccess.getContactWaitStatementAccess().getContactContactPositionEnumRuleCall_2_0(), semanticObject.getContact());
+		feeder.accept(grammarAccess.getContactWaitStatementAccess().getSegmentRailSegmentEnumRuleCall_5_0(), semanticObject.getSegment());
+		feeder.accept(grammarAccess.getContactWaitStatementAccess().getEventContactEventEnumRuleCall_7_0(), semanticObject.getEvent());
 		feeder.finish();
 	}
 	
@@ -193,11 +257,27 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Statement returns LineStatement
+	 *     SetStatement returns LineStatement
+	 *     LineStatement returns LineStatement
+	 *
+	 * Constraint:
+	 *     (railLines+=RailLine railLines+=RailLine* (speed=TrackSpeedStop | (speed=TrackSpeedDrive reverse?='reverse'?)))
+	 * </pre>
+	 */
+	protected void sequence_LineStatement(ISerializationContext context, LineStatement semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     Statement returns ParallelStatement
 	 *     ParallelStatement returns ParallelStatement
 	 *
 	 * Constraint:
-	 *     (blocks+=Block blocks+=Block+)
+	 *     blocks+=Block+
 	 * </pre>
 	 */
 	protected void sequence_ParallelStatement(ISerializationContext context, ParallelStatement semanticObject) {
@@ -237,6 +317,26 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
 		feeder.accept(grammarAccess.getRailProgramAccess().getBlockBlockParserRuleCall_0(), semanticObject.getBlock());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     TimeConditionalLine returns TimeConditionalLine
+	 *
+	 * Constraint:
+	 *     time=INT
+	 * </pre>
+	 */
+	protected void sequence_TimeConditionalLine(ISerializationContext context, TimeConditionalLine semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, RailSLPackage.Literals.TIME_CONDITIONAL_LINE__TIME) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, RailSLPackage.Literals.TIME_CONDITIONAL_LINE__TIME));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getTimeConditionalLineAccess().getTimeINTTerminalRuleCall_1_0(), semanticObject.getTime());
 		feeder.finish();
 	}
 	

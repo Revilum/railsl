@@ -8,17 +8,23 @@ RailProgram:
 Block:
     ('Start' | 'start') ':'
     (statements+=Statement)+
-    end=BlockEnd '.';
+    BlockEnd '.';
 
-enum BlockEnd:
-    END='End' | END='end' |
-    LOOP='Loop' | LOOP='loop';
+BlockEnd:
+    'End' | 'end';
 
 Statement:
     SetStatement | WaitStatement | OpStatement | ConditionalStatement | ParallelStatement | Block;
 
 SetStatement:
-    TrackStatement | PointStatement;
+    TrackStatement | PointStatement | LineStatement | BellStatement;
+
+LineStatement:
+    ("Set" | "set") "line"
+    (railLines+=RailLine)
+    ((',' | 'and') railLines+=RailLine)*
+    'to' (speed=TrackSpeedStop | speed=TrackSpeedDrive (reverse?='reverse')?) '.'
+;
 
 TrackStatement:
     ('Set' | 'set') 'track'
@@ -45,19 +51,21 @@ WaitStatement:
     TimeWaitStatement | ContactWaitStatement;
 
 TimeWaitStatement:
-    ('Wait' | 'wait') 'for'?
+    ('Wait' | 'wait') "for"?
     time=INT
     ('seconds' | 'second') '.';
 
 ContactWaitStatement:
-    event=ContactEvent
+    ("Wait" | "wait") "until"
     contact=ContactPosition
     'contact' 'of'?
-    segment=RailSegment '.';
+    segment=RailSegment "is" 
+    event=ContactEvent
+    '.';
 
 enum ContactEvent:
-    REACH='Reach' | REACH='reach' |
-    PASS='Pass' | PASS='pass';
+    REACH='reached' |
+    PASS='passed';
 
 enum ContactPosition:
     FIRST='first' | SECOND='second';
@@ -78,6 +86,15 @@ LightStatement:
     ((',' | 'and') lights+=INT)*
     state=LightMode
     '.';
+    
+    
+enum MuteOP:
+    MUTE = "mute" | MUTE = "Mute" |
+    UNMUTE = "unmute" | UNMUTE = "Unmute"
+;
+BellStatement:
+    muter=MuteOP "bell" "."
+;
 
 enum LightMode:
     ON='on' | OFF='off';
@@ -87,24 +104,41 @@ enum ConditionalEnd:
     CONTINUE = "Continue" | CONTINUE = "continue";
 
 ConditionalStatement:
-    ('Branch' | 'branch' | ('wait' | 'Wait') 'any') ':'
-    lines+=ConditionalLine
+    ('Wait' | 'wait') ':'
     (lines+=ConditionalLine)+
-    ('End' | 'end') '.';
+    BlockEnd '.';
+
+ContactConditionalLine:
+    ("Until" | "until")
+    contact=ContactPosition
+    'contact' 'of'?
+    segment=RailSegment "is" 
+    event=ContactEvent
+    ":"
+;
+
+TimeConditionalLine:
+    "for"?
+    time=INT
+    ('seconds' | 'second') ':'
+;
 
 ConditionalLine:
-    ('If' | 'if')
-    contact=ContactPosition
-    'contact' 'of'? segment=RailSegment
-    'is' 'reached' 'first' ','? 'do'
+    condition=(ContactConditionalLine | TimeConditionalLine)
     (statements+=Statement)+
     end=ConditionalEnd '.';
 
 ParallelStatement:
     ('Parallel' | 'parallel') ':'
-    blocks+=Block
     (blocks+=Block)+
     ('Join' | 'join') '.';
+
+
+enum RailLine:
+    KH |
+    OC |
+    IC
+;
 
 enum RailSegment:
     KH_ST_0 |

@@ -70,6 +70,7 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
       case RailSLPackage.BLOCK: return createBlock();
       case RailSLPackage.STATEMENT: return createStatement();
       case RailSLPackage.SET_STATEMENT: return createSetStatement();
+      case RailSLPackage.LINE_STATEMENT: return createLineStatement();
       case RailSLPackage.TRACK_STATEMENT: return createTrackStatement();
       case RailSLPackage.POINT_STATEMENT: return createPointStatement();
       case RailSLPackage.WAIT_STATEMENT: return createWaitStatement();
@@ -78,7 +79,10 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
       case RailSLPackage.OP_STATEMENT: return createOpStatement();
       case RailSLPackage.CROSSING_STATEMENT: return createCrossingStatement();
       case RailSLPackage.LIGHT_STATEMENT: return createLightStatement();
+      case RailSLPackage.BELL_STATEMENT: return createBellStatement();
       case RailSLPackage.CONDITIONAL_STATEMENT: return createConditionalStatement();
+      case RailSLPackage.CONTACT_CONDITIONAL_LINE: return createContactConditionalLine();
+      case RailSLPackage.TIME_CONDITIONAL_LINE: return createTimeConditionalLine();
       case RailSLPackage.CONDITIONAL_LINE: return createConditionalLine();
       case RailSLPackage.PARALLEL_STATEMENT: return createParallelStatement();
       default:
@@ -96,8 +100,6 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
   {
     switch (eDataType.getClassifierID())
     {
-      case RailSLPackage.BLOCK_END:
-        return createBlockEndFromString(eDataType, initialValue);
       case RailSLPackage.TRACK_SPEED:
         return createTrackSpeedFromString(eDataType, initialValue);
       case RailSLPackage.POINT_ORIENTATION:
@@ -108,10 +110,14 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
         return createContactPositionFromString(eDataType, initialValue);
       case RailSLPackage.CROSSING_MODE:
         return createCrossingModeFromString(eDataType, initialValue);
+      case RailSLPackage.MUTE_OP:
+        return createMuteOPFromString(eDataType, initialValue);
       case RailSLPackage.LIGHT_MODE:
         return createLightModeFromString(eDataType, initialValue);
       case RailSLPackage.CONDITIONAL_END:
         return createConditionalEndFromString(eDataType, initialValue);
+      case RailSLPackage.RAIL_LINE:
+        return createRailLineFromString(eDataType, initialValue);
       case RailSLPackage.RAIL_SEGMENT:
         return createRailSegmentFromString(eDataType, initialValue);
       default:
@@ -129,8 +135,6 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
   {
     switch (eDataType.getClassifierID())
     {
-      case RailSLPackage.BLOCK_END:
-        return convertBlockEndToString(eDataType, instanceValue);
       case RailSLPackage.TRACK_SPEED:
         return convertTrackSpeedToString(eDataType, instanceValue);
       case RailSLPackage.POINT_ORIENTATION:
@@ -141,10 +145,14 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
         return convertContactPositionToString(eDataType, instanceValue);
       case RailSLPackage.CROSSING_MODE:
         return convertCrossingModeToString(eDataType, instanceValue);
+      case RailSLPackage.MUTE_OP:
+        return convertMuteOPToString(eDataType, instanceValue);
       case RailSLPackage.LIGHT_MODE:
         return convertLightModeToString(eDataType, instanceValue);
       case RailSLPackage.CONDITIONAL_END:
         return convertConditionalEndToString(eDataType, instanceValue);
+      case RailSLPackage.RAIL_LINE:
+        return convertRailLineToString(eDataType, instanceValue);
       case RailSLPackage.RAIL_SEGMENT:
         return convertRailSegmentToString(eDataType, instanceValue);
       default:
@@ -198,6 +206,18 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
   {
     SetStatementImpl setStatement = new SetStatementImpl();
     return setStatement;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public LineStatement createLineStatement()
+  {
+    LineStatementImpl lineStatement = new LineStatementImpl();
+    return lineStatement;
   }
 
   /**
@@ -302,10 +322,46 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
    * @generated
    */
   @Override
+  public BellStatement createBellStatement()
+  {
+    BellStatementImpl bellStatement = new BellStatementImpl();
+    return bellStatement;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public ConditionalStatement createConditionalStatement()
   {
     ConditionalStatementImpl conditionalStatement = new ConditionalStatementImpl();
     return conditionalStatement;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ContactConditionalLine createContactConditionalLine()
+  {
+    ContactConditionalLineImpl contactConditionalLine = new ContactConditionalLineImpl();
+    return contactConditionalLine;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public TimeConditionalLine createTimeConditionalLine()
+  {
+    TimeConditionalLineImpl timeConditionalLine = new TimeConditionalLineImpl();
+    return timeConditionalLine;
   }
 
   /**
@@ -330,28 +386,6 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
   {
     ParallelStatementImpl parallelStatement = new ParallelStatementImpl();
     return parallelStatement;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public BlockEnd createBlockEndFromString(EDataType eDataType, String initialValue)
-  {
-    BlockEnd result = BlockEnd.get(initialValue);
-    if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
-    return result;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public String convertBlockEndToString(EDataType eDataType, Object instanceValue)
-  {
-    return instanceValue == null ? null : instanceValue.toString();
   }
 
   /**
@@ -469,6 +503,28 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
    * <!-- end-user-doc -->
    * @generated
    */
+  public MuteOP createMuteOPFromString(EDataType eDataType, String initialValue)
+  {
+    MuteOP result = MuteOP.get(initialValue);
+    if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+    return result;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public String convertMuteOPToString(EDataType eDataType, Object instanceValue)
+  {
+    return instanceValue == null ? null : instanceValue.toString();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
   public LightMode createLightModeFromString(EDataType eDataType, String initialValue)
   {
     LightMode result = LightMode.get(initialValue);
@@ -504,6 +560,28 @@ public class RailSLFactoryImpl extends EFactoryImpl implements RailSLFactory
    * @generated
    */
   public String convertConditionalEndToString(EDataType eDataType, Object instanceValue)
+  {
+    return instanceValue == null ? null : instanceValue.toString();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public RailLine createRailLineFromString(EDataType eDataType, String initialValue)
+  {
+    RailLine result = RailLine.get(initialValue);
+    if (result == null) throw new IllegalArgumentException("The value '" + initialValue + "' is not a valid enumerator of '" + eDataType.getName() + "'");
+    return result;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public String convertRailLineToString(EDataType eDataType, Object instanceValue)
   {
     return instanceValue == null ? null : instanceValue.toString();
   }

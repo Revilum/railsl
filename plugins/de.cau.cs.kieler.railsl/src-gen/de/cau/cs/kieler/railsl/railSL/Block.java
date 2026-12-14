@@ -15,7 +15,6 @@ import org.eclipse.emf.common.util.EList;
  * </p>
  * <ul>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.Block#getStatements <em>Statements</em>}</li>
- *   <li>{@link de.cau.cs.kieler.railsl.railSL.Block#getEnd <em>End</em>}</li>
  * </ul>
  *
  * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getBlock()
@@ -35,30 +34,5 @@ public interface Block extends Statement
    * @generated
    */
   EList<Statement> getStatements();
-
-  /**
-   * Returns the value of the '<em><b>End</b></em>' attribute.
-   * The literals are from the enumeration {@link de.cau.cs.kieler.railsl.railSL.BlockEnd}.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>End</em>' attribute.
-   * @see de.cau.cs.kieler.railsl.railSL.BlockEnd
-   * @see #setEnd(BlockEnd)
-   * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getBlock_End()
-   * @model
-   * @generated
-   */
-  BlockEnd getEnd();
-
-  /**
-   * Sets the value of the '{@link de.cau.cs.kieler.railsl.railSL.Block#getEnd <em>End</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>End</em>' attribute.
-   * @see de.cau.cs.kieler.railsl.railSL.BlockEnd
-   * @see #getEnd()
-   * @generated
-   */
-  void setEnd(BlockEnd value);
 
 } // Block
