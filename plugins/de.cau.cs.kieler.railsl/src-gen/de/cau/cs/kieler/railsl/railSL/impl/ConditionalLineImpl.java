@@ -33,7 +33,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getCondition <em>Condition</em>}</li>
+ *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getConditions <em>Conditions</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getStatements <em>Statements</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.impl.ConditionalLineImpl#getEnd <em>End</em>}</li>
  * </ul>
@@ -43,14 +43,14 @@ import org.eclipse.emf.ecore.util.InternalEList;
 public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements ConditionalLine
 {
   /**
-   * The cached value of the '{@link #getCondition() <em>Condition</em>}' containment reference.
+   * The cached value of the '{@link #getConditions() <em>Conditions</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getCondition()
+   * @see #getConditions()
    * @generated
    * @ordered
    */
-  protected EObject condition;
+  protected EObject conditions;
 
   /**
    * The cached value of the '{@link #getStatements() <em>Statements</em>}' containment reference list.
@@ -109,9 +109,9 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
    * @generated
    */
   @Override
-  public EObject getCondition()
+  public EObject getConditions()
   {
-    return condition;
+    return conditions;
   }
 
   /**
@@ -119,13 +119,13 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
    * <!-- end-user-doc -->
    * @generated
    */
-  public NotificationChain basicSetCondition(EObject newCondition, NotificationChain msgs)
+  public NotificationChain basicSetConditions(EObject newConditions, NotificationChain msgs)
   {
-    EObject oldCondition = condition;
-    condition = newCondition;
+    EObject oldConditions = conditions;
+    conditions = newConditions;
     if (eNotificationRequired())
     {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__CONDITION, oldCondition, newCondition);
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__CONDITIONS, oldConditions, newConditions);
       if (msgs == null) msgs = notification; else msgs.add(notification);
     }
     return msgs;
@@ -137,20 +137,20 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
    * @generated
    */
   @Override
-  public void setCondition(EObject newCondition)
+  public void setConditions(EObject newConditions)
   {
-    if (newCondition != condition)
+    if (newConditions != conditions)
     {
       NotificationChain msgs = null;
-      if (condition != null)
-        msgs = ((InternalEObject)condition).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - RailSLPackage.CONDITIONAL_LINE__CONDITION, null, msgs);
-      if (newCondition != null)
-        msgs = ((InternalEObject)newCondition).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - RailSLPackage.CONDITIONAL_LINE__CONDITION, null, msgs);
-      msgs = basicSetCondition(newCondition, msgs);
+      if (conditions != null)
+        msgs = ((InternalEObject)conditions).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - RailSLPackage.CONDITIONAL_LINE__CONDITIONS, null, msgs);
+      if (newConditions != null)
+        msgs = ((InternalEObject)newConditions).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - RailSLPackage.CONDITIONAL_LINE__CONDITIONS, null, msgs);
+      msgs = basicSetConditions(newConditions, msgs);
       if (msgs != null) msgs.dispatch();
     }
     else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__CONDITION, newCondition, newCondition));
+      eNotify(new ENotificationImpl(this, Notification.SET, RailSLPackage.CONDITIONAL_LINE__CONDITIONS, newConditions, newConditions));
   }
 
   /**
@@ -203,8 +203,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
-        return basicSetCondition(null, msgs);
+      case RailSLPackage.CONDITIONAL_LINE__CONDITIONS:
+        return basicSetConditions(null, msgs);
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         return ((InternalEList<?>)getStatements()).basicRemove(otherEnd, msgs);
     }
@@ -221,8 +221,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
-        return getCondition();
+      case RailSLPackage.CONDITIONAL_LINE__CONDITIONS:
+        return getConditions();
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         return getStatements();
       case RailSLPackage.CONDITIONAL_LINE__END:
@@ -242,8 +242,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
-        setCondition((EObject)newValue);
+      case RailSLPackage.CONDITIONAL_LINE__CONDITIONS:
+        setConditions((EObject)newValue);
         return;
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         getStatements().clear();
@@ -266,8 +266,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
-        setCondition((EObject)null);
+      case RailSLPackage.CONDITIONAL_LINE__CONDITIONS:
+        setConditions((EObject)null);
         return;
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         getStatements().clear();
@@ -289,8 +289,8 @@ public class ConditionalLineImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case RailSLPackage.CONDITIONAL_LINE__CONDITION:
-        return condition != null;
+      case RailSLPackage.CONDITIONAL_LINE__CONDITIONS:
+        return conditions != null;
       case RailSLPackage.CONDITIONAL_LINE__STATEMENTS:
         return statements != null && !statements.isEmpty();
       case RailSLPackage.CONDITIONAL_LINE__END:

@@ -53,7 +53,7 @@ public class RailSLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getConditionalStatementAccess().getAlternatives_0(), "rule__ConditionalStatement__Alternatives_0");
 			builder.put(grammarAccess.getContactConditionalLineAccess().getAlternatives_0(), "rule__ContactConditionalLine__Alternatives_0");
 			builder.put(grammarAccess.getTimeConditionalLineAccess().getAlternatives_2(), "rule__TimeConditionalLine__Alternatives_2");
-			builder.put(grammarAccess.getConditionalLineAccess().getConditionAlternatives_0_0(), "rule__ConditionalLine__ConditionAlternatives_0_0");
+			builder.put(grammarAccess.getConditionalLineAccess().getConditionsAlternatives_0_0(), "rule__ConditionalLine__ConditionsAlternatives_0_0");
 			builder.put(grammarAccess.getParallelStatementAccess().getAlternatives_0(), "rule__ParallelStatement__Alternatives_0");
 			builder.put(grammarAccess.getParallelStatementAccess().getAlternatives_3(), "rule__ParallelStatement__Alternatives_3");
 			builder.put(grammarAccess.getTrackSpeedDriveAccess().getAlternatives(), "rule__TrackSpeedDrive__Alternatives");
@@ -115,7 +115,7 @@ public class RailSLParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getContactConditionalLineAccess().getSegmentAssignment_4(), "rule__ContactConditionalLine__SegmentAssignment_4");
 			builder.put(grammarAccess.getContactConditionalLineAccess().getEventAssignment_6(), "rule__ContactConditionalLine__EventAssignment_6");
 			builder.put(grammarAccess.getTimeConditionalLineAccess().getTimeAssignment_1(), "rule__TimeConditionalLine__TimeAssignment_1");
-			builder.put(grammarAccess.getConditionalLineAccess().getConditionAssignment_0(), "rule__ConditionalLine__ConditionAssignment_0");
+			builder.put(grammarAccess.getConditionalLineAccess().getConditionsAssignment_0(), "rule__ConditionalLine__ConditionsAssignment_0");
 			builder.put(grammarAccess.getConditionalLineAccess().getStatementsAssignment_1(), "rule__ConditionalLine__StatementsAssignment_1");
 			builder.put(grammarAccess.getConditionalLineAccess().getEndAssignment_2(), "rule__ConditionalLine__EndAssignment_2");
 			builder.put(grammarAccess.getParallelStatementAccess().getBlocksAssignment_2(), "rule__ParallelStatement__BlocksAssignment_2");

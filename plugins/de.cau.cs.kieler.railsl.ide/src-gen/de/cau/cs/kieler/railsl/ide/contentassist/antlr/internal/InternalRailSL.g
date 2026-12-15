@@ -1223,21 +1223,21 @@ finally {
 	restoreStackSize(stackSize);
 }
 
-rule__ConditionalLine__ConditionAlternatives_0_0
+rule__ConditionalLine__ConditionsAlternatives_0_0
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
 	(
-		{ before(grammarAccess.getConditionalLineAccess().getConditionContactConditionalLineParserRuleCall_0_0_0()); }
+		{ before(grammarAccess.getConditionalLineAccess().getConditionsContactConditionalLineParserRuleCall_0_0_0()); }
 		ruleContactConditionalLine
-		{ after(grammarAccess.getConditionalLineAccess().getConditionContactConditionalLineParserRuleCall_0_0_0()); }
+		{ after(grammarAccess.getConditionalLineAccess().getConditionsContactConditionalLineParserRuleCall_0_0_0()); }
 	)
 	|
 	(
-		{ before(grammarAccess.getConditionalLineAccess().getConditionTimeConditionalLineParserRuleCall_0_0_1()); }
+		{ before(grammarAccess.getConditionalLineAccess().getConditionsTimeConditionalLineParserRuleCall_0_0_1()); }
 		ruleTimeConditionalLine
-		{ after(grammarAccess.getConditionalLineAccess().getConditionTimeConditionalLineParserRuleCall_0_0_1()); }
+		{ after(grammarAccess.getConditionalLineAccess().getConditionsTimeConditionalLineParserRuleCall_0_0_1()); }
 	)
 ;
 finally {
@@ -1502,15 +1502,45 @@ rule__RailLine__Alternatives
 	)
 	|
 	(
-		{ before(grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_1()); }
-		('OC')
-		{ after(grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_1()); }
+		{ before(grammarAccess.getRailLineAccess().getKH_LNEnumLiteralDeclaration_1()); }
+		('KH_LN')
+		{ after(grammarAccess.getRailLineAccess().getKH_LNEnumLiteralDeclaration_1()); }
 	)
 	|
 	(
-		{ before(grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_2()); }
+		{ before(grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_2()); }
+		('OC')
+		{ after(grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_2()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getRailLineAccess().getOC_LNEnumLiteralDeclaration_3()); }
+		('OC_LN')
+		{ after(grammarAccess.getRailLineAccess().getOC_LNEnumLiteralDeclaration_3()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_4()); }
 		('IC')
-		{ after(grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_2()); }
+		{ after(grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_4()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getRailLineAccess().getIC_LNEnumLiteralDeclaration_5()); }
+		('IC_LN')
+		{ after(grammarAccess.getRailLineAccess().getIC_LNEnumLiteralDeclaration_5()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getRailLineAccess().getOIEnumLiteralDeclaration_6()); }
+		('OI')
+		{ after(grammarAccess.getRailLineAccess().getOIEnumLiteralDeclaration_6()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getRailLineAccess().getIOEnumLiteralDeclaration_7()); }
+		('IO')
+		{ after(grammarAccess.getRailLineAccess().getIOEnumLiteralDeclaration_7()); }
 	)
 ;
 finally {
@@ -4033,9 +4063,9 @@ rule__ConditionalLine__Group__0__Impl
 	}
 :
 (
-	{ before(grammarAccess.getConditionalLineAccess().getConditionAssignment_0()); }
-	(rule__ConditionalLine__ConditionAssignment_0)
-	{ after(grammarAccess.getConditionalLineAccess().getConditionAssignment_0()); }
+	{ before(grammarAccess.getConditionalLineAccess().getConditionsAssignment_0()); }
+	(rule__ConditionalLine__ConditionsAssignment_0)
+	{ after(grammarAccess.getConditionalLineAccess().getConditionsAssignment_0()); }
 )
 ;
 finally {
@@ -4715,15 +4745,15 @@ finally {
 	restoreStackSize(stackSize);
 }
 
-rule__ConditionalLine__ConditionAssignment_0
+rule__ConditionalLine__ConditionsAssignment_0
 	@init {
 		int stackSize = keepStackSize();
 	}
 :
 	(
-		{ before(grammarAccess.getConditionalLineAccess().getConditionAlternatives_0_0()); }
-		(rule__ConditionalLine__ConditionAlternatives_0_0)
-		{ after(grammarAccess.getConditionalLineAccess().getConditionAlternatives_0_0()); }
+		{ before(grammarAccess.getConditionalLineAccess().getConditionsAlternatives_0_0()); }
+		(rule__ConditionalLine__ConditionsAlternatives_0_0)
+		{ after(grammarAccess.getConditionalLineAccess().getConditionsAlternatives_0_0()); }
 	)
 ;
 finally {

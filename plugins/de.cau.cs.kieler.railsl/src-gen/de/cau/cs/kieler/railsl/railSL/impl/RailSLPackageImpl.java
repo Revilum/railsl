@@ -773,7 +773,7 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
    * @generated
    */
   @Override
-  public EReference getConditionalLine_Condition()
+  public EReference getConditionalLine_Conditions()
   {
     return (EReference)conditionalLineEClass.getEStructuralFeatures().get(0);
   }
@@ -1021,7 +1021,7 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
     createEAttribute(timeConditionalLineEClass, TIME_CONDITIONAL_LINE__TIME);
 
     conditionalLineEClass = createEClass(CONDITIONAL_LINE);
-    createEReference(conditionalLineEClass, CONDITIONAL_LINE__CONDITION);
+    createEReference(conditionalLineEClass, CONDITIONAL_LINE__CONDITIONS);
     createEReference(conditionalLineEClass, CONDITIONAL_LINE__STATEMENTS);
     createEAttribute(conditionalLineEClass, CONDITIONAL_LINE__END);
 
@@ -1144,7 +1144,7 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
     initEAttribute(getTimeConditionalLine_Time(), ecorePackage.getEInt(), "time", null, 0, 1, TimeConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
     initEClass(conditionalLineEClass, ConditionalLine.class, "ConditionalLine", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-    initEReference(getConditionalLine_Condition(), ecorePackage.getEObject(), null, "condition", null, 0, 1, ConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+    initEReference(getConditionalLine_Conditions(), ecorePackage.getEObject(), null, "conditions", null, 0, 1, ConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEReference(getConditionalLine_Statements(), this.getStatement(), null, "statements", null, 0, -1, ConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
     initEAttribute(getConditionalLine_End(), this.getConditionalEnd(), "end", null, 0, 1, ConditionalLine.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
@@ -1187,8 +1187,13 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
 
     initEEnum(railLineEEnum, RailLine.class, "RailLine");
     addEEnumLiteral(railLineEEnum, RailLine.KH);
+    addEEnumLiteral(railLineEEnum, RailLine.KH_LN);
     addEEnumLiteral(railLineEEnum, RailLine.OC);
+    addEEnumLiteral(railLineEEnum, RailLine.OC_LN);
     addEEnumLiteral(railLineEEnum, RailLine.IC);
+    addEEnumLiteral(railLineEEnum, RailLine.IC_LN);
+    addEEnumLiteral(railLineEEnum, RailLine.OI);
+    addEEnumLiteral(railLineEEnum, RailLine.IO);
 
     initEEnum(railSegmentEEnum, RailSegment.class, "RailSegment");
     addEEnumLiteral(railSegmentEEnum, RailSegment.KH_ST_0);

@@ -16,7 +16,7 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getCondition <em>Condition</em>}</li>
+ *   <li>{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getConditions <em>Conditions</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getStatements <em>Statements</em>}</li>
  *   <li>{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getEnd <em>End</em>}</li>
  * </ul>
@@ -28,26 +28,26 @@ import org.eclipse.emf.ecore.EObject;
 public interface ConditionalLine extends EObject
 {
   /**
-   * Returns the value of the '<em><b>Condition</b></em>' containment reference.
+   * Returns the value of the '<em><b>Conditions</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Condition</em>' containment reference.
-   * @see #setCondition(EObject)
-   * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getConditionalLine_Condition()
+   * @return the value of the '<em>Conditions</em>' containment reference.
+   * @see #setConditions(EObject)
+   * @see de.cau.cs.kieler.railsl.railSL.RailSLPackage#getConditionalLine_Conditions()
    * @model containment="true"
    * @generated
    */
-  EObject getCondition();
+  EObject getConditions();
 
   /**
-   * Sets the value of the '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getCondition <em>Condition</em>}' containment reference.
+   * Sets the value of the '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getConditions <em>Conditions</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Condition</em>' containment reference.
-   * @see #getCondition()
+   * @param value the new value of the '<em>Conditions</em>' containment reference.
+   * @see #getConditions()
    * @generated
    */
-  void setCondition(EObject value);
+  void setConditions(EObject value);
 
   /**
    * Returns the value of the '<em><b>Statements</b></em>' containment reference list.

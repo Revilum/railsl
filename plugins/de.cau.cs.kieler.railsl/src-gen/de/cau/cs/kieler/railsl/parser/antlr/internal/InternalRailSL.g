@@ -1422,33 +1422,33 @@ ruleConditionalLine returns [EObject current=null]
 			(
 				(
 					{
-						newCompositeNode(grammarAccess.getConditionalLineAccess().getConditionContactConditionalLineParserRuleCall_0_0_0());
+						newCompositeNode(grammarAccess.getConditionalLineAccess().getConditionsContactConditionalLineParserRuleCall_0_0_0());
 					}
-					lv_condition_0_1=ruleContactConditionalLine
+					lv_conditions_0_1=ruleContactConditionalLine
 					{
 						if ($current==null) {
 							$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
 						}
 						set(
 							$current,
-							"condition",
-							lv_condition_0_1,
+							"conditions",
+							lv_conditions_0_1,
 							"de.cau.cs.kieler.railsl.RailSL.ContactConditionalLine");
 						afterParserOrEnumRuleCall();
 					}
 					    |
 					{
-						newCompositeNode(grammarAccess.getConditionalLineAccess().getConditionTimeConditionalLineParserRuleCall_0_0_1());
+						newCompositeNode(grammarAccess.getConditionalLineAccess().getConditionsTimeConditionalLineParserRuleCall_0_0_1());
 					}
-					lv_condition_0_2=ruleTimeConditionalLine
+					lv_conditions_0_2=ruleTimeConditionalLine
 					{
 						if ($current==null) {
 							$current = createModelElementForParent(grammarAccess.getConditionalLineRule());
 						}
 						set(
 							$current,
-							"condition",
-							lv_condition_0_2,
+							"conditions",
+							lv_conditions_0_2,
 							"de.cau.cs.kieler.railsl.RailSL.TimeConditionalLine");
 						afterParserOrEnumRuleCall();
 					}
@@ -1867,18 +1867,58 @@ ruleRailLine returns [Enumerator current=null]
 		)
 		    |
 		(
-			enumLiteral_1='OC'
+			enumLiteral_1='KH_LN'
 			{
-				$current = grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_1, grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_1());
+				$current = grammarAccess.getRailLineAccess().getKH_LNEnumLiteralDeclaration_1().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_1, grammarAccess.getRailLineAccess().getKH_LNEnumLiteralDeclaration_1());
 			}
 		)
 		    |
 		(
-			enumLiteral_2='IC'
+			enumLiteral_2='OC'
 			{
-				$current = grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_2().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_2, grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_2());
+				$current = grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_2().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_2, grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_2());
+			}
+		)
+		    |
+		(
+			enumLiteral_3='OC_LN'
+			{
+				$current = grammarAccess.getRailLineAccess().getOC_LNEnumLiteralDeclaration_3().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_3, grammarAccess.getRailLineAccess().getOC_LNEnumLiteralDeclaration_3());
+			}
+		)
+		    |
+		(
+			enumLiteral_4='IC'
+			{
+				$current = grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_4().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_4, grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_4());
+			}
+		)
+		    |
+		(
+			enumLiteral_5='IC_LN'
+			{
+				$current = grammarAccess.getRailLineAccess().getIC_LNEnumLiteralDeclaration_5().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_5, grammarAccess.getRailLineAccess().getIC_LNEnumLiteralDeclaration_5());
+			}
+		)
+		    |
+		(
+			enumLiteral_6='OI'
+			{
+				$current = grammarAccess.getRailLineAccess().getOIEnumLiteralDeclaration_6().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_6, grammarAccess.getRailLineAccess().getOIEnumLiteralDeclaration_6());
+			}
+		)
+		    |
+		(
+			enumLiteral_7='IO'
+			{
+				$current = grammarAccess.getRailLineAccess().getIOEnumLiteralDeclaration_7().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_7, grammarAccess.getRailLineAccess().getIOEnumLiteralDeclaration_7());
 			}
 		)
 	)

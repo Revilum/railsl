@@ -599,13 +599,13 @@ public interface RailSLPackage extends EPackage
   int CONDITIONAL_LINE = 17;
 
   /**
-   * The feature id for the '<em><b>Condition</b></em>' containment reference.
+   * The feature id for the '<em><b>Conditions</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int CONDITIONAL_LINE__CONDITION = 0;
+  int CONDITIONAL_LINE__CONDITIONS = 0;
 
   /**
    * The feature id for the '<em><b>Statements</b></em>' containment reference list.
@@ -1197,15 +1197,15 @@ public interface RailSLPackage extends EPackage
   EClass getConditionalLine();
 
   /**
-   * Returns the meta object for the containment reference '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getCondition <em>Condition</em>}'.
+   * Returns the meta object for the containment reference '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getConditions <em>Conditions</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Condition</em>'.
-   * @see de.cau.cs.kieler.railsl.railSL.ConditionalLine#getCondition()
+   * @return the meta object for the containment reference '<em>Conditions</em>'.
+   * @see de.cau.cs.kieler.railsl.railSL.ConditionalLine#getConditions()
    * @see #getConditionalLine()
    * @generated
    */
-  EReference getConditionalLine_Condition();
+  EReference getConditionalLine_Conditions();
 
   /**
    * Returns the meta object for the containment reference list '{@link de.cau.cs.kieler.railsl.railSL.ConditionalLine#getStatements <em>Statements</em>}'.
@@ -1738,12 +1738,12 @@ public interface RailSLPackage extends EPackage
     EClass CONDITIONAL_LINE = eINSTANCE.getConditionalLine();
 
     /**
-     * The meta object literal for the '<em><b>Condition</b></em>' containment reference feature.
+     * The meta object literal for the '<em><b>Conditions</b></em>' containment reference feature.
      * <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      * @generated
      */
-    EReference CONDITIONAL_LINE__CONDITION = eINSTANCE.getConditionalLine_Condition();
+    EReference CONDITIONAL_LINE__CONDITIONS = eINSTANCE.getConditionalLine_Conditions();
 
     /**
      * The meta object literal for the '<em><b>Statements</b></em>' containment reference list feature.

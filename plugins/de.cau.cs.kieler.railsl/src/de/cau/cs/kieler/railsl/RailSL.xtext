@@ -124,7 +124,7 @@ TimeConditionalLine:
 ;
 
 ConditionalLine:
-    condition=(ContactConditionalLine | TimeConditionalLine)
+    conditions=(ContactConditionalLine | TimeConditionalLine)
     (statements+=Statement)+
     end=ConditionalEnd '.';
 
@@ -136,8 +136,13 @@ ParallelStatement:
 
 enum RailLine:
     KH |
+    KH_LN |
     OC |
-    IC
+    OC_LN |
+    IC |
+    IC_LN |
+    OI |
+    IO
 ;
 
 enum RailSegment:

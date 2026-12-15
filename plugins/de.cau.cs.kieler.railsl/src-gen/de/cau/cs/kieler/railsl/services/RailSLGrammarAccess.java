@@ -931,10 +931,10 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	public class ConditionalLineElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.ConditionalLine");
 		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cConditionAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final Alternatives cConditionAlternatives_0_0 = (Alternatives)cConditionAssignment_0.eContents().get(0);
-		private final RuleCall cConditionContactConditionalLineParserRuleCall_0_0_0 = (RuleCall)cConditionAlternatives_0_0.eContents().get(0);
-		private final RuleCall cConditionTimeConditionalLineParserRuleCall_0_0_1 = (RuleCall)cConditionAlternatives_0_0.eContents().get(1);
+		private final Assignment cConditionsAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final Alternatives cConditionsAlternatives_0_0 = (Alternatives)cConditionsAssignment_0.eContents().get(0);
+		private final RuleCall cConditionsContactConditionalLineParserRuleCall_0_0_0 = (RuleCall)cConditionsAlternatives_0_0.eContents().get(0);
+		private final RuleCall cConditionsTimeConditionalLineParserRuleCall_0_0_1 = (RuleCall)cConditionsAlternatives_0_0.eContents().get(1);
 		private final Assignment cStatementsAssignment_1 = (Assignment)cGroup.eContents().get(1);
 		private final RuleCall cStatementsStatementParserRuleCall_1_0 = (RuleCall)cStatementsAssignment_1.eContents().get(0);
 		private final Assignment cEndAssignment_2 = (Assignment)cGroup.eContents().get(2);
@@ -942,27 +942,27 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Keyword cFullStopKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
 		//ConditionalLine:
-		//    condition=(ContactConditionalLine | TimeConditionalLine)
+		//    conditions=(ContactConditionalLine | TimeConditionalLine)
 		//    (statements+=Statement)+
 		//    end=ConditionalEnd '.';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//condition=(ContactConditionalLine | TimeConditionalLine)
+		//conditions=(ContactConditionalLine | TimeConditionalLine)
 		//(statements+=Statement)+
 		//end=ConditionalEnd '.'
 		public Group getGroup() { return cGroup; }
 		
-		//condition=(ContactConditionalLine | TimeConditionalLine)
-		public Assignment getConditionAssignment_0() { return cConditionAssignment_0; }
+		//conditions=(ContactConditionalLine | TimeConditionalLine)
+		public Assignment getConditionsAssignment_0() { return cConditionsAssignment_0; }
 		
 		//(ContactConditionalLine | TimeConditionalLine)
-		public Alternatives getConditionAlternatives_0_0() { return cConditionAlternatives_0_0; }
+		public Alternatives getConditionsAlternatives_0_0() { return cConditionsAlternatives_0_0; }
 		
 		//ContactConditionalLine
-		public RuleCall getConditionContactConditionalLineParserRuleCall_0_0_0() { return cConditionContactConditionalLineParserRuleCall_0_0_0; }
+		public RuleCall getConditionsContactConditionalLineParserRuleCall_0_0_0() { return cConditionsContactConditionalLineParserRuleCall_0_0_0; }
 		
 		//TimeConditionalLine
-		public RuleCall getConditionTimeConditionalLineParserRuleCall_0_0_1() { return cConditionTimeConditionalLineParserRuleCall_0_0_1; }
+		public RuleCall getConditionsTimeConditionalLineParserRuleCall_0_0_1() { return cConditionsTimeConditionalLineParserRuleCall_0_0_1; }
 		
 		//(statements+=Statement)+
 		public Assignment getStatementsAssignment_1() { return cStatementsAssignment_1; }
@@ -1328,21 +1328,41 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
 		private final EnumLiteralDeclaration cKHEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
 		private final Keyword cKHKHKeyword_0_0 = (Keyword)cKHEnumLiteralDeclaration_0.eContents().get(0);
-		private final EnumLiteralDeclaration cOCEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
-		private final Keyword cOCOCKeyword_1_0 = (Keyword)cOCEnumLiteralDeclaration_1.eContents().get(0);
-		private final EnumLiteralDeclaration cICEnumLiteralDeclaration_2 = (EnumLiteralDeclaration)cAlternatives.eContents().get(2);
-		private final Keyword cICICKeyword_2_0 = (Keyword)cICEnumLiteralDeclaration_2.eContents().get(0);
+		private final EnumLiteralDeclaration cKH_LNEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
+		private final Keyword cKH_LNKH_LNKeyword_1_0 = (Keyword)cKH_LNEnumLiteralDeclaration_1.eContents().get(0);
+		private final EnumLiteralDeclaration cOCEnumLiteralDeclaration_2 = (EnumLiteralDeclaration)cAlternatives.eContents().get(2);
+		private final Keyword cOCOCKeyword_2_0 = (Keyword)cOCEnumLiteralDeclaration_2.eContents().get(0);
+		private final EnumLiteralDeclaration cOC_LNEnumLiteralDeclaration_3 = (EnumLiteralDeclaration)cAlternatives.eContents().get(3);
+		private final Keyword cOC_LNOC_LNKeyword_3_0 = (Keyword)cOC_LNEnumLiteralDeclaration_3.eContents().get(0);
+		private final EnumLiteralDeclaration cICEnumLiteralDeclaration_4 = (EnumLiteralDeclaration)cAlternatives.eContents().get(4);
+		private final Keyword cICICKeyword_4_0 = (Keyword)cICEnumLiteralDeclaration_4.eContents().get(0);
+		private final EnumLiteralDeclaration cIC_LNEnumLiteralDeclaration_5 = (EnumLiteralDeclaration)cAlternatives.eContents().get(5);
+		private final Keyword cIC_LNIC_LNKeyword_5_0 = (Keyword)cIC_LNEnumLiteralDeclaration_5.eContents().get(0);
+		private final EnumLiteralDeclaration cOIEnumLiteralDeclaration_6 = (EnumLiteralDeclaration)cAlternatives.eContents().get(6);
+		private final Keyword cOIOIKeyword_6_0 = (Keyword)cOIEnumLiteralDeclaration_6.eContents().get(0);
+		private final EnumLiteralDeclaration cIOEnumLiteralDeclaration_7 = (EnumLiteralDeclaration)cAlternatives.eContents().get(7);
+		private final Keyword cIOIOKeyword_7_0 = (Keyword)cIOEnumLiteralDeclaration_7.eContents().get(0);
 		
 		//enum RailLine:
 		//    KH |
+		//    KH_LN |
 		//    OC |
-		//    IC
+		//    OC_LN |
+		//    IC |
+		//    IC_LN |
+		//    OI |
+		//    IO
 		//;
 		public EnumRule getRule() { return rule; }
 		
 		//KH |
+		//KH_LN |
 		//OC |
-		//IC
+		//OC_LN |
+		//IC |
+		//IC_LN |
+		//OI |
+		//IO
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//KH
@@ -1350,15 +1370,40 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 		
 		public Keyword getKHKHKeyword_0_0() { return cKHKHKeyword_0_0; }
 		
-		//OC
-		public EnumLiteralDeclaration getOCEnumLiteralDeclaration_1() { return cOCEnumLiteralDeclaration_1; }
+		//KH_LN
+		public EnumLiteralDeclaration getKH_LNEnumLiteralDeclaration_1() { return cKH_LNEnumLiteralDeclaration_1; }
 		
-		public Keyword getOCOCKeyword_1_0() { return cOCOCKeyword_1_0; }
+		public Keyword getKH_LNKH_LNKeyword_1_0() { return cKH_LNKH_LNKeyword_1_0; }
+		
+		//OC
+		public EnumLiteralDeclaration getOCEnumLiteralDeclaration_2() { return cOCEnumLiteralDeclaration_2; }
+		
+		public Keyword getOCOCKeyword_2_0() { return cOCOCKeyword_2_0; }
+		
+		//OC_LN
+		public EnumLiteralDeclaration getOC_LNEnumLiteralDeclaration_3() { return cOC_LNEnumLiteralDeclaration_3; }
+		
+		public Keyword getOC_LNOC_LNKeyword_3_0() { return cOC_LNOC_LNKeyword_3_0; }
 		
 		//IC
-		public EnumLiteralDeclaration getICEnumLiteralDeclaration_2() { return cICEnumLiteralDeclaration_2; }
+		public EnumLiteralDeclaration getICEnumLiteralDeclaration_4() { return cICEnumLiteralDeclaration_4; }
 		
-		public Keyword getICICKeyword_2_0() { return cICICKeyword_2_0; }
+		public Keyword getICICKeyword_4_0() { return cICICKeyword_4_0; }
+		
+		//IC_LN
+		public EnumLiteralDeclaration getIC_LNEnumLiteralDeclaration_5() { return cIC_LNEnumLiteralDeclaration_5; }
+		
+		public Keyword getIC_LNIC_LNKeyword_5_0() { return cIC_LNIC_LNKeyword_5_0; }
+		
+		//OI
+		public EnumLiteralDeclaration getOIEnumLiteralDeclaration_6() { return cOIEnumLiteralDeclaration_6; }
+		
+		public Keyword getOIOIKeyword_6_0() { return cOIOIKeyword_6_0; }
+		
+		//IO
+		public EnumLiteralDeclaration getIOEnumLiteralDeclaration_7() { return cIOEnumLiteralDeclaration_7; }
+		
+		public Keyword getIOIOKeyword_7_0() { return cIOIOKeyword_7_0; }
 	}
 	public class RailSegmentElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.RailSegment");
@@ -2214,7 +2259,7 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//ConditionalLine:
-	//    condition=(ContactConditionalLine | TimeConditionalLine)
+	//    conditions=(ContactConditionalLine | TimeConditionalLine)
 	//    (statements+=Statement)+
 	//    end=ConditionalEnd '.';
 	public ConditionalLineElements getConditionalLineAccess() {
@@ -2239,8 +2284,13 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	
 	//enum RailLine:
 	//    KH |
+	//    KH_LN |
 	//    OC |
-	//    IC
+	//    OC_LN |
+	//    IC |
+	//    IC_LN |
+	//    OI |
+	//    IO
 	//;
 	public RailLineElements getRailLineAccess() {
 		return eRailLine;

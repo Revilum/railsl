@@ -22,7 +22,7 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalRailSLParser extends AbstractInternalContentAssistParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'stop'", "'Start'", "'start'", "'End'", "'end'", "'Set'", "'set'", "','", "'and'", "'Wait'", "'wait'", "'seconds'", "'second'", "'Turn'", "'turn'", "'Until'", "'until'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'full'", "'slow'", "'straight'", "'branch'", "'reached'", "'passed'", "'first'", "'Open'", "'open'", "'Close'", "'close'", "'mute'", "'Mute'", "'unmute'", "'Unmute'", "'on'", "'off'", "'Done'", "'done'", "'Continue'", "'continue'", "'KH'", "'OC'", "'IC'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_JCT_0'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'", "':'", "'.'", "'line'", "'to'", "'track'", "'point'", "'for'", "'contact'", "'of'", "'is'", "'crossing'", "'light'", "'bell'", "'reverse'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'stop'", "'Start'", "'start'", "'End'", "'end'", "'Set'", "'set'", "','", "'and'", "'Wait'", "'wait'", "'seconds'", "'second'", "'Turn'", "'turn'", "'Until'", "'until'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'full'", "'slow'", "'straight'", "'branch'", "'reached'", "'passed'", "'first'", "'Open'", "'open'", "'Close'", "'close'", "'mute'", "'Mute'", "'unmute'", "'Unmute'", "'on'", "'off'", "'Done'", "'done'", "'Continue'", "'continue'", "'KH'", "'KH_LN'", "'OC'", "'OC_LN'", "'IC'", "'IC_LN'", "'OI'", "'IO'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_JCT_0'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'", "':'", "'.'", "'line'", "'to'", "'track'", "'point'", "'for'", "'contact'", "'of'", "'is'", "'crossing'", "'light'", "'bell'", "'reverse'"
     };
     public static final int T__50=50;
     public static final int T__59=59;
@@ -99,13 +99,18 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
     public static final int T__25=25;
     public static final int T__20=20;
     public static final int T__21=21;
+    public static final int T__122=122;
     public static final int T__70=70;
+    public static final int T__121=121;
     public static final int T__71=71;
     public static final int T__72=72;
+    public static final int T__120=120;
     public static final int RULE_STRING=6;
     public static final int RULE_SL_COMMENT=8;
     public static final int T__77=77;
+    public static final int T__119=119;
     public static final int T__78=78;
+    public static final int T__118=118;
     public static final int T__79=79;
     public static final int T__73=73;
     public static final int T__115=115;
@@ -2394,11 +2399,11 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                 {
                 int LA3_2 = input.LA(2);
 
-                if ( (LA3_2==RULE_INT||LA3_2==27||LA3_2==110) ) {
-                    alt3=2;
-                }
-                else if ( (LA3_2==104) ) {
+                if ( (LA3_2==109) ) {
                     alt3=4;
+                }
+                else if ( (LA3_2==RULE_INT||LA3_2==27||LA3_2==115) ) {
+                    alt3=2;
                 }
                 else {
                     NoViableAltException nvae =
@@ -2412,11 +2417,11 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                 {
                 int LA3_3 = input.LA(2);
 
-                if ( (LA3_3==104) ) {
-                    alt3=4;
-                }
-                else if ( (LA3_3==RULE_INT||LA3_3==27||LA3_3==110) ) {
+                if ( (LA3_3==RULE_INT||LA3_3==27||LA3_3==115) ) {
                     alt3=2;
+                }
+                else if ( (LA3_3==109) ) {
+                    alt3=4;
                 }
                 else {
                     NoViableAltException nvae =
@@ -2600,19 +2605,19 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
             case 16:
                 {
                 switch ( input.LA(2) ) {
-                case 106:
+                case 114:
+                    {
+                    alt4=2;
+                    }
+                    break;
+                case 111:
                     {
                     alt4=3;
                     }
                     break;
-                case 108:
+                case 113:
                     {
                     alt4=1;
-                    }
-                    break;
-                case 109:
-                    {
-                    alt4=2;
                     }
                     break;
                 default:
@@ -2627,19 +2632,19 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
             case 17:
                 {
                 switch ( input.LA(2) ) {
-                case 109:
-                    {
-                    alt4=2;
-                    }
-                    break;
-                case 106:
+                case 111:
                     {
                     alt4=3;
                     }
                     break;
-                case 108:
+                case 113:
                     {
                     alt4=1;
+                    }
+                    break;
+                case 114:
+                    {
+                    alt4=2;
                     }
                     break;
                 default:
@@ -3382,11 +3387,11 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
             if ( (LA13_0==20) ) {
                 int LA13_1 = input.LA(2);
 
-                if ( (LA13_1==RULE_INT||LA13_1==110) ) {
-                    alt13=1;
-                }
-                else if ( (LA13_1==27) ) {
+                if ( (LA13_1==27) ) {
                     alt13=2;
+                }
+                else if ( (LA13_1==RULE_INT||LA13_1==115) ) {
+                    alt13=1;
                 }
                 else {
                     NoViableAltException nvae =
@@ -3398,11 +3403,11 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
             else if ( (LA13_0==21) ) {
                 int LA13_2 = input.LA(2);
 
-                if ( (LA13_2==27) ) {
-                    alt13=2;
-                }
-                else if ( (LA13_2==RULE_INT||LA13_2==110) ) {
+                if ( (LA13_2==RULE_INT||LA13_2==115) ) {
                     alt13=1;
+                }
+                else if ( (LA13_2==27) ) {
+                    alt13=2;
                 }
                 else {
                     NoViableAltException nvae =
@@ -4120,9 +4125,9 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
     // $ANTLR end "rule__TimeConditionalLine__Alternatives_2"
 
 
-    // $ANTLR start "rule__ConditionalLine__ConditionAlternatives_0_0"
-    // InternalRailSL.g:1226:1: rule__ConditionalLine__ConditionAlternatives_0_0 : ( ( ruleContactConditionalLine ) | ( ruleTimeConditionalLine ) );
-    public final void rule__ConditionalLine__ConditionAlternatives_0_0() throws RecognitionException {
+    // $ANTLR start "rule__ConditionalLine__ConditionsAlternatives_0_0"
+    // InternalRailSL.g:1226:1: rule__ConditionalLine__ConditionsAlternatives_0_0 : ( ( ruleContactConditionalLine ) | ( ruleTimeConditionalLine ) );
+    public final void rule__ConditionalLine__ConditionsAlternatives_0_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
@@ -4134,7 +4139,7 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
             if ( ((LA23_0>=26 && LA23_0<=27)) ) {
                 alt23=1;
             }
-            else if ( (LA23_0==RULE_INT||LA23_0==110) ) {
+            else if ( (LA23_0==RULE_INT||LA23_0==115) ) {
                 alt23=2;
             }
             else {
@@ -4150,13 +4155,13 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     // InternalRailSL.g:1231:2: ( ruleContactConditionalLine )
                     // InternalRailSL.g:1232:3: ruleContactConditionalLine
                     {
-                     before(grammarAccess.getConditionalLineAccess().getConditionContactConditionalLineParserRuleCall_0_0_0()); 
+                     before(grammarAccess.getConditionalLineAccess().getConditionsContactConditionalLineParserRuleCall_0_0_0()); 
                     pushFollow(FOLLOW_2);
                     ruleContactConditionalLine();
 
                     state._fsp--;
 
-                     after(grammarAccess.getConditionalLineAccess().getConditionContactConditionalLineParserRuleCall_0_0_0()); 
+                     after(grammarAccess.getConditionalLineAccess().getConditionsContactConditionalLineParserRuleCall_0_0_0()); 
 
                     }
 
@@ -4169,13 +4174,13 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     // InternalRailSL.g:1237:2: ( ruleTimeConditionalLine )
                     // InternalRailSL.g:1238:3: ruleTimeConditionalLine
                     {
-                     before(grammarAccess.getConditionalLineAccess().getConditionTimeConditionalLineParserRuleCall_0_0_1()); 
+                     before(grammarAccess.getConditionalLineAccess().getConditionsTimeConditionalLineParserRuleCall_0_0_1()); 
                     pushFollow(FOLLOW_2);
                     ruleTimeConditionalLine();
 
                     state._fsp--;
 
-                     after(grammarAccess.getConditionalLineAccess().getConditionTimeConditionalLineParserRuleCall_0_0_1()); 
+                     after(grammarAccess.getConditionalLineAccess().getConditionsTimeConditionalLineParserRuleCall_0_0_1()); 
 
                     }
 
@@ -4196,7 +4201,7 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
         }
         return ;
     }
-    // $ANTLR end "rule__ConditionalLine__ConditionAlternatives_0_0"
+    // $ANTLR end "rule__ConditionalLine__ConditionsAlternatives_0_0"
 
 
     // $ANTLR start "rule__ParallelStatement__Alternatives_0"
@@ -5174,14 +5179,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__RailLine__Alternatives"
-    // InternalRailSL.g:1493:1: rule__RailLine__Alternatives : ( ( ( 'KH' ) ) | ( ( 'OC' ) ) | ( ( 'IC' ) ) );
+    // InternalRailSL.g:1493:1: rule__RailLine__Alternatives : ( ( ( 'KH' ) ) | ( ( 'KH_LN' ) ) | ( ( 'OC' ) ) | ( ( 'OC_LN' ) ) | ( ( 'IC' ) ) | ( ( 'IC_LN' ) ) | ( ( 'OI' ) ) | ( ( 'IO' ) ) );
     public final void rule__RailLine__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1497:1: ( ( ( 'KH' ) ) | ( ( 'OC' ) ) | ( ( 'IC' ) ) )
-            int alt34=3;
+            // InternalRailSL.g:1497:1: ( ( ( 'KH' ) ) | ( ( 'KH_LN' ) ) | ( ( 'OC' ) ) | ( ( 'OC_LN' ) ) | ( ( 'IC' ) ) | ( ( 'IC_LN' ) ) | ( ( 'OI' ) ) | ( ( 'IO' ) ) )
+            int alt34=8;
             switch ( input.LA(1) ) {
             case 53:
                 {
@@ -5196,6 +5201,31 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
             case 55:
                 {
                 alt34=3;
+                }
+                break;
+            case 56:
+                {
+                alt34=4;
+                }
+                break;
+            case 57:
+                {
+                alt34=5;
+                }
+                break;
+            case 58:
+                {
+                alt34=6;
+                }
+                break;
+            case 59:
+                {
+                alt34=7;
+                }
+                break;
+            case 60:
+                {
+                alt34=8;
                 }
                 break;
             default:
@@ -5228,20 +5258,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 2 :
-                    // InternalRailSL.g:1504:2: ( ( 'OC' ) )
+                    // InternalRailSL.g:1504:2: ( ( 'KH_LN' ) )
                     {
-                    // InternalRailSL.g:1504:2: ( ( 'OC' ) )
-                    // InternalRailSL.g:1505:3: ( 'OC' )
+                    // InternalRailSL.g:1504:2: ( ( 'KH_LN' ) )
+                    // InternalRailSL.g:1505:3: ( 'KH_LN' )
                     {
-                     before(grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_1()); 
-                    // InternalRailSL.g:1506:3: ( 'OC' )
-                    // InternalRailSL.g:1506:4: 'OC'
+                     before(grammarAccess.getRailLineAccess().getKH_LNEnumLiteralDeclaration_1()); 
+                    // InternalRailSL.g:1506:3: ( 'KH_LN' )
+                    // InternalRailSL.g:1506:4: 'KH_LN'
                     {
                     match(input,54,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_1()); 
+                     after(grammarAccess.getRailLineAccess().getKH_LNEnumLiteralDeclaration_1()); 
 
                     }
 
@@ -5249,20 +5279,125 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 3 :
-                    // InternalRailSL.g:1510:2: ( ( 'IC' ) )
+                    // InternalRailSL.g:1510:2: ( ( 'OC' ) )
                     {
-                    // InternalRailSL.g:1510:2: ( ( 'IC' ) )
-                    // InternalRailSL.g:1511:3: ( 'IC' )
+                    // InternalRailSL.g:1510:2: ( ( 'OC' ) )
+                    // InternalRailSL.g:1511:3: ( 'OC' )
                     {
-                     before(grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_2()); 
-                    // InternalRailSL.g:1512:3: ( 'IC' )
-                    // InternalRailSL.g:1512:4: 'IC'
+                     before(grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_2()); 
+                    // InternalRailSL.g:1512:3: ( 'OC' )
+                    // InternalRailSL.g:1512:4: 'OC'
                     {
                     match(input,55,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_2()); 
+                     after(grammarAccess.getRailLineAccess().getOCEnumLiteralDeclaration_2()); 
+
+                    }
+
+
+                    }
+                    break;
+                case 4 :
+                    // InternalRailSL.g:1516:2: ( ( 'OC_LN' ) )
+                    {
+                    // InternalRailSL.g:1516:2: ( ( 'OC_LN' ) )
+                    // InternalRailSL.g:1517:3: ( 'OC_LN' )
+                    {
+                     before(grammarAccess.getRailLineAccess().getOC_LNEnumLiteralDeclaration_3()); 
+                    // InternalRailSL.g:1518:3: ( 'OC_LN' )
+                    // InternalRailSL.g:1518:4: 'OC_LN'
+                    {
+                    match(input,56,FOLLOW_2); 
+
+                    }
+
+                     after(grammarAccess.getRailLineAccess().getOC_LNEnumLiteralDeclaration_3()); 
+
+                    }
+
+
+                    }
+                    break;
+                case 5 :
+                    // InternalRailSL.g:1522:2: ( ( 'IC' ) )
+                    {
+                    // InternalRailSL.g:1522:2: ( ( 'IC' ) )
+                    // InternalRailSL.g:1523:3: ( 'IC' )
+                    {
+                     before(grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_4()); 
+                    // InternalRailSL.g:1524:3: ( 'IC' )
+                    // InternalRailSL.g:1524:4: 'IC'
+                    {
+                    match(input,57,FOLLOW_2); 
+
+                    }
+
+                     after(grammarAccess.getRailLineAccess().getICEnumLiteralDeclaration_4()); 
+
+                    }
+
+
+                    }
+                    break;
+                case 6 :
+                    // InternalRailSL.g:1528:2: ( ( 'IC_LN' ) )
+                    {
+                    // InternalRailSL.g:1528:2: ( ( 'IC_LN' ) )
+                    // InternalRailSL.g:1529:3: ( 'IC_LN' )
+                    {
+                     before(grammarAccess.getRailLineAccess().getIC_LNEnumLiteralDeclaration_5()); 
+                    // InternalRailSL.g:1530:3: ( 'IC_LN' )
+                    // InternalRailSL.g:1530:4: 'IC_LN'
+                    {
+                    match(input,58,FOLLOW_2); 
+
+                    }
+
+                     after(grammarAccess.getRailLineAccess().getIC_LNEnumLiteralDeclaration_5()); 
+
+                    }
+
+
+                    }
+                    break;
+                case 7 :
+                    // InternalRailSL.g:1534:2: ( ( 'OI' ) )
+                    {
+                    // InternalRailSL.g:1534:2: ( ( 'OI' ) )
+                    // InternalRailSL.g:1535:3: ( 'OI' )
+                    {
+                     before(grammarAccess.getRailLineAccess().getOIEnumLiteralDeclaration_6()); 
+                    // InternalRailSL.g:1536:3: ( 'OI' )
+                    // InternalRailSL.g:1536:4: 'OI'
+                    {
+                    match(input,59,FOLLOW_2); 
+
+                    }
+
+                     after(grammarAccess.getRailLineAccess().getOIEnumLiteralDeclaration_6()); 
+
+                    }
+
+
+                    }
+                    break;
+                case 8 :
+                    // InternalRailSL.g:1540:2: ( ( 'IO' ) )
+                    {
+                    // InternalRailSL.g:1540:2: ( ( 'IO' ) )
+                    // InternalRailSL.g:1541:3: ( 'IO' )
+                    {
+                     before(grammarAccess.getRailLineAccess().getIOEnumLiteralDeclaration_7()); 
+                    // InternalRailSL.g:1542:3: ( 'IO' )
+                    // InternalRailSL.g:1542:4: 'IO'
+                    {
+                    match(input,60,FOLLOW_2); 
+
+                    }
+
+                     after(grammarAccess.getRailLineAccess().getIOEnumLiteralDeclaration_7()); 
 
                     }
 
@@ -5287,251 +5422,251 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__RailSegment__Alternatives"
-    // InternalRailSL.g:1520:1: rule__RailSegment__Alternatives : ( ( ( 'KH_ST_0' ) ) | ( ( 'KH_ST_1' ) ) | ( ( 'KH_ST_2' ) ) | ( ( 'KH_ST_3' ) ) | ( ( 'KH_ST_4' ) ) | ( ( 'KH_ST_5' ) ) | ( ( 'KH_ST_6' ) ) | ( ( 'KH_LN_0' ) ) | ( ( 'KH_LN_1' ) ) | ( ( 'KH_LN_2' ) ) | ( ( 'KH_LN_3' ) ) | ( ( 'KH_LN_4' ) ) | ( ( 'KH_LN_5' ) ) | ( ( 'KH_LN_6' ) ) | ( ( 'KH_LN_7' ) ) | ( ( 'KH_LN_8' ) ) | ( ( 'KIO_LN_0' ) ) | ( ( 'KIO_LN_1' ) ) | ( ( 'OC_ST_0' ) ) | ( ( 'OC_ST_1' ) ) | ( ( 'OC_ST_2' ) ) | ( ( 'OC_ST_3' ) ) | ( ( 'OC_ST_4' ) ) | ( ( 'OC_LN_0' ) ) | ( ( 'OC_LN_1' ) ) | ( ( 'OC_LN_2' ) ) | ( ( 'OC_LN_3' ) ) | ( ( 'OC_LN_4' ) ) | ( ( 'OC_LN_5' ) ) | ( ( 'OC_JCT_0' ) ) | ( ( 'IC_JCT_0' ) ) | ( ( 'IC_LN_0' ) ) | ( ( 'IC_LN_1' ) ) | ( ( 'IC_LN_2' ) ) | ( ( 'IC_LN_3' ) ) | ( ( 'IC_LN_4' ) ) | ( ( 'IC_LN_5' ) ) | ( ( 'IC_ST_0' ) ) | ( ( 'IC_ST_1' ) ) | ( ( 'IC_ST_2' ) ) | ( ( 'IC_ST_3' ) ) | ( ( 'IC_ST_4' ) ) | ( ( 'IO_LN_0' ) ) | ( ( 'IO_LN_1' ) ) | ( ( 'IO_LN_2' ) ) | ( ( 'OI_LN_0' ) ) | ( ( 'OI_LN_1' ) ) | ( ( 'OI_LN_2' ) ) );
+    // InternalRailSL.g:1550:1: rule__RailSegment__Alternatives : ( ( ( 'KH_ST_0' ) ) | ( ( 'KH_ST_1' ) ) | ( ( 'KH_ST_2' ) ) | ( ( 'KH_ST_3' ) ) | ( ( 'KH_ST_4' ) ) | ( ( 'KH_ST_5' ) ) | ( ( 'KH_ST_6' ) ) | ( ( 'KH_LN_0' ) ) | ( ( 'KH_LN_1' ) ) | ( ( 'KH_LN_2' ) ) | ( ( 'KH_LN_3' ) ) | ( ( 'KH_LN_4' ) ) | ( ( 'KH_LN_5' ) ) | ( ( 'KH_LN_6' ) ) | ( ( 'KH_LN_7' ) ) | ( ( 'KH_LN_8' ) ) | ( ( 'KIO_LN_0' ) ) | ( ( 'KIO_LN_1' ) ) | ( ( 'OC_ST_0' ) ) | ( ( 'OC_ST_1' ) ) | ( ( 'OC_ST_2' ) ) | ( ( 'OC_ST_3' ) ) | ( ( 'OC_ST_4' ) ) | ( ( 'OC_LN_0' ) ) | ( ( 'OC_LN_1' ) ) | ( ( 'OC_LN_2' ) ) | ( ( 'OC_LN_3' ) ) | ( ( 'OC_LN_4' ) ) | ( ( 'OC_LN_5' ) ) | ( ( 'OC_JCT_0' ) ) | ( ( 'IC_JCT_0' ) ) | ( ( 'IC_LN_0' ) ) | ( ( 'IC_LN_1' ) ) | ( ( 'IC_LN_2' ) ) | ( ( 'IC_LN_3' ) ) | ( ( 'IC_LN_4' ) ) | ( ( 'IC_LN_5' ) ) | ( ( 'IC_ST_0' ) ) | ( ( 'IC_ST_1' ) ) | ( ( 'IC_ST_2' ) ) | ( ( 'IC_ST_3' ) ) | ( ( 'IC_ST_4' ) ) | ( ( 'IO_LN_0' ) ) | ( ( 'IO_LN_1' ) ) | ( ( 'IO_LN_2' ) ) | ( ( 'OI_LN_0' ) ) | ( ( 'OI_LN_1' ) ) | ( ( 'OI_LN_2' ) ) );
     public final void rule__RailSegment__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1524:1: ( ( ( 'KH_ST_0' ) ) | ( ( 'KH_ST_1' ) ) | ( ( 'KH_ST_2' ) ) | ( ( 'KH_ST_3' ) ) | ( ( 'KH_ST_4' ) ) | ( ( 'KH_ST_5' ) ) | ( ( 'KH_ST_6' ) ) | ( ( 'KH_LN_0' ) ) | ( ( 'KH_LN_1' ) ) | ( ( 'KH_LN_2' ) ) | ( ( 'KH_LN_3' ) ) | ( ( 'KH_LN_4' ) ) | ( ( 'KH_LN_5' ) ) | ( ( 'KH_LN_6' ) ) | ( ( 'KH_LN_7' ) ) | ( ( 'KH_LN_8' ) ) | ( ( 'KIO_LN_0' ) ) | ( ( 'KIO_LN_1' ) ) | ( ( 'OC_ST_0' ) ) | ( ( 'OC_ST_1' ) ) | ( ( 'OC_ST_2' ) ) | ( ( 'OC_ST_3' ) ) | ( ( 'OC_ST_4' ) ) | ( ( 'OC_LN_0' ) ) | ( ( 'OC_LN_1' ) ) | ( ( 'OC_LN_2' ) ) | ( ( 'OC_LN_3' ) ) | ( ( 'OC_LN_4' ) ) | ( ( 'OC_LN_5' ) ) | ( ( 'OC_JCT_0' ) ) | ( ( 'IC_JCT_0' ) ) | ( ( 'IC_LN_0' ) ) | ( ( 'IC_LN_1' ) ) | ( ( 'IC_LN_2' ) ) | ( ( 'IC_LN_3' ) ) | ( ( 'IC_LN_4' ) ) | ( ( 'IC_LN_5' ) ) | ( ( 'IC_ST_0' ) ) | ( ( 'IC_ST_1' ) ) | ( ( 'IC_ST_2' ) ) | ( ( 'IC_ST_3' ) ) | ( ( 'IC_ST_4' ) ) | ( ( 'IO_LN_0' ) ) | ( ( 'IO_LN_1' ) ) | ( ( 'IO_LN_2' ) ) | ( ( 'OI_LN_0' ) ) | ( ( 'OI_LN_1' ) ) | ( ( 'OI_LN_2' ) ) )
+            // InternalRailSL.g:1554:1: ( ( ( 'KH_ST_0' ) ) | ( ( 'KH_ST_1' ) ) | ( ( 'KH_ST_2' ) ) | ( ( 'KH_ST_3' ) ) | ( ( 'KH_ST_4' ) ) | ( ( 'KH_ST_5' ) ) | ( ( 'KH_ST_6' ) ) | ( ( 'KH_LN_0' ) ) | ( ( 'KH_LN_1' ) ) | ( ( 'KH_LN_2' ) ) | ( ( 'KH_LN_3' ) ) | ( ( 'KH_LN_4' ) ) | ( ( 'KH_LN_5' ) ) | ( ( 'KH_LN_6' ) ) | ( ( 'KH_LN_7' ) ) | ( ( 'KH_LN_8' ) ) | ( ( 'KIO_LN_0' ) ) | ( ( 'KIO_LN_1' ) ) | ( ( 'OC_ST_0' ) ) | ( ( 'OC_ST_1' ) ) | ( ( 'OC_ST_2' ) ) | ( ( 'OC_ST_3' ) ) | ( ( 'OC_ST_4' ) ) | ( ( 'OC_LN_0' ) ) | ( ( 'OC_LN_1' ) ) | ( ( 'OC_LN_2' ) ) | ( ( 'OC_LN_3' ) ) | ( ( 'OC_LN_4' ) ) | ( ( 'OC_LN_5' ) ) | ( ( 'OC_JCT_0' ) ) | ( ( 'IC_JCT_0' ) ) | ( ( 'IC_LN_0' ) ) | ( ( 'IC_LN_1' ) ) | ( ( 'IC_LN_2' ) ) | ( ( 'IC_LN_3' ) ) | ( ( 'IC_LN_4' ) ) | ( ( 'IC_LN_5' ) ) | ( ( 'IC_ST_0' ) ) | ( ( 'IC_ST_1' ) ) | ( ( 'IC_ST_2' ) ) | ( ( 'IC_ST_3' ) ) | ( ( 'IC_ST_4' ) ) | ( ( 'IO_LN_0' ) ) | ( ( 'IO_LN_1' ) ) | ( ( 'IO_LN_2' ) ) | ( ( 'OI_LN_0' ) ) | ( ( 'OI_LN_1' ) ) | ( ( 'OI_LN_2' ) ) )
             int alt35=48;
             switch ( input.LA(1) ) {
-            case 56:
+            case 61:
                 {
                 alt35=1;
                 }
                 break;
-            case 57:
+            case 62:
                 {
                 alt35=2;
                 }
                 break;
-            case 58:
+            case 63:
                 {
                 alt35=3;
                 }
                 break;
-            case 59:
+            case 64:
                 {
                 alt35=4;
                 }
                 break;
-            case 60:
+            case 65:
                 {
                 alt35=5;
                 }
                 break;
-            case 61:
+            case 66:
                 {
                 alt35=6;
                 }
                 break;
-            case 62:
+            case 67:
                 {
                 alt35=7;
                 }
                 break;
-            case 63:
+            case 68:
                 {
                 alt35=8;
                 }
                 break;
-            case 64:
+            case 69:
                 {
                 alt35=9;
                 }
                 break;
-            case 65:
+            case 70:
                 {
                 alt35=10;
                 }
                 break;
-            case 66:
+            case 71:
                 {
                 alt35=11;
                 }
                 break;
-            case 67:
+            case 72:
                 {
                 alt35=12;
                 }
                 break;
-            case 68:
+            case 73:
                 {
                 alt35=13;
                 }
                 break;
-            case 69:
+            case 74:
                 {
                 alt35=14;
                 }
                 break;
-            case 70:
+            case 75:
                 {
                 alt35=15;
                 }
                 break;
-            case 71:
+            case 76:
                 {
                 alt35=16;
                 }
                 break;
-            case 72:
+            case 77:
                 {
                 alt35=17;
                 }
                 break;
-            case 73:
+            case 78:
                 {
                 alt35=18;
                 }
                 break;
-            case 74:
+            case 79:
                 {
                 alt35=19;
                 }
                 break;
-            case 75:
+            case 80:
                 {
                 alt35=20;
                 }
                 break;
-            case 76:
+            case 81:
                 {
                 alt35=21;
                 }
                 break;
-            case 77:
+            case 82:
                 {
                 alt35=22;
                 }
                 break;
-            case 78:
+            case 83:
                 {
                 alt35=23;
                 }
                 break;
-            case 79:
+            case 84:
                 {
                 alt35=24;
                 }
                 break;
-            case 80:
+            case 85:
                 {
                 alt35=25;
                 }
                 break;
-            case 81:
+            case 86:
                 {
                 alt35=26;
                 }
                 break;
-            case 82:
+            case 87:
                 {
                 alt35=27;
                 }
                 break;
-            case 83:
+            case 88:
                 {
                 alt35=28;
                 }
                 break;
-            case 84:
+            case 89:
                 {
                 alt35=29;
                 }
                 break;
-            case 85:
+            case 90:
                 {
                 alt35=30;
                 }
                 break;
-            case 86:
+            case 91:
                 {
                 alt35=31;
                 }
                 break;
-            case 87:
+            case 92:
                 {
                 alt35=32;
                 }
                 break;
-            case 88:
+            case 93:
                 {
                 alt35=33;
                 }
                 break;
-            case 89:
+            case 94:
                 {
                 alt35=34;
                 }
                 break;
-            case 90:
+            case 95:
                 {
                 alt35=35;
                 }
                 break;
-            case 91:
+            case 96:
                 {
                 alt35=36;
                 }
                 break;
-            case 92:
+            case 97:
                 {
                 alt35=37;
                 }
                 break;
-            case 93:
+            case 98:
                 {
                 alt35=38;
                 }
                 break;
-            case 94:
+            case 99:
                 {
                 alt35=39;
                 }
                 break;
-            case 95:
+            case 100:
                 {
                 alt35=40;
                 }
                 break;
-            case 96:
+            case 101:
                 {
                 alt35=41;
                 }
                 break;
-            case 97:
+            case 102:
                 {
                 alt35=42;
                 }
                 break;
-            case 98:
+            case 103:
                 {
                 alt35=43;
                 }
                 break;
-            case 99:
+            case 104:
                 {
                 alt35=44;
                 }
                 break;
-            case 100:
+            case 105:
                 {
                 alt35=45;
                 }
                 break;
-            case 101:
+            case 106:
                 {
                 alt35=46;
                 }
                 break;
-            case 102:
+            case 107:
                 {
                 alt35=47;
                 }
                 break;
-            case 103:
+            case 108:
                 {
                 alt35=48;
                 }
@@ -5545,16 +5680,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
             switch (alt35) {
                 case 1 :
-                    // InternalRailSL.g:1525:2: ( ( 'KH_ST_0' ) )
+                    // InternalRailSL.g:1555:2: ( ( 'KH_ST_0' ) )
                     {
-                    // InternalRailSL.g:1525:2: ( ( 'KH_ST_0' ) )
-                    // InternalRailSL.g:1526:3: ( 'KH_ST_0' )
+                    // InternalRailSL.g:1555:2: ( ( 'KH_ST_0' ) )
+                    // InternalRailSL.g:1556:3: ( 'KH_ST_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_ST_0EnumLiteralDeclaration_0()); 
-                    // InternalRailSL.g:1527:3: ( 'KH_ST_0' )
-                    // InternalRailSL.g:1527:4: 'KH_ST_0'
+                    // InternalRailSL.g:1557:3: ( 'KH_ST_0' )
+                    // InternalRailSL.g:1557:4: 'KH_ST_0'
                     {
-                    match(input,56,FOLLOW_2); 
+                    match(input,61,FOLLOW_2); 
 
                     }
 
@@ -5566,16 +5701,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 2 :
-                    // InternalRailSL.g:1531:2: ( ( 'KH_ST_1' ) )
+                    // InternalRailSL.g:1561:2: ( ( 'KH_ST_1' ) )
                     {
-                    // InternalRailSL.g:1531:2: ( ( 'KH_ST_1' ) )
-                    // InternalRailSL.g:1532:3: ( 'KH_ST_1' )
+                    // InternalRailSL.g:1561:2: ( ( 'KH_ST_1' ) )
+                    // InternalRailSL.g:1562:3: ( 'KH_ST_1' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_ST_1EnumLiteralDeclaration_1()); 
-                    // InternalRailSL.g:1533:3: ( 'KH_ST_1' )
-                    // InternalRailSL.g:1533:4: 'KH_ST_1'
+                    // InternalRailSL.g:1563:3: ( 'KH_ST_1' )
+                    // InternalRailSL.g:1563:4: 'KH_ST_1'
                     {
-                    match(input,57,FOLLOW_2); 
+                    match(input,62,FOLLOW_2); 
 
                     }
 
@@ -5587,16 +5722,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 3 :
-                    // InternalRailSL.g:1537:2: ( ( 'KH_ST_2' ) )
+                    // InternalRailSL.g:1567:2: ( ( 'KH_ST_2' ) )
                     {
-                    // InternalRailSL.g:1537:2: ( ( 'KH_ST_2' ) )
-                    // InternalRailSL.g:1538:3: ( 'KH_ST_2' )
+                    // InternalRailSL.g:1567:2: ( ( 'KH_ST_2' ) )
+                    // InternalRailSL.g:1568:3: ( 'KH_ST_2' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_ST_2EnumLiteralDeclaration_2()); 
-                    // InternalRailSL.g:1539:3: ( 'KH_ST_2' )
-                    // InternalRailSL.g:1539:4: 'KH_ST_2'
+                    // InternalRailSL.g:1569:3: ( 'KH_ST_2' )
+                    // InternalRailSL.g:1569:4: 'KH_ST_2'
                     {
-                    match(input,58,FOLLOW_2); 
+                    match(input,63,FOLLOW_2); 
 
                     }
 
@@ -5608,16 +5743,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 4 :
-                    // InternalRailSL.g:1543:2: ( ( 'KH_ST_3' ) )
+                    // InternalRailSL.g:1573:2: ( ( 'KH_ST_3' ) )
                     {
-                    // InternalRailSL.g:1543:2: ( ( 'KH_ST_3' ) )
-                    // InternalRailSL.g:1544:3: ( 'KH_ST_3' )
+                    // InternalRailSL.g:1573:2: ( ( 'KH_ST_3' ) )
+                    // InternalRailSL.g:1574:3: ( 'KH_ST_3' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_ST_3EnumLiteralDeclaration_3()); 
-                    // InternalRailSL.g:1545:3: ( 'KH_ST_3' )
-                    // InternalRailSL.g:1545:4: 'KH_ST_3'
+                    // InternalRailSL.g:1575:3: ( 'KH_ST_3' )
+                    // InternalRailSL.g:1575:4: 'KH_ST_3'
                     {
-                    match(input,59,FOLLOW_2); 
+                    match(input,64,FOLLOW_2); 
 
                     }
 
@@ -5629,16 +5764,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 5 :
-                    // InternalRailSL.g:1549:2: ( ( 'KH_ST_4' ) )
+                    // InternalRailSL.g:1579:2: ( ( 'KH_ST_4' ) )
                     {
-                    // InternalRailSL.g:1549:2: ( ( 'KH_ST_4' ) )
-                    // InternalRailSL.g:1550:3: ( 'KH_ST_4' )
+                    // InternalRailSL.g:1579:2: ( ( 'KH_ST_4' ) )
+                    // InternalRailSL.g:1580:3: ( 'KH_ST_4' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_ST_4EnumLiteralDeclaration_4()); 
-                    // InternalRailSL.g:1551:3: ( 'KH_ST_4' )
-                    // InternalRailSL.g:1551:4: 'KH_ST_4'
+                    // InternalRailSL.g:1581:3: ( 'KH_ST_4' )
+                    // InternalRailSL.g:1581:4: 'KH_ST_4'
                     {
-                    match(input,60,FOLLOW_2); 
+                    match(input,65,FOLLOW_2); 
 
                     }
 
@@ -5650,16 +5785,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 6 :
-                    // InternalRailSL.g:1555:2: ( ( 'KH_ST_5' ) )
+                    // InternalRailSL.g:1585:2: ( ( 'KH_ST_5' ) )
                     {
-                    // InternalRailSL.g:1555:2: ( ( 'KH_ST_5' ) )
-                    // InternalRailSL.g:1556:3: ( 'KH_ST_5' )
+                    // InternalRailSL.g:1585:2: ( ( 'KH_ST_5' ) )
+                    // InternalRailSL.g:1586:3: ( 'KH_ST_5' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_ST_5EnumLiteralDeclaration_5()); 
-                    // InternalRailSL.g:1557:3: ( 'KH_ST_5' )
-                    // InternalRailSL.g:1557:4: 'KH_ST_5'
+                    // InternalRailSL.g:1587:3: ( 'KH_ST_5' )
+                    // InternalRailSL.g:1587:4: 'KH_ST_5'
                     {
-                    match(input,61,FOLLOW_2); 
+                    match(input,66,FOLLOW_2); 
 
                     }
 
@@ -5671,16 +5806,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 7 :
-                    // InternalRailSL.g:1561:2: ( ( 'KH_ST_6' ) )
+                    // InternalRailSL.g:1591:2: ( ( 'KH_ST_6' ) )
                     {
-                    // InternalRailSL.g:1561:2: ( ( 'KH_ST_6' ) )
-                    // InternalRailSL.g:1562:3: ( 'KH_ST_6' )
+                    // InternalRailSL.g:1591:2: ( ( 'KH_ST_6' ) )
+                    // InternalRailSL.g:1592:3: ( 'KH_ST_6' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_ST_6EnumLiteralDeclaration_6()); 
-                    // InternalRailSL.g:1563:3: ( 'KH_ST_6' )
-                    // InternalRailSL.g:1563:4: 'KH_ST_6'
+                    // InternalRailSL.g:1593:3: ( 'KH_ST_6' )
+                    // InternalRailSL.g:1593:4: 'KH_ST_6'
                     {
-                    match(input,62,FOLLOW_2); 
+                    match(input,67,FOLLOW_2); 
 
                     }
 
@@ -5692,16 +5827,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 8 :
-                    // InternalRailSL.g:1567:2: ( ( 'KH_LN_0' ) )
+                    // InternalRailSL.g:1597:2: ( ( 'KH_LN_0' ) )
                     {
-                    // InternalRailSL.g:1567:2: ( ( 'KH_LN_0' ) )
-                    // InternalRailSL.g:1568:3: ( 'KH_LN_0' )
+                    // InternalRailSL.g:1597:2: ( ( 'KH_LN_0' ) )
+                    // InternalRailSL.g:1598:3: ( 'KH_LN_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_LN_0EnumLiteralDeclaration_7()); 
-                    // InternalRailSL.g:1569:3: ( 'KH_LN_0' )
-                    // InternalRailSL.g:1569:4: 'KH_LN_0'
+                    // InternalRailSL.g:1599:3: ( 'KH_LN_0' )
+                    // InternalRailSL.g:1599:4: 'KH_LN_0'
                     {
-                    match(input,63,FOLLOW_2); 
+                    match(input,68,FOLLOW_2); 
 
                     }
 
@@ -5713,16 +5848,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 9 :
-                    // InternalRailSL.g:1573:2: ( ( 'KH_LN_1' ) )
+                    // InternalRailSL.g:1603:2: ( ( 'KH_LN_1' ) )
                     {
-                    // InternalRailSL.g:1573:2: ( ( 'KH_LN_1' ) )
-                    // InternalRailSL.g:1574:3: ( 'KH_LN_1' )
+                    // InternalRailSL.g:1603:2: ( ( 'KH_LN_1' ) )
+                    // InternalRailSL.g:1604:3: ( 'KH_LN_1' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_LN_1EnumLiteralDeclaration_8()); 
-                    // InternalRailSL.g:1575:3: ( 'KH_LN_1' )
-                    // InternalRailSL.g:1575:4: 'KH_LN_1'
+                    // InternalRailSL.g:1605:3: ( 'KH_LN_1' )
+                    // InternalRailSL.g:1605:4: 'KH_LN_1'
                     {
-                    match(input,64,FOLLOW_2); 
+                    match(input,69,FOLLOW_2); 
 
                     }
 
@@ -5734,16 +5869,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 10 :
-                    // InternalRailSL.g:1579:2: ( ( 'KH_LN_2' ) )
+                    // InternalRailSL.g:1609:2: ( ( 'KH_LN_2' ) )
                     {
-                    // InternalRailSL.g:1579:2: ( ( 'KH_LN_2' ) )
-                    // InternalRailSL.g:1580:3: ( 'KH_LN_2' )
+                    // InternalRailSL.g:1609:2: ( ( 'KH_LN_2' ) )
+                    // InternalRailSL.g:1610:3: ( 'KH_LN_2' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_LN_2EnumLiteralDeclaration_9()); 
-                    // InternalRailSL.g:1581:3: ( 'KH_LN_2' )
-                    // InternalRailSL.g:1581:4: 'KH_LN_2'
+                    // InternalRailSL.g:1611:3: ( 'KH_LN_2' )
+                    // InternalRailSL.g:1611:4: 'KH_LN_2'
                     {
-                    match(input,65,FOLLOW_2); 
+                    match(input,70,FOLLOW_2); 
 
                     }
 
@@ -5755,16 +5890,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 11 :
-                    // InternalRailSL.g:1585:2: ( ( 'KH_LN_3' ) )
+                    // InternalRailSL.g:1615:2: ( ( 'KH_LN_3' ) )
                     {
-                    // InternalRailSL.g:1585:2: ( ( 'KH_LN_3' ) )
-                    // InternalRailSL.g:1586:3: ( 'KH_LN_3' )
+                    // InternalRailSL.g:1615:2: ( ( 'KH_LN_3' ) )
+                    // InternalRailSL.g:1616:3: ( 'KH_LN_3' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_LN_3EnumLiteralDeclaration_10()); 
-                    // InternalRailSL.g:1587:3: ( 'KH_LN_3' )
-                    // InternalRailSL.g:1587:4: 'KH_LN_3'
+                    // InternalRailSL.g:1617:3: ( 'KH_LN_3' )
+                    // InternalRailSL.g:1617:4: 'KH_LN_3'
                     {
-                    match(input,66,FOLLOW_2); 
+                    match(input,71,FOLLOW_2); 
 
                     }
 
@@ -5776,16 +5911,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 12 :
-                    // InternalRailSL.g:1591:2: ( ( 'KH_LN_4' ) )
+                    // InternalRailSL.g:1621:2: ( ( 'KH_LN_4' ) )
                     {
-                    // InternalRailSL.g:1591:2: ( ( 'KH_LN_4' ) )
-                    // InternalRailSL.g:1592:3: ( 'KH_LN_4' )
+                    // InternalRailSL.g:1621:2: ( ( 'KH_LN_4' ) )
+                    // InternalRailSL.g:1622:3: ( 'KH_LN_4' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_LN_4EnumLiteralDeclaration_11()); 
-                    // InternalRailSL.g:1593:3: ( 'KH_LN_4' )
-                    // InternalRailSL.g:1593:4: 'KH_LN_4'
+                    // InternalRailSL.g:1623:3: ( 'KH_LN_4' )
+                    // InternalRailSL.g:1623:4: 'KH_LN_4'
                     {
-                    match(input,67,FOLLOW_2); 
+                    match(input,72,FOLLOW_2); 
 
                     }
 
@@ -5797,16 +5932,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 13 :
-                    // InternalRailSL.g:1597:2: ( ( 'KH_LN_5' ) )
+                    // InternalRailSL.g:1627:2: ( ( 'KH_LN_5' ) )
                     {
-                    // InternalRailSL.g:1597:2: ( ( 'KH_LN_5' ) )
-                    // InternalRailSL.g:1598:3: ( 'KH_LN_5' )
+                    // InternalRailSL.g:1627:2: ( ( 'KH_LN_5' ) )
+                    // InternalRailSL.g:1628:3: ( 'KH_LN_5' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_LN_5EnumLiteralDeclaration_12()); 
-                    // InternalRailSL.g:1599:3: ( 'KH_LN_5' )
-                    // InternalRailSL.g:1599:4: 'KH_LN_5'
+                    // InternalRailSL.g:1629:3: ( 'KH_LN_5' )
+                    // InternalRailSL.g:1629:4: 'KH_LN_5'
                     {
-                    match(input,68,FOLLOW_2); 
+                    match(input,73,FOLLOW_2); 
 
                     }
 
@@ -5818,16 +5953,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 14 :
-                    // InternalRailSL.g:1603:2: ( ( 'KH_LN_6' ) )
+                    // InternalRailSL.g:1633:2: ( ( 'KH_LN_6' ) )
                     {
-                    // InternalRailSL.g:1603:2: ( ( 'KH_LN_6' ) )
-                    // InternalRailSL.g:1604:3: ( 'KH_LN_6' )
+                    // InternalRailSL.g:1633:2: ( ( 'KH_LN_6' ) )
+                    // InternalRailSL.g:1634:3: ( 'KH_LN_6' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_LN_6EnumLiteralDeclaration_13()); 
-                    // InternalRailSL.g:1605:3: ( 'KH_LN_6' )
-                    // InternalRailSL.g:1605:4: 'KH_LN_6'
+                    // InternalRailSL.g:1635:3: ( 'KH_LN_6' )
+                    // InternalRailSL.g:1635:4: 'KH_LN_6'
                     {
-                    match(input,69,FOLLOW_2); 
+                    match(input,74,FOLLOW_2); 
 
                     }
 
@@ -5839,16 +5974,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 15 :
-                    // InternalRailSL.g:1609:2: ( ( 'KH_LN_7' ) )
+                    // InternalRailSL.g:1639:2: ( ( 'KH_LN_7' ) )
                     {
-                    // InternalRailSL.g:1609:2: ( ( 'KH_LN_7' ) )
-                    // InternalRailSL.g:1610:3: ( 'KH_LN_7' )
+                    // InternalRailSL.g:1639:2: ( ( 'KH_LN_7' ) )
+                    // InternalRailSL.g:1640:3: ( 'KH_LN_7' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_LN_7EnumLiteralDeclaration_14()); 
-                    // InternalRailSL.g:1611:3: ( 'KH_LN_7' )
-                    // InternalRailSL.g:1611:4: 'KH_LN_7'
+                    // InternalRailSL.g:1641:3: ( 'KH_LN_7' )
+                    // InternalRailSL.g:1641:4: 'KH_LN_7'
                     {
-                    match(input,70,FOLLOW_2); 
+                    match(input,75,FOLLOW_2); 
 
                     }
 
@@ -5860,16 +5995,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 16 :
-                    // InternalRailSL.g:1615:2: ( ( 'KH_LN_8' ) )
+                    // InternalRailSL.g:1645:2: ( ( 'KH_LN_8' ) )
                     {
-                    // InternalRailSL.g:1615:2: ( ( 'KH_LN_8' ) )
-                    // InternalRailSL.g:1616:3: ( 'KH_LN_8' )
+                    // InternalRailSL.g:1645:2: ( ( 'KH_LN_8' ) )
+                    // InternalRailSL.g:1646:3: ( 'KH_LN_8' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKH_LN_8EnumLiteralDeclaration_15()); 
-                    // InternalRailSL.g:1617:3: ( 'KH_LN_8' )
-                    // InternalRailSL.g:1617:4: 'KH_LN_8'
+                    // InternalRailSL.g:1647:3: ( 'KH_LN_8' )
+                    // InternalRailSL.g:1647:4: 'KH_LN_8'
                     {
-                    match(input,71,FOLLOW_2); 
+                    match(input,76,FOLLOW_2); 
 
                     }
 
@@ -5881,16 +6016,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 17 :
-                    // InternalRailSL.g:1621:2: ( ( 'KIO_LN_0' ) )
+                    // InternalRailSL.g:1651:2: ( ( 'KIO_LN_0' ) )
                     {
-                    // InternalRailSL.g:1621:2: ( ( 'KIO_LN_0' ) )
-                    // InternalRailSL.g:1622:3: ( 'KIO_LN_0' )
+                    // InternalRailSL.g:1651:2: ( ( 'KIO_LN_0' ) )
+                    // InternalRailSL.g:1652:3: ( 'KIO_LN_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKIO_LN_0EnumLiteralDeclaration_16()); 
-                    // InternalRailSL.g:1623:3: ( 'KIO_LN_0' )
-                    // InternalRailSL.g:1623:4: 'KIO_LN_0'
+                    // InternalRailSL.g:1653:3: ( 'KIO_LN_0' )
+                    // InternalRailSL.g:1653:4: 'KIO_LN_0'
                     {
-                    match(input,72,FOLLOW_2); 
+                    match(input,77,FOLLOW_2); 
 
                     }
 
@@ -5902,16 +6037,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 18 :
-                    // InternalRailSL.g:1627:2: ( ( 'KIO_LN_1' ) )
+                    // InternalRailSL.g:1657:2: ( ( 'KIO_LN_1' ) )
                     {
-                    // InternalRailSL.g:1627:2: ( ( 'KIO_LN_1' ) )
-                    // InternalRailSL.g:1628:3: ( 'KIO_LN_1' )
+                    // InternalRailSL.g:1657:2: ( ( 'KIO_LN_1' ) )
+                    // InternalRailSL.g:1658:3: ( 'KIO_LN_1' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getKIO_LN_1EnumLiteralDeclaration_17()); 
-                    // InternalRailSL.g:1629:3: ( 'KIO_LN_1' )
-                    // InternalRailSL.g:1629:4: 'KIO_LN_1'
+                    // InternalRailSL.g:1659:3: ( 'KIO_LN_1' )
+                    // InternalRailSL.g:1659:4: 'KIO_LN_1'
                     {
-                    match(input,73,FOLLOW_2); 
+                    match(input,78,FOLLOW_2); 
 
                     }
 
@@ -5923,16 +6058,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 19 :
-                    // InternalRailSL.g:1633:2: ( ( 'OC_ST_0' ) )
+                    // InternalRailSL.g:1663:2: ( ( 'OC_ST_0' ) )
                     {
-                    // InternalRailSL.g:1633:2: ( ( 'OC_ST_0' ) )
-                    // InternalRailSL.g:1634:3: ( 'OC_ST_0' )
+                    // InternalRailSL.g:1663:2: ( ( 'OC_ST_0' ) )
+                    // InternalRailSL.g:1664:3: ( 'OC_ST_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_ST_0EnumLiteralDeclaration_18()); 
-                    // InternalRailSL.g:1635:3: ( 'OC_ST_0' )
-                    // InternalRailSL.g:1635:4: 'OC_ST_0'
+                    // InternalRailSL.g:1665:3: ( 'OC_ST_0' )
+                    // InternalRailSL.g:1665:4: 'OC_ST_0'
                     {
-                    match(input,74,FOLLOW_2); 
+                    match(input,79,FOLLOW_2); 
 
                     }
 
@@ -5944,16 +6079,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 20 :
-                    // InternalRailSL.g:1639:2: ( ( 'OC_ST_1' ) )
+                    // InternalRailSL.g:1669:2: ( ( 'OC_ST_1' ) )
                     {
-                    // InternalRailSL.g:1639:2: ( ( 'OC_ST_1' ) )
-                    // InternalRailSL.g:1640:3: ( 'OC_ST_1' )
+                    // InternalRailSL.g:1669:2: ( ( 'OC_ST_1' ) )
+                    // InternalRailSL.g:1670:3: ( 'OC_ST_1' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_ST_1EnumLiteralDeclaration_19()); 
-                    // InternalRailSL.g:1641:3: ( 'OC_ST_1' )
-                    // InternalRailSL.g:1641:4: 'OC_ST_1'
+                    // InternalRailSL.g:1671:3: ( 'OC_ST_1' )
+                    // InternalRailSL.g:1671:4: 'OC_ST_1'
                     {
-                    match(input,75,FOLLOW_2); 
+                    match(input,80,FOLLOW_2); 
 
                     }
 
@@ -5965,16 +6100,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 21 :
-                    // InternalRailSL.g:1645:2: ( ( 'OC_ST_2' ) )
+                    // InternalRailSL.g:1675:2: ( ( 'OC_ST_2' ) )
                     {
-                    // InternalRailSL.g:1645:2: ( ( 'OC_ST_2' ) )
-                    // InternalRailSL.g:1646:3: ( 'OC_ST_2' )
+                    // InternalRailSL.g:1675:2: ( ( 'OC_ST_2' ) )
+                    // InternalRailSL.g:1676:3: ( 'OC_ST_2' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_ST_2EnumLiteralDeclaration_20()); 
-                    // InternalRailSL.g:1647:3: ( 'OC_ST_2' )
-                    // InternalRailSL.g:1647:4: 'OC_ST_2'
+                    // InternalRailSL.g:1677:3: ( 'OC_ST_2' )
+                    // InternalRailSL.g:1677:4: 'OC_ST_2'
                     {
-                    match(input,76,FOLLOW_2); 
+                    match(input,81,FOLLOW_2); 
 
                     }
 
@@ -5986,16 +6121,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 22 :
-                    // InternalRailSL.g:1651:2: ( ( 'OC_ST_3' ) )
+                    // InternalRailSL.g:1681:2: ( ( 'OC_ST_3' ) )
                     {
-                    // InternalRailSL.g:1651:2: ( ( 'OC_ST_3' ) )
-                    // InternalRailSL.g:1652:3: ( 'OC_ST_3' )
+                    // InternalRailSL.g:1681:2: ( ( 'OC_ST_3' ) )
+                    // InternalRailSL.g:1682:3: ( 'OC_ST_3' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_ST_3EnumLiteralDeclaration_21()); 
-                    // InternalRailSL.g:1653:3: ( 'OC_ST_3' )
-                    // InternalRailSL.g:1653:4: 'OC_ST_3'
+                    // InternalRailSL.g:1683:3: ( 'OC_ST_3' )
+                    // InternalRailSL.g:1683:4: 'OC_ST_3'
                     {
-                    match(input,77,FOLLOW_2); 
+                    match(input,82,FOLLOW_2); 
 
                     }
 
@@ -6007,16 +6142,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 23 :
-                    // InternalRailSL.g:1657:2: ( ( 'OC_ST_4' ) )
+                    // InternalRailSL.g:1687:2: ( ( 'OC_ST_4' ) )
                     {
-                    // InternalRailSL.g:1657:2: ( ( 'OC_ST_4' ) )
-                    // InternalRailSL.g:1658:3: ( 'OC_ST_4' )
+                    // InternalRailSL.g:1687:2: ( ( 'OC_ST_4' ) )
+                    // InternalRailSL.g:1688:3: ( 'OC_ST_4' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_ST_4EnumLiteralDeclaration_22()); 
-                    // InternalRailSL.g:1659:3: ( 'OC_ST_4' )
-                    // InternalRailSL.g:1659:4: 'OC_ST_4'
+                    // InternalRailSL.g:1689:3: ( 'OC_ST_4' )
+                    // InternalRailSL.g:1689:4: 'OC_ST_4'
                     {
-                    match(input,78,FOLLOW_2); 
+                    match(input,83,FOLLOW_2); 
 
                     }
 
@@ -6028,16 +6163,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 24 :
-                    // InternalRailSL.g:1663:2: ( ( 'OC_LN_0' ) )
+                    // InternalRailSL.g:1693:2: ( ( 'OC_LN_0' ) )
                     {
-                    // InternalRailSL.g:1663:2: ( ( 'OC_LN_0' ) )
-                    // InternalRailSL.g:1664:3: ( 'OC_LN_0' )
+                    // InternalRailSL.g:1693:2: ( ( 'OC_LN_0' ) )
+                    // InternalRailSL.g:1694:3: ( 'OC_LN_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_LN_0EnumLiteralDeclaration_23()); 
-                    // InternalRailSL.g:1665:3: ( 'OC_LN_0' )
-                    // InternalRailSL.g:1665:4: 'OC_LN_0'
+                    // InternalRailSL.g:1695:3: ( 'OC_LN_0' )
+                    // InternalRailSL.g:1695:4: 'OC_LN_0'
                     {
-                    match(input,79,FOLLOW_2); 
+                    match(input,84,FOLLOW_2); 
 
                     }
 
@@ -6049,16 +6184,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 25 :
-                    // InternalRailSL.g:1669:2: ( ( 'OC_LN_1' ) )
+                    // InternalRailSL.g:1699:2: ( ( 'OC_LN_1' ) )
                     {
-                    // InternalRailSL.g:1669:2: ( ( 'OC_LN_1' ) )
-                    // InternalRailSL.g:1670:3: ( 'OC_LN_1' )
+                    // InternalRailSL.g:1699:2: ( ( 'OC_LN_1' ) )
+                    // InternalRailSL.g:1700:3: ( 'OC_LN_1' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_LN_1EnumLiteralDeclaration_24()); 
-                    // InternalRailSL.g:1671:3: ( 'OC_LN_1' )
-                    // InternalRailSL.g:1671:4: 'OC_LN_1'
+                    // InternalRailSL.g:1701:3: ( 'OC_LN_1' )
+                    // InternalRailSL.g:1701:4: 'OC_LN_1'
                     {
-                    match(input,80,FOLLOW_2); 
+                    match(input,85,FOLLOW_2); 
 
                     }
 
@@ -6070,16 +6205,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 26 :
-                    // InternalRailSL.g:1675:2: ( ( 'OC_LN_2' ) )
+                    // InternalRailSL.g:1705:2: ( ( 'OC_LN_2' ) )
                     {
-                    // InternalRailSL.g:1675:2: ( ( 'OC_LN_2' ) )
-                    // InternalRailSL.g:1676:3: ( 'OC_LN_2' )
+                    // InternalRailSL.g:1705:2: ( ( 'OC_LN_2' ) )
+                    // InternalRailSL.g:1706:3: ( 'OC_LN_2' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_LN_2EnumLiteralDeclaration_25()); 
-                    // InternalRailSL.g:1677:3: ( 'OC_LN_2' )
-                    // InternalRailSL.g:1677:4: 'OC_LN_2'
+                    // InternalRailSL.g:1707:3: ( 'OC_LN_2' )
+                    // InternalRailSL.g:1707:4: 'OC_LN_2'
                     {
-                    match(input,81,FOLLOW_2); 
+                    match(input,86,FOLLOW_2); 
 
                     }
 
@@ -6091,16 +6226,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 27 :
-                    // InternalRailSL.g:1681:2: ( ( 'OC_LN_3' ) )
+                    // InternalRailSL.g:1711:2: ( ( 'OC_LN_3' ) )
                     {
-                    // InternalRailSL.g:1681:2: ( ( 'OC_LN_3' ) )
-                    // InternalRailSL.g:1682:3: ( 'OC_LN_3' )
+                    // InternalRailSL.g:1711:2: ( ( 'OC_LN_3' ) )
+                    // InternalRailSL.g:1712:3: ( 'OC_LN_3' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_LN_3EnumLiteralDeclaration_26()); 
-                    // InternalRailSL.g:1683:3: ( 'OC_LN_3' )
-                    // InternalRailSL.g:1683:4: 'OC_LN_3'
+                    // InternalRailSL.g:1713:3: ( 'OC_LN_3' )
+                    // InternalRailSL.g:1713:4: 'OC_LN_3'
                     {
-                    match(input,82,FOLLOW_2); 
+                    match(input,87,FOLLOW_2); 
 
                     }
 
@@ -6112,16 +6247,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 28 :
-                    // InternalRailSL.g:1687:2: ( ( 'OC_LN_4' ) )
+                    // InternalRailSL.g:1717:2: ( ( 'OC_LN_4' ) )
                     {
-                    // InternalRailSL.g:1687:2: ( ( 'OC_LN_4' ) )
-                    // InternalRailSL.g:1688:3: ( 'OC_LN_4' )
+                    // InternalRailSL.g:1717:2: ( ( 'OC_LN_4' ) )
+                    // InternalRailSL.g:1718:3: ( 'OC_LN_4' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_LN_4EnumLiteralDeclaration_27()); 
-                    // InternalRailSL.g:1689:3: ( 'OC_LN_4' )
-                    // InternalRailSL.g:1689:4: 'OC_LN_4'
+                    // InternalRailSL.g:1719:3: ( 'OC_LN_4' )
+                    // InternalRailSL.g:1719:4: 'OC_LN_4'
                     {
-                    match(input,83,FOLLOW_2); 
+                    match(input,88,FOLLOW_2); 
 
                     }
 
@@ -6133,16 +6268,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 29 :
-                    // InternalRailSL.g:1693:2: ( ( 'OC_LN_5' ) )
+                    // InternalRailSL.g:1723:2: ( ( 'OC_LN_5' ) )
                     {
-                    // InternalRailSL.g:1693:2: ( ( 'OC_LN_5' ) )
-                    // InternalRailSL.g:1694:3: ( 'OC_LN_5' )
+                    // InternalRailSL.g:1723:2: ( ( 'OC_LN_5' ) )
+                    // InternalRailSL.g:1724:3: ( 'OC_LN_5' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_LN_5EnumLiteralDeclaration_28()); 
-                    // InternalRailSL.g:1695:3: ( 'OC_LN_5' )
-                    // InternalRailSL.g:1695:4: 'OC_LN_5'
+                    // InternalRailSL.g:1725:3: ( 'OC_LN_5' )
+                    // InternalRailSL.g:1725:4: 'OC_LN_5'
                     {
-                    match(input,84,FOLLOW_2); 
+                    match(input,89,FOLLOW_2); 
 
                     }
 
@@ -6154,16 +6289,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 30 :
-                    // InternalRailSL.g:1699:2: ( ( 'OC_JCT_0' ) )
+                    // InternalRailSL.g:1729:2: ( ( 'OC_JCT_0' ) )
                     {
-                    // InternalRailSL.g:1699:2: ( ( 'OC_JCT_0' ) )
-                    // InternalRailSL.g:1700:3: ( 'OC_JCT_0' )
+                    // InternalRailSL.g:1729:2: ( ( 'OC_JCT_0' ) )
+                    // InternalRailSL.g:1730:3: ( 'OC_JCT_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOC_JCT_0EnumLiteralDeclaration_29()); 
-                    // InternalRailSL.g:1701:3: ( 'OC_JCT_0' )
-                    // InternalRailSL.g:1701:4: 'OC_JCT_0'
+                    // InternalRailSL.g:1731:3: ( 'OC_JCT_0' )
+                    // InternalRailSL.g:1731:4: 'OC_JCT_0'
                     {
-                    match(input,85,FOLLOW_2); 
+                    match(input,90,FOLLOW_2); 
 
                     }
 
@@ -6175,16 +6310,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 31 :
-                    // InternalRailSL.g:1705:2: ( ( 'IC_JCT_0' ) )
+                    // InternalRailSL.g:1735:2: ( ( 'IC_JCT_0' ) )
                     {
-                    // InternalRailSL.g:1705:2: ( ( 'IC_JCT_0' ) )
-                    // InternalRailSL.g:1706:3: ( 'IC_JCT_0' )
+                    // InternalRailSL.g:1735:2: ( ( 'IC_JCT_0' ) )
+                    // InternalRailSL.g:1736:3: ( 'IC_JCT_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_JCT_0EnumLiteralDeclaration_30()); 
-                    // InternalRailSL.g:1707:3: ( 'IC_JCT_0' )
-                    // InternalRailSL.g:1707:4: 'IC_JCT_0'
+                    // InternalRailSL.g:1737:3: ( 'IC_JCT_0' )
+                    // InternalRailSL.g:1737:4: 'IC_JCT_0'
                     {
-                    match(input,86,FOLLOW_2); 
+                    match(input,91,FOLLOW_2); 
 
                     }
 
@@ -6196,16 +6331,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 32 :
-                    // InternalRailSL.g:1711:2: ( ( 'IC_LN_0' ) )
+                    // InternalRailSL.g:1741:2: ( ( 'IC_LN_0' ) )
                     {
-                    // InternalRailSL.g:1711:2: ( ( 'IC_LN_0' ) )
-                    // InternalRailSL.g:1712:3: ( 'IC_LN_0' )
+                    // InternalRailSL.g:1741:2: ( ( 'IC_LN_0' ) )
+                    // InternalRailSL.g:1742:3: ( 'IC_LN_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_LN_0EnumLiteralDeclaration_31()); 
-                    // InternalRailSL.g:1713:3: ( 'IC_LN_0' )
-                    // InternalRailSL.g:1713:4: 'IC_LN_0'
+                    // InternalRailSL.g:1743:3: ( 'IC_LN_0' )
+                    // InternalRailSL.g:1743:4: 'IC_LN_0'
                     {
-                    match(input,87,FOLLOW_2); 
+                    match(input,92,FOLLOW_2); 
 
                     }
 
@@ -6217,16 +6352,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 33 :
-                    // InternalRailSL.g:1717:2: ( ( 'IC_LN_1' ) )
+                    // InternalRailSL.g:1747:2: ( ( 'IC_LN_1' ) )
                     {
-                    // InternalRailSL.g:1717:2: ( ( 'IC_LN_1' ) )
-                    // InternalRailSL.g:1718:3: ( 'IC_LN_1' )
+                    // InternalRailSL.g:1747:2: ( ( 'IC_LN_1' ) )
+                    // InternalRailSL.g:1748:3: ( 'IC_LN_1' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_LN_1EnumLiteralDeclaration_32()); 
-                    // InternalRailSL.g:1719:3: ( 'IC_LN_1' )
-                    // InternalRailSL.g:1719:4: 'IC_LN_1'
+                    // InternalRailSL.g:1749:3: ( 'IC_LN_1' )
+                    // InternalRailSL.g:1749:4: 'IC_LN_1'
                     {
-                    match(input,88,FOLLOW_2); 
+                    match(input,93,FOLLOW_2); 
 
                     }
 
@@ -6238,16 +6373,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 34 :
-                    // InternalRailSL.g:1723:2: ( ( 'IC_LN_2' ) )
+                    // InternalRailSL.g:1753:2: ( ( 'IC_LN_2' ) )
                     {
-                    // InternalRailSL.g:1723:2: ( ( 'IC_LN_2' ) )
-                    // InternalRailSL.g:1724:3: ( 'IC_LN_2' )
+                    // InternalRailSL.g:1753:2: ( ( 'IC_LN_2' ) )
+                    // InternalRailSL.g:1754:3: ( 'IC_LN_2' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_LN_2EnumLiteralDeclaration_33()); 
-                    // InternalRailSL.g:1725:3: ( 'IC_LN_2' )
-                    // InternalRailSL.g:1725:4: 'IC_LN_2'
+                    // InternalRailSL.g:1755:3: ( 'IC_LN_2' )
+                    // InternalRailSL.g:1755:4: 'IC_LN_2'
                     {
-                    match(input,89,FOLLOW_2); 
+                    match(input,94,FOLLOW_2); 
 
                     }
 
@@ -6259,16 +6394,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 35 :
-                    // InternalRailSL.g:1729:2: ( ( 'IC_LN_3' ) )
+                    // InternalRailSL.g:1759:2: ( ( 'IC_LN_3' ) )
                     {
-                    // InternalRailSL.g:1729:2: ( ( 'IC_LN_3' ) )
-                    // InternalRailSL.g:1730:3: ( 'IC_LN_3' )
+                    // InternalRailSL.g:1759:2: ( ( 'IC_LN_3' ) )
+                    // InternalRailSL.g:1760:3: ( 'IC_LN_3' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_LN_3EnumLiteralDeclaration_34()); 
-                    // InternalRailSL.g:1731:3: ( 'IC_LN_3' )
-                    // InternalRailSL.g:1731:4: 'IC_LN_3'
+                    // InternalRailSL.g:1761:3: ( 'IC_LN_3' )
+                    // InternalRailSL.g:1761:4: 'IC_LN_3'
                     {
-                    match(input,90,FOLLOW_2); 
+                    match(input,95,FOLLOW_2); 
 
                     }
 
@@ -6280,16 +6415,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 36 :
-                    // InternalRailSL.g:1735:2: ( ( 'IC_LN_4' ) )
+                    // InternalRailSL.g:1765:2: ( ( 'IC_LN_4' ) )
                     {
-                    // InternalRailSL.g:1735:2: ( ( 'IC_LN_4' ) )
-                    // InternalRailSL.g:1736:3: ( 'IC_LN_4' )
+                    // InternalRailSL.g:1765:2: ( ( 'IC_LN_4' ) )
+                    // InternalRailSL.g:1766:3: ( 'IC_LN_4' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_LN_4EnumLiteralDeclaration_35()); 
-                    // InternalRailSL.g:1737:3: ( 'IC_LN_4' )
-                    // InternalRailSL.g:1737:4: 'IC_LN_4'
+                    // InternalRailSL.g:1767:3: ( 'IC_LN_4' )
+                    // InternalRailSL.g:1767:4: 'IC_LN_4'
                     {
-                    match(input,91,FOLLOW_2); 
+                    match(input,96,FOLLOW_2); 
 
                     }
 
@@ -6301,16 +6436,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 37 :
-                    // InternalRailSL.g:1741:2: ( ( 'IC_LN_5' ) )
+                    // InternalRailSL.g:1771:2: ( ( 'IC_LN_5' ) )
                     {
-                    // InternalRailSL.g:1741:2: ( ( 'IC_LN_5' ) )
-                    // InternalRailSL.g:1742:3: ( 'IC_LN_5' )
+                    // InternalRailSL.g:1771:2: ( ( 'IC_LN_5' ) )
+                    // InternalRailSL.g:1772:3: ( 'IC_LN_5' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_LN_5EnumLiteralDeclaration_36()); 
-                    // InternalRailSL.g:1743:3: ( 'IC_LN_5' )
-                    // InternalRailSL.g:1743:4: 'IC_LN_5'
+                    // InternalRailSL.g:1773:3: ( 'IC_LN_5' )
+                    // InternalRailSL.g:1773:4: 'IC_LN_5'
                     {
-                    match(input,92,FOLLOW_2); 
+                    match(input,97,FOLLOW_2); 
 
                     }
 
@@ -6322,16 +6457,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 38 :
-                    // InternalRailSL.g:1747:2: ( ( 'IC_ST_0' ) )
+                    // InternalRailSL.g:1777:2: ( ( 'IC_ST_0' ) )
                     {
-                    // InternalRailSL.g:1747:2: ( ( 'IC_ST_0' ) )
-                    // InternalRailSL.g:1748:3: ( 'IC_ST_0' )
+                    // InternalRailSL.g:1777:2: ( ( 'IC_ST_0' ) )
+                    // InternalRailSL.g:1778:3: ( 'IC_ST_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_ST_0EnumLiteralDeclaration_37()); 
-                    // InternalRailSL.g:1749:3: ( 'IC_ST_0' )
-                    // InternalRailSL.g:1749:4: 'IC_ST_0'
+                    // InternalRailSL.g:1779:3: ( 'IC_ST_0' )
+                    // InternalRailSL.g:1779:4: 'IC_ST_0'
                     {
-                    match(input,93,FOLLOW_2); 
+                    match(input,98,FOLLOW_2); 
 
                     }
 
@@ -6343,16 +6478,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 39 :
-                    // InternalRailSL.g:1753:2: ( ( 'IC_ST_1' ) )
+                    // InternalRailSL.g:1783:2: ( ( 'IC_ST_1' ) )
                     {
-                    // InternalRailSL.g:1753:2: ( ( 'IC_ST_1' ) )
-                    // InternalRailSL.g:1754:3: ( 'IC_ST_1' )
+                    // InternalRailSL.g:1783:2: ( ( 'IC_ST_1' ) )
+                    // InternalRailSL.g:1784:3: ( 'IC_ST_1' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_ST_1EnumLiteralDeclaration_38()); 
-                    // InternalRailSL.g:1755:3: ( 'IC_ST_1' )
-                    // InternalRailSL.g:1755:4: 'IC_ST_1'
+                    // InternalRailSL.g:1785:3: ( 'IC_ST_1' )
+                    // InternalRailSL.g:1785:4: 'IC_ST_1'
                     {
-                    match(input,94,FOLLOW_2); 
+                    match(input,99,FOLLOW_2); 
 
                     }
 
@@ -6364,16 +6499,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 40 :
-                    // InternalRailSL.g:1759:2: ( ( 'IC_ST_2' ) )
+                    // InternalRailSL.g:1789:2: ( ( 'IC_ST_2' ) )
                     {
-                    // InternalRailSL.g:1759:2: ( ( 'IC_ST_2' ) )
-                    // InternalRailSL.g:1760:3: ( 'IC_ST_2' )
+                    // InternalRailSL.g:1789:2: ( ( 'IC_ST_2' ) )
+                    // InternalRailSL.g:1790:3: ( 'IC_ST_2' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_ST_2EnumLiteralDeclaration_39()); 
-                    // InternalRailSL.g:1761:3: ( 'IC_ST_2' )
-                    // InternalRailSL.g:1761:4: 'IC_ST_2'
+                    // InternalRailSL.g:1791:3: ( 'IC_ST_2' )
+                    // InternalRailSL.g:1791:4: 'IC_ST_2'
                     {
-                    match(input,95,FOLLOW_2); 
+                    match(input,100,FOLLOW_2); 
 
                     }
 
@@ -6385,16 +6520,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 41 :
-                    // InternalRailSL.g:1765:2: ( ( 'IC_ST_3' ) )
+                    // InternalRailSL.g:1795:2: ( ( 'IC_ST_3' ) )
                     {
-                    // InternalRailSL.g:1765:2: ( ( 'IC_ST_3' ) )
-                    // InternalRailSL.g:1766:3: ( 'IC_ST_3' )
+                    // InternalRailSL.g:1795:2: ( ( 'IC_ST_3' ) )
+                    // InternalRailSL.g:1796:3: ( 'IC_ST_3' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_ST_3EnumLiteralDeclaration_40()); 
-                    // InternalRailSL.g:1767:3: ( 'IC_ST_3' )
-                    // InternalRailSL.g:1767:4: 'IC_ST_3'
+                    // InternalRailSL.g:1797:3: ( 'IC_ST_3' )
+                    // InternalRailSL.g:1797:4: 'IC_ST_3'
                     {
-                    match(input,96,FOLLOW_2); 
+                    match(input,101,FOLLOW_2); 
 
                     }
 
@@ -6406,16 +6541,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 42 :
-                    // InternalRailSL.g:1771:2: ( ( 'IC_ST_4' ) )
+                    // InternalRailSL.g:1801:2: ( ( 'IC_ST_4' ) )
                     {
-                    // InternalRailSL.g:1771:2: ( ( 'IC_ST_4' ) )
-                    // InternalRailSL.g:1772:3: ( 'IC_ST_4' )
+                    // InternalRailSL.g:1801:2: ( ( 'IC_ST_4' ) )
+                    // InternalRailSL.g:1802:3: ( 'IC_ST_4' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIC_ST_4EnumLiteralDeclaration_41()); 
-                    // InternalRailSL.g:1773:3: ( 'IC_ST_4' )
-                    // InternalRailSL.g:1773:4: 'IC_ST_4'
+                    // InternalRailSL.g:1803:3: ( 'IC_ST_4' )
+                    // InternalRailSL.g:1803:4: 'IC_ST_4'
                     {
-                    match(input,97,FOLLOW_2); 
+                    match(input,102,FOLLOW_2); 
 
                     }
 
@@ -6427,16 +6562,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 43 :
-                    // InternalRailSL.g:1777:2: ( ( 'IO_LN_0' ) )
+                    // InternalRailSL.g:1807:2: ( ( 'IO_LN_0' ) )
                     {
-                    // InternalRailSL.g:1777:2: ( ( 'IO_LN_0' ) )
-                    // InternalRailSL.g:1778:3: ( 'IO_LN_0' )
+                    // InternalRailSL.g:1807:2: ( ( 'IO_LN_0' ) )
+                    // InternalRailSL.g:1808:3: ( 'IO_LN_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIO_LN_0EnumLiteralDeclaration_42()); 
-                    // InternalRailSL.g:1779:3: ( 'IO_LN_0' )
-                    // InternalRailSL.g:1779:4: 'IO_LN_0'
+                    // InternalRailSL.g:1809:3: ( 'IO_LN_0' )
+                    // InternalRailSL.g:1809:4: 'IO_LN_0'
                     {
-                    match(input,98,FOLLOW_2); 
+                    match(input,103,FOLLOW_2); 
 
                     }
 
@@ -6448,16 +6583,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 44 :
-                    // InternalRailSL.g:1783:2: ( ( 'IO_LN_1' ) )
+                    // InternalRailSL.g:1813:2: ( ( 'IO_LN_1' ) )
                     {
-                    // InternalRailSL.g:1783:2: ( ( 'IO_LN_1' ) )
-                    // InternalRailSL.g:1784:3: ( 'IO_LN_1' )
+                    // InternalRailSL.g:1813:2: ( ( 'IO_LN_1' ) )
+                    // InternalRailSL.g:1814:3: ( 'IO_LN_1' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIO_LN_1EnumLiteralDeclaration_43()); 
-                    // InternalRailSL.g:1785:3: ( 'IO_LN_1' )
-                    // InternalRailSL.g:1785:4: 'IO_LN_1'
+                    // InternalRailSL.g:1815:3: ( 'IO_LN_1' )
+                    // InternalRailSL.g:1815:4: 'IO_LN_1'
                     {
-                    match(input,99,FOLLOW_2); 
+                    match(input,104,FOLLOW_2); 
 
                     }
 
@@ -6469,16 +6604,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 45 :
-                    // InternalRailSL.g:1789:2: ( ( 'IO_LN_2' ) )
+                    // InternalRailSL.g:1819:2: ( ( 'IO_LN_2' ) )
                     {
-                    // InternalRailSL.g:1789:2: ( ( 'IO_LN_2' ) )
-                    // InternalRailSL.g:1790:3: ( 'IO_LN_2' )
+                    // InternalRailSL.g:1819:2: ( ( 'IO_LN_2' ) )
+                    // InternalRailSL.g:1820:3: ( 'IO_LN_2' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getIO_LN_2EnumLiteralDeclaration_44()); 
-                    // InternalRailSL.g:1791:3: ( 'IO_LN_2' )
-                    // InternalRailSL.g:1791:4: 'IO_LN_2'
+                    // InternalRailSL.g:1821:3: ( 'IO_LN_2' )
+                    // InternalRailSL.g:1821:4: 'IO_LN_2'
                     {
-                    match(input,100,FOLLOW_2); 
+                    match(input,105,FOLLOW_2); 
 
                     }
 
@@ -6490,16 +6625,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 46 :
-                    // InternalRailSL.g:1795:2: ( ( 'OI_LN_0' ) )
+                    // InternalRailSL.g:1825:2: ( ( 'OI_LN_0' ) )
                     {
-                    // InternalRailSL.g:1795:2: ( ( 'OI_LN_0' ) )
-                    // InternalRailSL.g:1796:3: ( 'OI_LN_0' )
+                    // InternalRailSL.g:1825:2: ( ( 'OI_LN_0' ) )
+                    // InternalRailSL.g:1826:3: ( 'OI_LN_0' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOI_LN_0EnumLiteralDeclaration_45()); 
-                    // InternalRailSL.g:1797:3: ( 'OI_LN_0' )
-                    // InternalRailSL.g:1797:4: 'OI_LN_0'
+                    // InternalRailSL.g:1827:3: ( 'OI_LN_0' )
+                    // InternalRailSL.g:1827:4: 'OI_LN_0'
                     {
-                    match(input,101,FOLLOW_2); 
+                    match(input,106,FOLLOW_2); 
 
                     }
 
@@ -6511,16 +6646,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 47 :
-                    // InternalRailSL.g:1801:2: ( ( 'OI_LN_1' ) )
+                    // InternalRailSL.g:1831:2: ( ( 'OI_LN_1' ) )
                     {
-                    // InternalRailSL.g:1801:2: ( ( 'OI_LN_1' ) )
-                    // InternalRailSL.g:1802:3: ( 'OI_LN_1' )
+                    // InternalRailSL.g:1831:2: ( ( 'OI_LN_1' ) )
+                    // InternalRailSL.g:1832:3: ( 'OI_LN_1' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOI_LN_1EnumLiteralDeclaration_46()); 
-                    // InternalRailSL.g:1803:3: ( 'OI_LN_1' )
-                    // InternalRailSL.g:1803:4: 'OI_LN_1'
+                    // InternalRailSL.g:1833:3: ( 'OI_LN_1' )
+                    // InternalRailSL.g:1833:4: 'OI_LN_1'
                     {
-                    match(input,102,FOLLOW_2); 
+                    match(input,107,FOLLOW_2); 
 
                     }
 
@@ -6532,16 +6667,16 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
                     }
                     break;
                 case 48 :
-                    // InternalRailSL.g:1807:2: ( ( 'OI_LN_2' ) )
+                    // InternalRailSL.g:1837:2: ( ( 'OI_LN_2' ) )
                     {
-                    // InternalRailSL.g:1807:2: ( ( 'OI_LN_2' ) )
-                    // InternalRailSL.g:1808:3: ( 'OI_LN_2' )
+                    // InternalRailSL.g:1837:2: ( ( 'OI_LN_2' ) )
+                    // InternalRailSL.g:1838:3: ( 'OI_LN_2' )
                     {
                      before(grammarAccess.getRailSegmentAccess().getOI_LN_2EnumLiteralDeclaration_47()); 
-                    // InternalRailSL.g:1809:3: ( 'OI_LN_2' )
-                    // InternalRailSL.g:1809:4: 'OI_LN_2'
+                    // InternalRailSL.g:1839:3: ( 'OI_LN_2' )
+                    // InternalRailSL.g:1839:4: 'OI_LN_2'
                     {
-                    match(input,103,FOLLOW_2); 
+                    match(input,108,FOLLOW_2); 
 
                     }
 
@@ -6570,14 +6705,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__0"
-    // InternalRailSL.g:1817:1: rule__Block__Group__0 : rule__Block__Group__0__Impl rule__Block__Group__1 ;
+    // InternalRailSL.g:1847:1: rule__Block__Group__0 : rule__Block__Group__0__Impl rule__Block__Group__1 ;
     public final void rule__Block__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1821:1: ( rule__Block__Group__0__Impl rule__Block__Group__1 )
-            // InternalRailSL.g:1822:2: rule__Block__Group__0__Impl rule__Block__Group__1
+            // InternalRailSL.g:1851:1: ( rule__Block__Group__0__Impl rule__Block__Group__1 )
+            // InternalRailSL.g:1852:2: rule__Block__Group__0__Impl rule__Block__Group__1
             {
             pushFollow(FOLLOW_3);
             rule__Block__Group__0__Impl();
@@ -6608,21 +6743,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__0__Impl"
-    // InternalRailSL.g:1829:1: rule__Block__Group__0__Impl : ( ( rule__Block__Alternatives_0 ) ) ;
+    // InternalRailSL.g:1859:1: rule__Block__Group__0__Impl : ( ( rule__Block__Alternatives_0 ) ) ;
     public final void rule__Block__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1833:1: ( ( ( rule__Block__Alternatives_0 ) ) )
-            // InternalRailSL.g:1834:1: ( ( rule__Block__Alternatives_0 ) )
+            // InternalRailSL.g:1863:1: ( ( ( rule__Block__Alternatives_0 ) ) )
+            // InternalRailSL.g:1864:1: ( ( rule__Block__Alternatives_0 ) )
             {
-            // InternalRailSL.g:1834:1: ( ( rule__Block__Alternatives_0 ) )
-            // InternalRailSL.g:1835:2: ( rule__Block__Alternatives_0 )
+            // InternalRailSL.g:1864:1: ( ( rule__Block__Alternatives_0 ) )
+            // InternalRailSL.g:1865:2: ( rule__Block__Alternatives_0 )
             {
              before(grammarAccess.getBlockAccess().getAlternatives_0()); 
-            // InternalRailSL.g:1836:2: ( rule__Block__Alternatives_0 )
-            // InternalRailSL.g:1836:3: rule__Block__Alternatives_0
+            // InternalRailSL.g:1866:2: ( rule__Block__Alternatives_0 )
+            // InternalRailSL.g:1866:3: rule__Block__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__Block__Alternatives_0();
@@ -6655,14 +6790,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__1"
-    // InternalRailSL.g:1844:1: rule__Block__Group__1 : rule__Block__Group__1__Impl rule__Block__Group__2 ;
+    // InternalRailSL.g:1874:1: rule__Block__Group__1 : rule__Block__Group__1__Impl rule__Block__Group__2 ;
     public final void rule__Block__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1848:1: ( rule__Block__Group__1__Impl rule__Block__Group__2 )
-            // InternalRailSL.g:1849:2: rule__Block__Group__1__Impl rule__Block__Group__2
+            // InternalRailSL.g:1878:1: ( rule__Block__Group__1__Impl rule__Block__Group__2 )
+            // InternalRailSL.g:1879:2: rule__Block__Group__1__Impl rule__Block__Group__2
             {
             pushFollow(FOLLOW_4);
             rule__Block__Group__1__Impl();
@@ -6693,20 +6828,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__1__Impl"
-    // InternalRailSL.g:1856:1: rule__Block__Group__1__Impl : ( ':' ) ;
+    // InternalRailSL.g:1886:1: rule__Block__Group__1__Impl : ( ':' ) ;
     public final void rule__Block__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1860:1: ( ( ':' ) )
-            // InternalRailSL.g:1861:1: ( ':' )
+            // InternalRailSL.g:1890:1: ( ( ':' ) )
+            // InternalRailSL.g:1891:1: ( ':' )
             {
-            // InternalRailSL.g:1861:1: ( ':' )
-            // InternalRailSL.g:1862:2: ':'
+            // InternalRailSL.g:1891:1: ( ':' )
+            // InternalRailSL.g:1892:2: ':'
             {
              before(grammarAccess.getBlockAccess().getColonKeyword_1()); 
-            match(input,104,FOLLOW_2); 
+            match(input,109,FOLLOW_2); 
              after(grammarAccess.getBlockAccess().getColonKeyword_1()); 
 
             }
@@ -6730,14 +6865,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__2"
-    // InternalRailSL.g:1871:1: rule__Block__Group__2 : rule__Block__Group__2__Impl rule__Block__Group__3 ;
+    // InternalRailSL.g:1901:1: rule__Block__Group__2 : rule__Block__Group__2__Impl rule__Block__Group__3 ;
     public final void rule__Block__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1875:1: ( rule__Block__Group__2__Impl rule__Block__Group__3 )
-            // InternalRailSL.g:1876:2: rule__Block__Group__2__Impl rule__Block__Group__3
+            // InternalRailSL.g:1905:1: ( rule__Block__Group__2__Impl rule__Block__Group__3 )
+            // InternalRailSL.g:1906:2: rule__Block__Group__2__Impl rule__Block__Group__3
             {
             pushFollow(FOLLOW_5);
             rule__Block__Group__2__Impl();
@@ -6768,24 +6903,24 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__2__Impl"
-    // InternalRailSL.g:1883:1: rule__Block__Group__2__Impl : ( ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* ) ) ;
+    // InternalRailSL.g:1913:1: rule__Block__Group__2__Impl : ( ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* ) ) ;
     public final void rule__Block__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1887:1: ( ( ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* ) ) )
-            // InternalRailSL.g:1888:1: ( ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* ) )
+            // InternalRailSL.g:1917:1: ( ( ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* ) ) )
+            // InternalRailSL.g:1918:1: ( ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* ) )
             {
-            // InternalRailSL.g:1888:1: ( ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* ) )
-            // InternalRailSL.g:1889:2: ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* )
+            // InternalRailSL.g:1918:1: ( ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* ) )
+            // InternalRailSL.g:1919:2: ( ( rule__Block__StatementsAssignment_2 ) ) ( ( rule__Block__StatementsAssignment_2 )* )
             {
-            // InternalRailSL.g:1889:2: ( ( rule__Block__StatementsAssignment_2 ) )
-            // InternalRailSL.g:1890:3: ( rule__Block__StatementsAssignment_2 )
+            // InternalRailSL.g:1919:2: ( ( rule__Block__StatementsAssignment_2 ) )
+            // InternalRailSL.g:1920:3: ( rule__Block__StatementsAssignment_2 )
             {
              before(grammarAccess.getBlockAccess().getStatementsAssignment_2()); 
-            // InternalRailSL.g:1891:3: ( rule__Block__StatementsAssignment_2 )
-            // InternalRailSL.g:1891:4: rule__Block__StatementsAssignment_2
+            // InternalRailSL.g:1921:3: ( rule__Block__StatementsAssignment_2 )
+            // InternalRailSL.g:1921:4: rule__Block__StatementsAssignment_2
             {
             pushFollow(FOLLOW_6);
             rule__Block__StatementsAssignment_2();
@@ -6799,11 +6934,11 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
             }
 
-            // InternalRailSL.g:1894:2: ( ( rule__Block__StatementsAssignment_2 )* )
-            // InternalRailSL.g:1895:3: ( rule__Block__StatementsAssignment_2 )*
+            // InternalRailSL.g:1924:2: ( ( rule__Block__StatementsAssignment_2 )* )
+            // InternalRailSL.g:1925:3: ( rule__Block__StatementsAssignment_2 )*
             {
              before(grammarAccess.getBlockAccess().getStatementsAssignment_2()); 
-            // InternalRailSL.g:1896:3: ( rule__Block__StatementsAssignment_2 )*
+            // InternalRailSL.g:1926:3: ( rule__Block__StatementsAssignment_2 )*
             loop36:
             do {
                 int alt36=2;
@@ -6816,7 +6951,7 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
                 switch (alt36) {
             	case 1 :
-            	    // InternalRailSL.g:1896:4: rule__Block__StatementsAssignment_2
+            	    // InternalRailSL.g:1926:4: rule__Block__StatementsAssignment_2
             	    {
             	    pushFollow(FOLLOW_6);
             	    rule__Block__StatementsAssignment_2();
@@ -6858,14 +6993,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__3"
-    // InternalRailSL.g:1905:1: rule__Block__Group__3 : rule__Block__Group__3__Impl rule__Block__Group__4 ;
+    // InternalRailSL.g:1935:1: rule__Block__Group__3 : rule__Block__Group__3__Impl rule__Block__Group__4 ;
     public final void rule__Block__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1909:1: ( rule__Block__Group__3__Impl rule__Block__Group__4 )
-            // InternalRailSL.g:1910:2: rule__Block__Group__3__Impl rule__Block__Group__4
+            // InternalRailSL.g:1939:1: ( rule__Block__Group__3__Impl rule__Block__Group__4 )
+            // InternalRailSL.g:1940:2: rule__Block__Group__3__Impl rule__Block__Group__4
             {
             pushFollow(FOLLOW_7);
             rule__Block__Group__3__Impl();
@@ -6896,17 +7031,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__3__Impl"
-    // InternalRailSL.g:1917:1: rule__Block__Group__3__Impl : ( ruleBlockEnd ) ;
+    // InternalRailSL.g:1947:1: rule__Block__Group__3__Impl : ( ruleBlockEnd ) ;
     public final void rule__Block__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1921:1: ( ( ruleBlockEnd ) )
-            // InternalRailSL.g:1922:1: ( ruleBlockEnd )
+            // InternalRailSL.g:1951:1: ( ( ruleBlockEnd ) )
+            // InternalRailSL.g:1952:1: ( ruleBlockEnd )
             {
-            // InternalRailSL.g:1922:1: ( ruleBlockEnd )
-            // InternalRailSL.g:1923:2: ruleBlockEnd
+            // InternalRailSL.g:1952:1: ( ruleBlockEnd )
+            // InternalRailSL.g:1953:2: ruleBlockEnd
             {
              before(grammarAccess.getBlockAccess().getBlockEndParserRuleCall_3()); 
             pushFollow(FOLLOW_2);
@@ -6937,14 +7072,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__4"
-    // InternalRailSL.g:1932:1: rule__Block__Group__4 : rule__Block__Group__4__Impl ;
+    // InternalRailSL.g:1962:1: rule__Block__Group__4 : rule__Block__Group__4__Impl ;
     public final void rule__Block__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1936:1: ( rule__Block__Group__4__Impl )
-            // InternalRailSL.g:1937:2: rule__Block__Group__4__Impl
+            // InternalRailSL.g:1966:1: ( rule__Block__Group__4__Impl )
+            // InternalRailSL.g:1967:2: rule__Block__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Block__Group__4__Impl();
@@ -6970,20 +7105,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__Group__4__Impl"
-    // InternalRailSL.g:1943:1: rule__Block__Group__4__Impl : ( '.' ) ;
+    // InternalRailSL.g:1973:1: rule__Block__Group__4__Impl : ( '.' ) ;
     public final void rule__Block__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1947:1: ( ( '.' ) )
-            // InternalRailSL.g:1948:1: ( '.' )
+            // InternalRailSL.g:1977:1: ( ( '.' ) )
+            // InternalRailSL.g:1978:1: ( '.' )
             {
-            // InternalRailSL.g:1948:1: ( '.' )
-            // InternalRailSL.g:1949:2: '.'
+            // InternalRailSL.g:1978:1: ( '.' )
+            // InternalRailSL.g:1979:2: '.'
             {
              before(grammarAccess.getBlockAccess().getFullStopKeyword_4()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getBlockAccess().getFullStopKeyword_4()); 
 
             }
@@ -7007,14 +7142,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__0"
-    // InternalRailSL.g:1959:1: rule__LineStatement__Group__0 : rule__LineStatement__Group__0__Impl rule__LineStatement__Group__1 ;
+    // InternalRailSL.g:1989:1: rule__LineStatement__Group__0 : rule__LineStatement__Group__0__Impl rule__LineStatement__Group__1 ;
     public final void rule__LineStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1963:1: ( rule__LineStatement__Group__0__Impl rule__LineStatement__Group__1 )
-            // InternalRailSL.g:1964:2: rule__LineStatement__Group__0__Impl rule__LineStatement__Group__1
+            // InternalRailSL.g:1993:1: ( rule__LineStatement__Group__0__Impl rule__LineStatement__Group__1 )
+            // InternalRailSL.g:1994:2: rule__LineStatement__Group__0__Impl rule__LineStatement__Group__1
             {
             pushFollow(FOLLOW_8);
             rule__LineStatement__Group__0__Impl();
@@ -7045,21 +7180,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__0__Impl"
-    // InternalRailSL.g:1971:1: rule__LineStatement__Group__0__Impl : ( ( rule__LineStatement__Alternatives_0 ) ) ;
+    // InternalRailSL.g:2001:1: rule__LineStatement__Group__0__Impl : ( ( rule__LineStatement__Alternatives_0 ) ) ;
     public final void rule__LineStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1975:1: ( ( ( rule__LineStatement__Alternatives_0 ) ) )
-            // InternalRailSL.g:1976:1: ( ( rule__LineStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2005:1: ( ( ( rule__LineStatement__Alternatives_0 ) ) )
+            // InternalRailSL.g:2006:1: ( ( rule__LineStatement__Alternatives_0 ) )
             {
-            // InternalRailSL.g:1976:1: ( ( rule__LineStatement__Alternatives_0 ) )
-            // InternalRailSL.g:1977:2: ( rule__LineStatement__Alternatives_0 )
+            // InternalRailSL.g:2006:1: ( ( rule__LineStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2007:2: ( rule__LineStatement__Alternatives_0 )
             {
              before(grammarAccess.getLineStatementAccess().getAlternatives_0()); 
-            // InternalRailSL.g:1978:2: ( rule__LineStatement__Alternatives_0 )
-            // InternalRailSL.g:1978:3: rule__LineStatement__Alternatives_0
+            // InternalRailSL.g:2008:2: ( rule__LineStatement__Alternatives_0 )
+            // InternalRailSL.g:2008:3: rule__LineStatement__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__LineStatement__Alternatives_0();
@@ -7092,14 +7227,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__1"
-    // InternalRailSL.g:1986:1: rule__LineStatement__Group__1 : rule__LineStatement__Group__1__Impl rule__LineStatement__Group__2 ;
+    // InternalRailSL.g:2016:1: rule__LineStatement__Group__1 : rule__LineStatement__Group__1__Impl rule__LineStatement__Group__2 ;
     public final void rule__LineStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1990:1: ( rule__LineStatement__Group__1__Impl rule__LineStatement__Group__2 )
-            // InternalRailSL.g:1991:2: rule__LineStatement__Group__1__Impl rule__LineStatement__Group__2
+            // InternalRailSL.g:2020:1: ( rule__LineStatement__Group__1__Impl rule__LineStatement__Group__2 )
+            // InternalRailSL.g:2021:2: rule__LineStatement__Group__1__Impl rule__LineStatement__Group__2
             {
             pushFollow(FOLLOW_9);
             rule__LineStatement__Group__1__Impl();
@@ -7130,20 +7265,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__1__Impl"
-    // InternalRailSL.g:1998:1: rule__LineStatement__Group__1__Impl : ( 'line' ) ;
+    // InternalRailSL.g:2028:1: rule__LineStatement__Group__1__Impl : ( 'line' ) ;
     public final void rule__LineStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2002:1: ( ( 'line' ) )
-            // InternalRailSL.g:2003:1: ( 'line' )
+            // InternalRailSL.g:2032:1: ( ( 'line' ) )
+            // InternalRailSL.g:2033:1: ( 'line' )
             {
-            // InternalRailSL.g:2003:1: ( 'line' )
-            // InternalRailSL.g:2004:2: 'line'
+            // InternalRailSL.g:2033:1: ( 'line' )
+            // InternalRailSL.g:2034:2: 'line'
             {
              before(grammarAccess.getLineStatementAccess().getLineKeyword_1()); 
-            match(input,106,FOLLOW_2); 
+            match(input,111,FOLLOW_2); 
              after(grammarAccess.getLineStatementAccess().getLineKeyword_1()); 
 
             }
@@ -7167,14 +7302,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__2"
-    // InternalRailSL.g:2013:1: rule__LineStatement__Group__2 : rule__LineStatement__Group__2__Impl rule__LineStatement__Group__3 ;
+    // InternalRailSL.g:2043:1: rule__LineStatement__Group__2 : rule__LineStatement__Group__2__Impl rule__LineStatement__Group__3 ;
     public final void rule__LineStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2017:1: ( rule__LineStatement__Group__2__Impl rule__LineStatement__Group__3 )
-            // InternalRailSL.g:2018:2: rule__LineStatement__Group__2__Impl rule__LineStatement__Group__3
+            // InternalRailSL.g:2047:1: ( rule__LineStatement__Group__2__Impl rule__LineStatement__Group__3 )
+            // InternalRailSL.g:2048:2: rule__LineStatement__Group__2__Impl rule__LineStatement__Group__3
             {
             pushFollow(FOLLOW_10);
             rule__LineStatement__Group__2__Impl();
@@ -7205,21 +7340,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__2__Impl"
-    // InternalRailSL.g:2025:1: rule__LineStatement__Group__2__Impl : ( ( rule__LineStatement__RailLinesAssignment_2 ) ) ;
+    // InternalRailSL.g:2055:1: rule__LineStatement__Group__2__Impl : ( ( rule__LineStatement__RailLinesAssignment_2 ) ) ;
     public final void rule__LineStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2029:1: ( ( ( rule__LineStatement__RailLinesAssignment_2 ) ) )
-            // InternalRailSL.g:2030:1: ( ( rule__LineStatement__RailLinesAssignment_2 ) )
+            // InternalRailSL.g:2059:1: ( ( ( rule__LineStatement__RailLinesAssignment_2 ) ) )
+            // InternalRailSL.g:2060:1: ( ( rule__LineStatement__RailLinesAssignment_2 ) )
             {
-            // InternalRailSL.g:2030:1: ( ( rule__LineStatement__RailLinesAssignment_2 ) )
-            // InternalRailSL.g:2031:2: ( rule__LineStatement__RailLinesAssignment_2 )
+            // InternalRailSL.g:2060:1: ( ( rule__LineStatement__RailLinesAssignment_2 ) )
+            // InternalRailSL.g:2061:2: ( rule__LineStatement__RailLinesAssignment_2 )
             {
              before(grammarAccess.getLineStatementAccess().getRailLinesAssignment_2()); 
-            // InternalRailSL.g:2032:2: ( rule__LineStatement__RailLinesAssignment_2 )
-            // InternalRailSL.g:2032:3: rule__LineStatement__RailLinesAssignment_2
+            // InternalRailSL.g:2062:2: ( rule__LineStatement__RailLinesAssignment_2 )
+            // InternalRailSL.g:2062:3: rule__LineStatement__RailLinesAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__LineStatement__RailLinesAssignment_2();
@@ -7252,14 +7387,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__3"
-    // InternalRailSL.g:2040:1: rule__LineStatement__Group__3 : rule__LineStatement__Group__3__Impl rule__LineStatement__Group__4 ;
+    // InternalRailSL.g:2070:1: rule__LineStatement__Group__3 : rule__LineStatement__Group__3__Impl rule__LineStatement__Group__4 ;
     public final void rule__LineStatement__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2044:1: ( rule__LineStatement__Group__3__Impl rule__LineStatement__Group__4 )
-            // InternalRailSL.g:2045:2: rule__LineStatement__Group__3__Impl rule__LineStatement__Group__4
+            // InternalRailSL.g:2074:1: ( rule__LineStatement__Group__3__Impl rule__LineStatement__Group__4 )
+            // InternalRailSL.g:2075:2: rule__LineStatement__Group__3__Impl rule__LineStatement__Group__4
             {
             pushFollow(FOLLOW_10);
             rule__LineStatement__Group__3__Impl();
@@ -7290,20 +7425,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__3__Impl"
-    // InternalRailSL.g:2052:1: rule__LineStatement__Group__3__Impl : ( ( rule__LineStatement__Group_3__0 )* ) ;
+    // InternalRailSL.g:2082:1: rule__LineStatement__Group__3__Impl : ( ( rule__LineStatement__Group_3__0 )* ) ;
     public final void rule__LineStatement__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2056:1: ( ( ( rule__LineStatement__Group_3__0 )* ) )
-            // InternalRailSL.g:2057:1: ( ( rule__LineStatement__Group_3__0 )* )
+            // InternalRailSL.g:2086:1: ( ( ( rule__LineStatement__Group_3__0 )* ) )
+            // InternalRailSL.g:2087:1: ( ( rule__LineStatement__Group_3__0 )* )
             {
-            // InternalRailSL.g:2057:1: ( ( rule__LineStatement__Group_3__0 )* )
-            // InternalRailSL.g:2058:2: ( rule__LineStatement__Group_3__0 )*
+            // InternalRailSL.g:2087:1: ( ( rule__LineStatement__Group_3__0 )* )
+            // InternalRailSL.g:2088:2: ( rule__LineStatement__Group_3__0 )*
             {
              before(grammarAccess.getLineStatementAccess().getGroup_3()); 
-            // InternalRailSL.g:2059:2: ( rule__LineStatement__Group_3__0 )*
+            // InternalRailSL.g:2089:2: ( rule__LineStatement__Group_3__0 )*
             loop37:
             do {
                 int alt37=2;
@@ -7316,7 +7451,7 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
                 switch (alt37) {
             	case 1 :
-            	    // InternalRailSL.g:2059:3: rule__LineStatement__Group_3__0
+            	    // InternalRailSL.g:2089:3: rule__LineStatement__Group_3__0
             	    {
             	    pushFollow(FOLLOW_11);
             	    rule__LineStatement__Group_3__0();
@@ -7355,14 +7490,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__4"
-    // InternalRailSL.g:2067:1: rule__LineStatement__Group__4 : rule__LineStatement__Group__4__Impl rule__LineStatement__Group__5 ;
+    // InternalRailSL.g:2097:1: rule__LineStatement__Group__4 : rule__LineStatement__Group__4__Impl rule__LineStatement__Group__5 ;
     public final void rule__LineStatement__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2071:1: ( rule__LineStatement__Group__4__Impl rule__LineStatement__Group__5 )
-            // InternalRailSL.g:2072:2: rule__LineStatement__Group__4__Impl rule__LineStatement__Group__5
+            // InternalRailSL.g:2101:1: ( rule__LineStatement__Group__4__Impl rule__LineStatement__Group__5 )
+            // InternalRailSL.g:2102:2: rule__LineStatement__Group__4__Impl rule__LineStatement__Group__5
             {
             pushFollow(FOLLOW_12);
             rule__LineStatement__Group__4__Impl();
@@ -7393,20 +7528,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__4__Impl"
-    // InternalRailSL.g:2079:1: rule__LineStatement__Group__4__Impl : ( 'to' ) ;
+    // InternalRailSL.g:2109:1: rule__LineStatement__Group__4__Impl : ( 'to' ) ;
     public final void rule__LineStatement__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2083:1: ( ( 'to' ) )
-            // InternalRailSL.g:2084:1: ( 'to' )
+            // InternalRailSL.g:2113:1: ( ( 'to' ) )
+            // InternalRailSL.g:2114:1: ( 'to' )
             {
-            // InternalRailSL.g:2084:1: ( 'to' )
-            // InternalRailSL.g:2085:2: 'to'
+            // InternalRailSL.g:2114:1: ( 'to' )
+            // InternalRailSL.g:2115:2: 'to'
             {
              before(grammarAccess.getLineStatementAccess().getToKeyword_4()); 
-            match(input,107,FOLLOW_2); 
+            match(input,112,FOLLOW_2); 
              after(grammarAccess.getLineStatementAccess().getToKeyword_4()); 
 
             }
@@ -7430,14 +7565,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__5"
-    // InternalRailSL.g:2094:1: rule__LineStatement__Group__5 : rule__LineStatement__Group__5__Impl rule__LineStatement__Group__6 ;
+    // InternalRailSL.g:2124:1: rule__LineStatement__Group__5 : rule__LineStatement__Group__5__Impl rule__LineStatement__Group__6 ;
     public final void rule__LineStatement__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2098:1: ( rule__LineStatement__Group__5__Impl rule__LineStatement__Group__6 )
-            // InternalRailSL.g:2099:2: rule__LineStatement__Group__5__Impl rule__LineStatement__Group__6
+            // InternalRailSL.g:2128:1: ( rule__LineStatement__Group__5__Impl rule__LineStatement__Group__6 )
+            // InternalRailSL.g:2129:2: rule__LineStatement__Group__5__Impl rule__LineStatement__Group__6
             {
             pushFollow(FOLLOW_7);
             rule__LineStatement__Group__5__Impl();
@@ -7468,21 +7603,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__5__Impl"
-    // InternalRailSL.g:2106:1: rule__LineStatement__Group__5__Impl : ( ( rule__LineStatement__Alternatives_5 ) ) ;
+    // InternalRailSL.g:2136:1: rule__LineStatement__Group__5__Impl : ( ( rule__LineStatement__Alternatives_5 ) ) ;
     public final void rule__LineStatement__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2110:1: ( ( ( rule__LineStatement__Alternatives_5 ) ) )
-            // InternalRailSL.g:2111:1: ( ( rule__LineStatement__Alternatives_5 ) )
+            // InternalRailSL.g:2140:1: ( ( ( rule__LineStatement__Alternatives_5 ) ) )
+            // InternalRailSL.g:2141:1: ( ( rule__LineStatement__Alternatives_5 ) )
             {
-            // InternalRailSL.g:2111:1: ( ( rule__LineStatement__Alternatives_5 ) )
-            // InternalRailSL.g:2112:2: ( rule__LineStatement__Alternatives_5 )
+            // InternalRailSL.g:2141:1: ( ( rule__LineStatement__Alternatives_5 ) )
+            // InternalRailSL.g:2142:2: ( rule__LineStatement__Alternatives_5 )
             {
              before(grammarAccess.getLineStatementAccess().getAlternatives_5()); 
-            // InternalRailSL.g:2113:2: ( rule__LineStatement__Alternatives_5 )
-            // InternalRailSL.g:2113:3: rule__LineStatement__Alternatives_5
+            // InternalRailSL.g:2143:2: ( rule__LineStatement__Alternatives_5 )
+            // InternalRailSL.g:2143:3: rule__LineStatement__Alternatives_5
             {
             pushFollow(FOLLOW_2);
             rule__LineStatement__Alternatives_5();
@@ -7515,14 +7650,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__6"
-    // InternalRailSL.g:2121:1: rule__LineStatement__Group__6 : rule__LineStatement__Group__6__Impl ;
+    // InternalRailSL.g:2151:1: rule__LineStatement__Group__6 : rule__LineStatement__Group__6__Impl ;
     public final void rule__LineStatement__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2125:1: ( rule__LineStatement__Group__6__Impl )
-            // InternalRailSL.g:2126:2: rule__LineStatement__Group__6__Impl
+            // InternalRailSL.g:2155:1: ( rule__LineStatement__Group__6__Impl )
+            // InternalRailSL.g:2156:2: rule__LineStatement__Group__6__Impl
             {
             pushFollow(FOLLOW_2);
             rule__LineStatement__Group__6__Impl();
@@ -7548,20 +7683,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group__6__Impl"
-    // InternalRailSL.g:2132:1: rule__LineStatement__Group__6__Impl : ( '.' ) ;
+    // InternalRailSL.g:2162:1: rule__LineStatement__Group__6__Impl : ( '.' ) ;
     public final void rule__LineStatement__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2136:1: ( ( '.' ) )
-            // InternalRailSL.g:2137:1: ( '.' )
+            // InternalRailSL.g:2166:1: ( ( '.' ) )
+            // InternalRailSL.g:2167:1: ( '.' )
             {
-            // InternalRailSL.g:2137:1: ( '.' )
-            // InternalRailSL.g:2138:2: '.'
+            // InternalRailSL.g:2167:1: ( '.' )
+            // InternalRailSL.g:2168:2: '.'
             {
              before(grammarAccess.getLineStatementAccess().getFullStopKeyword_6()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getLineStatementAccess().getFullStopKeyword_6()); 
 
             }
@@ -7585,14 +7720,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group_3__0"
-    // InternalRailSL.g:2148:1: rule__LineStatement__Group_3__0 : rule__LineStatement__Group_3__0__Impl rule__LineStatement__Group_3__1 ;
+    // InternalRailSL.g:2178:1: rule__LineStatement__Group_3__0 : rule__LineStatement__Group_3__0__Impl rule__LineStatement__Group_3__1 ;
     public final void rule__LineStatement__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2152:1: ( rule__LineStatement__Group_3__0__Impl rule__LineStatement__Group_3__1 )
-            // InternalRailSL.g:2153:2: rule__LineStatement__Group_3__0__Impl rule__LineStatement__Group_3__1
+            // InternalRailSL.g:2182:1: ( rule__LineStatement__Group_3__0__Impl rule__LineStatement__Group_3__1 )
+            // InternalRailSL.g:2183:2: rule__LineStatement__Group_3__0__Impl rule__LineStatement__Group_3__1
             {
             pushFollow(FOLLOW_9);
             rule__LineStatement__Group_3__0__Impl();
@@ -7623,21 +7758,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group_3__0__Impl"
-    // InternalRailSL.g:2160:1: rule__LineStatement__Group_3__0__Impl : ( ( rule__LineStatement__Alternatives_3_0 ) ) ;
+    // InternalRailSL.g:2190:1: rule__LineStatement__Group_3__0__Impl : ( ( rule__LineStatement__Alternatives_3_0 ) ) ;
     public final void rule__LineStatement__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2164:1: ( ( ( rule__LineStatement__Alternatives_3_0 ) ) )
-            // InternalRailSL.g:2165:1: ( ( rule__LineStatement__Alternatives_3_0 ) )
+            // InternalRailSL.g:2194:1: ( ( ( rule__LineStatement__Alternatives_3_0 ) ) )
+            // InternalRailSL.g:2195:1: ( ( rule__LineStatement__Alternatives_3_0 ) )
             {
-            // InternalRailSL.g:2165:1: ( ( rule__LineStatement__Alternatives_3_0 ) )
-            // InternalRailSL.g:2166:2: ( rule__LineStatement__Alternatives_3_0 )
+            // InternalRailSL.g:2195:1: ( ( rule__LineStatement__Alternatives_3_0 ) )
+            // InternalRailSL.g:2196:2: ( rule__LineStatement__Alternatives_3_0 )
             {
              before(grammarAccess.getLineStatementAccess().getAlternatives_3_0()); 
-            // InternalRailSL.g:2167:2: ( rule__LineStatement__Alternatives_3_0 )
-            // InternalRailSL.g:2167:3: rule__LineStatement__Alternatives_3_0
+            // InternalRailSL.g:2197:2: ( rule__LineStatement__Alternatives_3_0 )
+            // InternalRailSL.g:2197:3: rule__LineStatement__Alternatives_3_0
             {
             pushFollow(FOLLOW_2);
             rule__LineStatement__Alternatives_3_0();
@@ -7670,14 +7805,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group_3__1"
-    // InternalRailSL.g:2175:1: rule__LineStatement__Group_3__1 : rule__LineStatement__Group_3__1__Impl ;
+    // InternalRailSL.g:2205:1: rule__LineStatement__Group_3__1 : rule__LineStatement__Group_3__1__Impl ;
     public final void rule__LineStatement__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2179:1: ( rule__LineStatement__Group_3__1__Impl )
-            // InternalRailSL.g:2180:2: rule__LineStatement__Group_3__1__Impl
+            // InternalRailSL.g:2209:1: ( rule__LineStatement__Group_3__1__Impl )
+            // InternalRailSL.g:2210:2: rule__LineStatement__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__LineStatement__Group_3__1__Impl();
@@ -7703,21 +7838,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group_3__1__Impl"
-    // InternalRailSL.g:2186:1: rule__LineStatement__Group_3__1__Impl : ( ( rule__LineStatement__RailLinesAssignment_3_1 ) ) ;
+    // InternalRailSL.g:2216:1: rule__LineStatement__Group_3__1__Impl : ( ( rule__LineStatement__RailLinesAssignment_3_1 ) ) ;
     public final void rule__LineStatement__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2190:1: ( ( ( rule__LineStatement__RailLinesAssignment_3_1 ) ) )
-            // InternalRailSL.g:2191:1: ( ( rule__LineStatement__RailLinesAssignment_3_1 ) )
+            // InternalRailSL.g:2220:1: ( ( ( rule__LineStatement__RailLinesAssignment_3_1 ) ) )
+            // InternalRailSL.g:2221:1: ( ( rule__LineStatement__RailLinesAssignment_3_1 ) )
             {
-            // InternalRailSL.g:2191:1: ( ( rule__LineStatement__RailLinesAssignment_3_1 ) )
-            // InternalRailSL.g:2192:2: ( rule__LineStatement__RailLinesAssignment_3_1 )
+            // InternalRailSL.g:2221:1: ( ( rule__LineStatement__RailLinesAssignment_3_1 ) )
+            // InternalRailSL.g:2222:2: ( rule__LineStatement__RailLinesAssignment_3_1 )
             {
              before(grammarAccess.getLineStatementAccess().getRailLinesAssignment_3_1()); 
-            // InternalRailSL.g:2193:2: ( rule__LineStatement__RailLinesAssignment_3_1 )
-            // InternalRailSL.g:2193:3: rule__LineStatement__RailLinesAssignment_3_1
+            // InternalRailSL.g:2223:2: ( rule__LineStatement__RailLinesAssignment_3_1 )
+            // InternalRailSL.g:2223:3: rule__LineStatement__RailLinesAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__LineStatement__RailLinesAssignment_3_1();
@@ -7750,14 +7885,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group_5_1__0"
-    // InternalRailSL.g:2202:1: rule__LineStatement__Group_5_1__0 : rule__LineStatement__Group_5_1__0__Impl rule__LineStatement__Group_5_1__1 ;
+    // InternalRailSL.g:2232:1: rule__LineStatement__Group_5_1__0 : rule__LineStatement__Group_5_1__0__Impl rule__LineStatement__Group_5_1__1 ;
     public final void rule__LineStatement__Group_5_1__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2206:1: ( rule__LineStatement__Group_5_1__0__Impl rule__LineStatement__Group_5_1__1 )
-            // InternalRailSL.g:2207:2: rule__LineStatement__Group_5_1__0__Impl rule__LineStatement__Group_5_1__1
+            // InternalRailSL.g:2236:1: ( rule__LineStatement__Group_5_1__0__Impl rule__LineStatement__Group_5_1__1 )
+            // InternalRailSL.g:2237:2: rule__LineStatement__Group_5_1__0__Impl rule__LineStatement__Group_5_1__1
             {
             pushFollow(FOLLOW_13);
             rule__LineStatement__Group_5_1__0__Impl();
@@ -7788,21 +7923,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group_5_1__0__Impl"
-    // InternalRailSL.g:2214:1: rule__LineStatement__Group_5_1__0__Impl : ( ( rule__LineStatement__SpeedAssignment_5_1_0 ) ) ;
+    // InternalRailSL.g:2244:1: rule__LineStatement__Group_5_1__0__Impl : ( ( rule__LineStatement__SpeedAssignment_5_1_0 ) ) ;
     public final void rule__LineStatement__Group_5_1__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2218:1: ( ( ( rule__LineStatement__SpeedAssignment_5_1_0 ) ) )
-            // InternalRailSL.g:2219:1: ( ( rule__LineStatement__SpeedAssignment_5_1_0 ) )
+            // InternalRailSL.g:2248:1: ( ( ( rule__LineStatement__SpeedAssignment_5_1_0 ) ) )
+            // InternalRailSL.g:2249:1: ( ( rule__LineStatement__SpeedAssignment_5_1_0 ) )
             {
-            // InternalRailSL.g:2219:1: ( ( rule__LineStatement__SpeedAssignment_5_1_0 ) )
-            // InternalRailSL.g:2220:2: ( rule__LineStatement__SpeedAssignment_5_1_0 )
+            // InternalRailSL.g:2249:1: ( ( rule__LineStatement__SpeedAssignment_5_1_0 ) )
+            // InternalRailSL.g:2250:2: ( rule__LineStatement__SpeedAssignment_5_1_0 )
             {
              before(grammarAccess.getLineStatementAccess().getSpeedAssignment_5_1_0()); 
-            // InternalRailSL.g:2221:2: ( rule__LineStatement__SpeedAssignment_5_1_0 )
-            // InternalRailSL.g:2221:3: rule__LineStatement__SpeedAssignment_5_1_0
+            // InternalRailSL.g:2251:2: ( rule__LineStatement__SpeedAssignment_5_1_0 )
+            // InternalRailSL.g:2251:3: rule__LineStatement__SpeedAssignment_5_1_0
             {
             pushFollow(FOLLOW_2);
             rule__LineStatement__SpeedAssignment_5_1_0();
@@ -7835,14 +7970,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group_5_1__1"
-    // InternalRailSL.g:2229:1: rule__LineStatement__Group_5_1__1 : rule__LineStatement__Group_5_1__1__Impl ;
+    // InternalRailSL.g:2259:1: rule__LineStatement__Group_5_1__1 : rule__LineStatement__Group_5_1__1__Impl ;
     public final void rule__LineStatement__Group_5_1__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2233:1: ( rule__LineStatement__Group_5_1__1__Impl )
-            // InternalRailSL.g:2234:2: rule__LineStatement__Group_5_1__1__Impl
+            // InternalRailSL.g:2263:1: ( rule__LineStatement__Group_5_1__1__Impl )
+            // InternalRailSL.g:2264:2: rule__LineStatement__Group_5_1__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__LineStatement__Group_5_1__1__Impl();
@@ -7868,29 +8003,29 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__Group_5_1__1__Impl"
-    // InternalRailSL.g:2240:1: rule__LineStatement__Group_5_1__1__Impl : ( ( rule__LineStatement__ReverseAssignment_5_1_1 )? ) ;
+    // InternalRailSL.g:2270:1: rule__LineStatement__Group_5_1__1__Impl : ( ( rule__LineStatement__ReverseAssignment_5_1_1 )? ) ;
     public final void rule__LineStatement__Group_5_1__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2244:1: ( ( ( rule__LineStatement__ReverseAssignment_5_1_1 )? ) )
-            // InternalRailSL.g:2245:1: ( ( rule__LineStatement__ReverseAssignment_5_1_1 )? )
+            // InternalRailSL.g:2274:1: ( ( ( rule__LineStatement__ReverseAssignment_5_1_1 )? ) )
+            // InternalRailSL.g:2275:1: ( ( rule__LineStatement__ReverseAssignment_5_1_1 )? )
             {
-            // InternalRailSL.g:2245:1: ( ( rule__LineStatement__ReverseAssignment_5_1_1 )? )
-            // InternalRailSL.g:2246:2: ( rule__LineStatement__ReverseAssignment_5_1_1 )?
+            // InternalRailSL.g:2275:1: ( ( rule__LineStatement__ReverseAssignment_5_1_1 )? )
+            // InternalRailSL.g:2276:2: ( rule__LineStatement__ReverseAssignment_5_1_1 )?
             {
              before(grammarAccess.getLineStatementAccess().getReverseAssignment_5_1_1()); 
-            // InternalRailSL.g:2247:2: ( rule__LineStatement__ReverseAssignment_5_1_1 )?
+            // InternalRailSL.g:2277:2: ( rule__LineStatement__ReverseAssignment_5_1_1 )?
             int alt38=2;
             int LA38_0 = input.LA(1);
 
-            if ( (LA38_0==117) ) {
+            if ( (LA38_0==122) ) {
                 alt38=1;
             }
             switch (alt38) {
                 case 1 :
-                    // InternalRailSL.g:2247:3: rule__LineStatement__ReverseAssignment_5_1_1
+                    // InternalRailSL.g:2277:3: rule__LineStatement__ReverseAssignment_5_1_1
                     {
                     pushFollow(FOLLOW_2);
                     rule__LineStatement__ReverseAssignment_5_1_1();
@@ -7926,14 +8061,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__0"
-    // InternalRailSL.g:2256:1: rule__TrackStatement__Group__0 : rule__TrackStatement__Group__0__Impl rule__TrackStatement__Group__1 ;
+    // InternalRailSL.g:2286:1: rule__TrackStatement__Group__0 : rule__TrackStatement__Group__0__Impl rule__TrackStatement__Group__1 ;
     public final void rule__TrackStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2260:1: ( rule__TrackStatement__Group__0__Impl rule__TrackStatement__Group__1 )
-            // InternalRailSL.g:2261:2: rule__TrackStatement__Group__0__Impl rule__TrackStatement__Group__1
+            // InternalRailSL.g:2290:1: ( rule__TrackStatement__Group__0__Impl rule__TrackStatement__Group__1 )
+            // InternalRailSL.g:2291:2: rule__TrackStatement__Group__0__Impl rule__TrackStatement__Group__1
             {
             pushFollow(FOLLOW_14);
             rule__TrackStatement__Group__0__Impl();
@@ -7964,21 +8099,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__0__Impl"
-    // InternalRailSL.g:2268:1: rule__TrackStatement__Group__0__Impl : ( ( rule__TrackStatement__Alternatives_0 ) ) ;
+    // InternalRailSL.g:2298:1: rule__TrackStatement__Group__0__Impl : ( ( rule__TrackStatement__Alternatives_0 ) ) ;
     public final void rule__TrackStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2272:1: ( ( ( rule__TrackStatement__Alternatives_0 ) ) )
-            // InternalRailSL.g:2273:1: ( ( rule__TrackStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2302:1: ( ( ( rule__TrackStatement__Alternatives_0 ) ) )
+            // InternalRailSL.g:2303:1: ( ( rule__TrackStatement__Alternatives_0 ) )
             {
-            // InternalRailSL.g:2273:1: ( ( rule__TrackStatement__Alternatives_0 ) )
-            // InternalRailSL.g:2274:2: ( rule__TrackStatement__Alternatives_0 )
+            // InternalRailSL.g:2303:1: ( ( rule__TrackStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2304:2: ( rule__TrackStatement__Alternatives_0 )
             {
              before(grammarAccess.getTrackStatementAccess().getAlternatives_0()); 
-            // InternalRailSL.g:2275:2: ( rule__TrackStatement__Alternatives_0 )
-            // InternalRailSL.g:2275:3: rule__TrackStatement__Alternatives_0
+            // InternalRailSL.g:2305:2: ( rule__TrackStatement__Alternatives_0 )
+            // InternalRailSL.g:2305:3: rule__TrackStatement__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__TrackStatement__Alternatives_0();
@@ -8011,14 +8146,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__1"
-    // InternalRailSL.g:2283:1: rule__TrackStatement__Group__1 : rule__TrackStatement__Group__1__Impl rule__TrackStatement__Group__2 ;
+    // InternalRailSL.g:2313:1: rule__TrackStatement__Group__1 : rule__TrackStatement__Group__1__Impl rule__TrackStatement__Group__2 ;
     public final void rule__TrackStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2287:1: ( rule__TrackStatement__Group__1__Impl rule__TrackStatement__Group__2 )
-            // InternalRailSL.g:2288:2: rule__TrackStatement__Group__1__Impl rule__TrackStatement__Group__2
+            // InternalRailSL.g:2317:1: ( rule__TrackStatement__Group__1__Impl rule__TrackStatement__Group__2 )
+            // InternalRailSL.g:2318:2: rule__TrackStatement__Group__1__Impl rule__TrackStatement__Group__2
             {
             pushFollow(FOLLOW_15);
             rule__TrackStatement__Group__1__Impl();
@@ -8049,20 +8184,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__1__Impl"
-    // InternalRailSL.g:2295:1: rule__TrackStatement__Group__1__Impl : ( 'track' ) ;
+    // InternalRailSL.g:2325:1: rule__TrackStatement__Group__1__Impl : ( 'track' ) ;
     public final void rule__TrackStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2299:1: ( ( 'track' ) )
-            // InternalRailSL.g:2300:1: ( 'track' )
+            // InternalRailSL.g:2329:1: ( ( 'track' ) )
+            // InternalRailSL.g:2330:1: ( 'track' )
             {
-            // InternalRailSL.g:2300:1: ( 'track' )
-            // InternalRailSL.g:2301:2: 'track'
+            // InternalRailSL.g:2330:1: ( 'track' )
+            // InternalRailSL.g:2331:2: 'track'
             {
              before(grammarAccess.getTrackStatementAccess().getTrackKeyword_1()); 
-            match(input,108,FOLLOW_2); 
+            match(input,113,FOLLOW_2); 
              after(grammarAccess.getTrackStatementAccess().getTrackKeyword_1()); 
 
             }
@@ -8086,14 +8221,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__2"
-    // InternalRailSL.g:2310:1: rule__TrackStatement__Group__2 : rule__TrackStatement__Group__2__Impl rule__TrackStatement__Group__3 ;
+    // InternalRailSL.g:2340:1: rule__TrackStatement__Group__2 : rule__TrackStatement__Group__2__Impl rule__TrackStatement__Group__3 ;
     public final void rule__TrackStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2314:1: ( rule__TrackStatement__Group__2__Impl rule__TrackStatement__Group__3 )
-            // InternalRailSL.g:2315:2: rule__TrackStatement__Group__2__Impl rule__TrackStatement__Group__3
+            // InternalRailSL.g:2344:1: ( rule__TrackStatement__Group__2__Impl rule__TrackStatement__Group__3 )
+            // InternalRailSL.g:2345:2: rule__TrackStatement__Group__2__Impl rule__TrackStatement__Group__3
             {
             pushFollow(FOLLOW_10);
             rule__TrackStatement__Group__2__Impl();
@@ -8124,21 +8259,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__2__Impl"
-    // InternalRailSL.g:2322:1: rule__TrackStatement__Group__2__Impl : ( ( rule__TrackStatement__SegmentsAssignment_2 ) ) ;
+    // InternalRailSL.g:2352:1: rule__TrackStatement__Group__2__Impl : ( ( rule__TrackStatement__SegmentsAssignment_2 ) ) ;
     public final void rule__TrackStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2326:1: ( ( ( rule__TrackStatement__SegmentsAssignment_2 ) ) )
-            // InternalRailSL.g:2327:1: ( ( rule__TrackStatement__SegmentsAssignment_2 ) )
+            // InternalRailSL.g:2356:1: ( ( ( rule__TrackStatement__SegmentsAssignment_2 ) ) )
+            // InternalRailSL.g:2357:1: ( ( rule__TrackStatement__SegmentsAssignment_2 ) )
             {
-            // InternalRailSL.g:2327:1: ( ( rule__TrackStatement__SegmentsAssignment_2 ) )
-            // InternalRailSL.g:2328:2: ( rule__TrackStatement__SegmentsAssignment_2 )
+            // InternalRailSL.g:2357:1: ( ( rule__TrackStatement__SegmentsAssignment_2 ) )
+            // InternalRailSL.g:2358:2: ( rule__TrackStatement__SegmentsAssignment_2 )
             {
              before(grammarAccess.getTrackStatementAccess().getSegmentsAssignment_2()); 
-            // InternalRailSL.g:2329:2: ( rule__TrackStatement__SegmentsAssignment_2 )
-            // InternalRailSL.g:2329:3: rule__TrackStatement__SegmentsAssignment_2
+            // InternalRailSL.g:2359:2: ( rule__TrackStatement__SegmentsAssignment_2 )
+            // InternalRailSL.g:2359:3: rule__TrackStatement__SegmentsAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__TrackStatement__SegmentsAssignment_2();
@@ -8171,14 +8306,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__3"
-    // InternalRailSL.g:2337:1: rule__TrackStatement__Group__3 : rule__TrackStatement__Group__3__Impl rule__TrackStatement__Group__4 ;
+    // InternalRailSL.g:2367:1: rule__TrackStatement__Group__3 : rule__TrackStatement__Group__3__Impl rule__TrackStatement__Group__4 ;
     public final void rule__TrackStatement__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2341:1: ( rule__TrackStatement__Group__3__Impl rule__TrackStatement__Group__4 )
-            // InternalRailSL.g:2342:2: rule__TrackStatement__Group__3__Impl rule__TrackStatement__Group__4
+            // InternalRailSL.g:2371:1: ( rule__TrackStatement__Group__3__Impl rule__TrackStatement__Group__4 )
+            // InternalRailSL.g:2372:2: rule__TrackStatement__Group__3__Impl rule__TrackStatement__Group__4
             {
             pushFollow(FOLLOW_10);
             rule__TrackStatement__Group__3__Impl();
@@ -8209,20 +8344,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__3__Impl"
-    // InternalRailSL.g:2349:1: rule__TrackStatement__Group__3__Impl : ( ( rule__TrackStatement__Group_3__0 )* ) ;
+    // InternalRailSL.g:2379:1: rule__TrackStatement__Group__3__Impl : ( ( rule__TrackStatement__Group_3__0 )* ) ;
     public final void rule__TrackStatement__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2353:1: ( ( ( rule__TrackStatement__Group_3__0 )* ) )
-            // InternalRailSL.g:2354:1: ( ( rule__TrackStatement__Group_3__0 )* )
+            // InternalRailSL.g:2383:1: ( ( ( rule__TrackStatement__Group_3__0 )* ) )
+            // InternalRailSL.g:2384:1: ( ( rule__TrackStatement__Group_3__0 )* )
             {
-            // InternalRailSL.g:2354:1: ( ( rule__TrackStatement__Group_3__0 )* )
-            // InternalRailSL.g:2355:2: ( rule__TrackStatement__Group_3__0 )*
+            // InternalRailSL.g:2384:1: ( ( rule__TrackStatement__Group_3__0 )* )
+            // InternalRailSL.g:2385:2: ( rule__TrackStatement__Group_3__0 )*
             {
              before(grammarAccess.getTrackStatementAccess().getGroup_3()); 
-            // InternalRailSL.g:2356:2: ( rule__TrackStatement__Group_3__0 )*
+            // InternalRailSL.g:2386:2: ( rule__TrackStatement__Group_3__0 )*
             loop39:
             do {
                 int alt39=2;
@@ -8235,7 +8370,7 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
                 switch (alt39) {
             	case 1 :
-            	    // InternalRailSL.g:2356:3: rule__TrackStatement__Group_3__0
+            	    // InternalRailSL.g:2386:3: rule__TrackStatement__Group_3__0
             	    {
             	    pushFollow(FOLLOW_11);
             	    rule__TrackStatement__Group_3__0();
@@ -8274,14 +8409,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__4"
-    // InternalRailSL.g:2364:1: rule__TrackStatement__Group__4 : rule__TrackStatement__Group__4__Impl rule__TrackStatement__Group__5 ;
+    // InternalRailSL.g:2394:1: rule__TrackStatement__Group__4 : rule__TrackStatement__Group__4__Impl rule__TrackStatement__Group__5 ;
     public final void rule__TrackStatement__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2368:1: ( rule__TrackStatement__Group__4__Impl rule__TrackStatement__Group__5 )
-            // InternalRailSL.g:2369:2: rule__TrackStatement__Group__4__Impl rule__TrackStatement__Group__5
+            // InternalRailSL.g:2398:1: ( rule__TrackStatement__Group__4__Impl rule__TrackStatement__Group__5 )
+            // InternalRailSL.g:2399:2: rule__TrackStatement__Group__4__Impl rule__TrackStatement__Group__5
             {
             pushFollow(FOLLOW_12);
             rule__TrackStatement__Group__4__Impl();
@@ -8312,20 +8447,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__4__Impl"
-    // InternalRailSL.g:2376:1: rule__TrackStatement__Group__4__Impl : ( 'to' ) ;
+    // InternalRailSL.g:2406:1: rule__TrackStatement__Group__4__Impl : ( 'to' ) ;
     public final void rule__TrackStatement__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2380:1: ( ( 'to' ) )
-            // InternalRailSL.g:2381:1: ( 'to' )
+            // InternalRailSL.g:2410:1: ( ( 'to' ) )
+            // InternalRailSL.g:2411:1: ( 'to' )
             {
-            // InternalRailSL.g:2381:1: ( 'to' )
-            // InternalRailSL.g:2382:2: 'to'
+            // InternalRailSL.g:2411:1: ( 'to' )
+            // InternalRailSL.g:2412:2: 'to'
             {
              before(grammarAccess.getTrackStatementAccess().getToKeyword_4()); 
-            match(input,107,FOLLOW_2); 
+            match(input,112,FOLLOW_2); 
              after(grammarAccess.getTrackStatementAccess().getToKeyword_4()); 
 
             }
@@ -8349,14 +8484,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__5"
-    // InternalRailSL.g:2391:1: rule__TrackStatement__Group__5 : rule__TrackStatement__Group__5__Impl rule__TrackStatement__Group__6 ;
+    // InternalRailSL.g:2421:1: rule__TrackStatement__Group__5 : rule__TrackStatement__Group__5__Impl rule__TrackStatement__Group__6 ;
     public final void rule__TrackStatement__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2395:1: ( rule__TrackStatement__Group__5__Impl rule__TrackStatement__Group__6 )
-            // InternalRailSL.g:2396:2: rule__TrackStatement__Group__5__Impl rule__TrackStatement__Group__6
+            // InternalRailSL.g:2425:1: ( rule__TrackStatement__Group__5__Impl rule__TrackStatement__Group__6 )
+            // InternalRailSL.g:2426:2: rule__TrackStatement__Group__5__Impl rule__TrackStatement__Group__6
             {
             pushFollow(FOLLOW_7);
             rule__TrackStatement__Group__5__Impl();
@@ -8387,21 +8522,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__5__Impl"
-    // InternalRailSL.g:2403:1: rule__TrackStatement__Group__5__Impl : ( ( rule__TrackStatement__Alternatives_5 ) ) ;
+    // InternalRailSL.g:2433:1: rule__TrackStatement__Group__5__Impl : ( ( rule__TrackStatement__Alternatives_5 ) ) ;
     public final void rule__TrackStatement__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2407:1: ( ( ( rule__TrackStatement__Alternatives_5 ) ) )
-            // InternalRailSL.g:2408:1: ( ( rule__TrackStatement__Alternatives_5 ) )
+            // InternalRailSL.g:2437:1: ( ( ( rule__TrackStatement__Alternatives_5 ) ) )
+            // InternalRailSL.g:2438:1: ( ( rule__TrackStatement__Alternatives_5 ) )
             {
-            // InternalRailSL.g:2408:1: ( ( rule__TrackStatement__Alternatives_5 ) )
-            // InternalRailSL.g:2409:2: ( rule__TrackStatement__Alternatives_5 )
+            // InternalRailSL.g:2438:1: ( ( rule__TrackStatement__Alternatives_5 ) )
+            // InternalRailSL.g:2439:2: ( rule__TrackStatement__Alternatives_5 )
             {
              before(grammarAccess.getTrackStatementAccess().getAlternatives_5()); 
-            // InternalRailSL.g:2410:2: ( rule__TrackStatement__Alternatives_5 )
-            // InternalRailSL.g:2410:3: rule__TrackStatement__Alternatives_5
+            // InternalRailSL.g:2440:2: ( rule__TrackStatement__Alternatives_5 )
+            // InternalRailSL.g:2440:3: rule__TrackStatement__Alternatives_5
             {
             pushFollow(FOLLOW_2);
             rule__TrackStatement__Alternatives_5();
@@ -8434,14 +8569,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__6"
-    // InternalRailSL.g:2418:1: rule__TrackStatement__Group__6 : rule__TrackStatement__Group__6__Impl ;
+    // InternalRailSL.g:2448:1: rule__TrackStatement__Group__6 : rule__TrackStatement__Group__6__Impl ;
     public final void rule__TrackStatement__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2422:1: ( rule__TrackStatement__Group__6__Impl )
-            // InternalRailSL.g:2423:2: rule__TrackStatement__Group__6__Impl
+            // InternalRailSL.g:2452:1: ( rule__TrackStatement__Group__6__Impl )
+            // InternalRailSL.g:2453:2: rule__TrackStatement__Group__6__Impl
             {
             pushFollow(FOLLOW_2);
             rule__TrackStatement__Group__6__Impl();
@@ -8467,20 +8602,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group__6__Impl"
-    // InternalRailSL.g:2429:1: rule__TrackStatement__Group__6__Impl : ( '.' ) ;
+    // InternalRailSL.g:2459:1: rule__TrackStatement__Group__6__Impl : ( '.' ) ;
     public final void rule__TrackStatement__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2433:1: ( ( '.' ) )
-            // InternalRailSL.g:2434:1: ( '.' )
+            // InternalRailSL.g:2463:1: ( ( '.' ) )
+            // InternalRailSL.g:2464:1: ( '.' )
             {
-            // InternalRailSL.g:2434:1: ( '.' )
-            // InternalRailSL.g:2435:2: '.'
+            // InternalRailSL.g:2464:1: ( '.' )
+            // InternalRailSL.g:2465:2: '.'
             {
              before(grammarAccess.getTrackStatementAccess().getFullStopKeyword_6()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getTrackStatementAccess().getFullStopKeyword_6()); 
 
             }
@@ -8504,14 +8639,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group_3__0"
-    // InternalRailSL.g:2445:1: rule__TrackStatement__Group_3__0 : rule__TrackStatement__Group_3__0__Impl rule__TrackStatement__Group_3__1 ;
+    // InternalRailSL.g:2475:1: rule__TrackStatement__Group_3__0 : rule__TrackStatement__Group_3__0__Impl rule__TrackStatement__Group_3__1 ;
     public final void rule__TrackStatement__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2449:1: ( rule__TrackStatement__Group_3__0__Impl rule__TrackStatement__Group_3__1 )
-            // InternalRailSL.g:2450:2: rule__TrackStatement__Group_3__0__Impl rule__TrackStatement__Group_3__1
+            // InternalRailSL.g:2479:1: ( rule__TrackStatement__Group_3__0__Impl rule__TrackStatement__Group_3__1 )
+            // InternalRailSL.g:2480:2: rule__TrackStatement__Group_3__0__Impl rule__TrackStatement__Group_3__1
             {
             pushFollow(FOLLOW_15);
             rule__TrackStatement__Group_3__0__Impl();
@@ -8542,21 +8677,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group_3__0__Impl"
-    // InternalRailSL.g:2457:1: rule__TrackStatement__Group_3__0__Impl : ( ( rule__TrackStatement__Alternatives_3_0 ) ) ;
+    // InternalRailSL.g:2487:1: rule__TrackStatement__Group_3__0__Impl : ( ( rule__TrackStatement__Alternatives_3_0 ) ) ;
     public final void rule__TrackStatement__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2461:1: ( ( ( rule__TrackStatement__Alternatives_3_0 ) ) )
-            // InternalRailSL.g:2462:1: ( ( rule__TrackStatement__Alternatives_3_0 ) )
+            // InternalRailSL.g:2491:1: ( ( ( rule__TrackStatement__Alternatives_3_0 ) ) )
+            // InternalRailSL.g:2492:1: ( ( rule__TrackStatement__Alternatives_3_0 ) )
             {
-            // InternalRailSL.g:2462:1: ( ( rule__TrackStatement__Alternatives_3_0 ) )
-            // InternalRailSL.g:2463:2: ( rule__TrackStatement__Alternatives_3_0 )
+            // InternalRailSL.g:2492:1: ( ( rule__TrackStatement__Alternatives_3_0 ) )
+            // InternalRailSL.g:2493:2: ( rule__TrackStatement__Alternatives_3_0 )
             {
              before(grammarAccess.getTrackStatementAccess().getAlternatives_3_0()); 
-            // InternalRailSL.g:2464:2: ( rule__TrackStatement__Alternatives_3_0 )
-            // InternalRailSL.g:2464:3: rule__TrackStatement__Alternatives_3_0
+            // InternalRailSL.g:2494:2: ( rule__TrackStatement__Alternatives_3_0 )
+            // InternalRailSL.g:2494:3: rule__TrackStatement__Alternatives_3_0
             {
             pushFollow(FOLLOW_2);
             rule__TrackStatement__Alternatives_3_0();
@@ -8589,14 +8724,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group_3__1"
-    // InternalRailSL.g:2472:1: rule__TrackStatement__Group_3__1 : rule__TrackStatement__Group_3__1__Impl ;
+    // InternalRailSL.g:2502:1: rule__TrackStatement__Group_3__1 : rule__TrackStatement__Group_3__1__Impl ;
     public final void rule__TrackStatement__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2476:1: ( rule__TrackStatement__Group_3__1__Impl )
-            // InternalRailSL.g:2477:2: rule__TrackStatement__Group_3__1__Impl
+            // InternalRailSL.g:2506:1: ( rule__TrackStatement__Group_3__1__Impl )
+            // InternalRailSL.g:2507:2: rule__TrackStatement__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__TrackStatement__Group_3__1__Impl();
@@ -8622,21 +8757,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group_3__1__Impl"
-    // InternalRailSL.g:2483:1: rule__TrackStatement__Group_3__1__Impl : ( ( rule__TrackStatement__SegmentsAssignment_3_1 ) ) ;
+    // InternalRailSL.g:2513:1: rule__TrackStatement__Group_3__1__Impl : ( ( rule__TrackStatement__SegmentsAssignment_3_1 ) ) ;
     public final void rule__TrackStatement__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2487:1: ( ( ( rule__TrackStatement__SegmentsAssignment_3_1 ) ) )
-            // InternalRailSL.g:2488:1: ( ( rule__TrackStatement__SegmentsAssignment_3_1 ) )
+            // InternalRailSL.g:2517:1: ( ( ( rule__TrackStatement__SegmentsAssignment_3_1 ) ) )
+            // InternalRailSL.g:2518:1: ( ( rule__TrackStatement__SegmentsAssignment_3_1 ) )
             {
-            // InternalRailSL.g:2488:1: ( ( rule__TrackStatement__SegmentsAssignment_3_1 ) )
-            // InternalRailSL.g:2489:2: ( rule__TrackStatement__SegmentsAssignment_3_1 )
+            // InternalRailSL.g:2518:1: ( ( rule__TrackStatement__SegmentsAssignment_3_1 ) )
+            // InternalRailSL.g:2519:2: ( rule__TrackStatement__SegmentsAssignment_3_1 )
             {
              before(grammarAccess.getTrackStatementAccess().getSegmentsAssignment_3_1()); 
-            // InternalRailSL.g:2490:2: ( rule__TrackStatement__SegmentsAssignment_3_1 )
-            // InternalRailSL.g:2490:3: rule__TrackStatement__SegmentsAssignment_3_1
+            // InternalRailSL.g:2520:2: ( rule__TrackStatement__SegmentsAssignment_3_1 )
+            // InternalRailSL.g:2520:3: rule__TrackStatement__SegmentsAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__TrackStatement__SegmentsAssignment_3_1();
@@ -8669,14 +8804,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group_5_1__0"
-    // InternalRailSL.g:2499:1: rule__TrackStatement__Group_5_1__0 : rule__TrackStatement__Group_5_1__0__Impl rule__TrackStatement__Group_5_1__1 ;
+    // InternalRailSL.g:2529:1: rule__TrackStatement__Group_5_1__0 : rule__TrackStatement__Group_5_1__0__Impl rule__TrackStatement__Group_5_1__1 ;
     public final void rule__TrackStatement__Group_5_1__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2503:1: ( rule__TrackStatement__Group_5_1__0__Impl rule__TrackStatement__Group_5_1__1 )
-            // InternalRailSL.g:2504:2: rule__TrackStatement__Group_5_1__0__Impl rule__TrackStatement__Group_5_1__1
+            // InternalRailSL.g:2533:1: ( rule__TrackStatement__Group_5_1__0__Impl rule__TrackStatement__Group_5_1__1 )
+            // InternalRailSL.g:2534:2: rule__TrackStatement__Group_5_1__0__Impl rule__TrackStatement__Group_5_1__1
             {
             pushFollow(FOLLOW_13);
             rule__TrackStatement__Group_5_1__0__Impl();
@@ -8707,21 +8842,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group_5_1__0__Impl"
-    // InternalRailSL.g:2511:1: rule__TrackStatement__Group_5_1__0__Impl : ( ( rule__TrackStatement__SpeedAssignment_5_1_0 ) ) ;
+    // InternalRailSL.g:2541:1: rule__TrackStatement__Group_5_1__0__Impl : ( ( rule__TrackStatement__SpeedAssignment_5_1_0 ) ) ;
     public final void rule__TrackStatement__Group_5_1__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2515:1: ( ( ( rule__TrackStatement__SpeedAssignment_5_1_0 ) ) )
-            // InternalRailSL.g:2516:1: ( ( rule__TrackStatement__SpeedAssignment_5_1_0 ) )
+            // InternalRailSL.g:2545:1: ( ( ( rule__TrackStatement__SpeedAssignment_5_1_0 ) ) )
+            // InternalRailSL.g:2546:1: ( ( rule__TrackStatement__SpeedAssignment_5_1_0 ) )
             {
-            // InternalRailSL.g:2516:1: ( ( rule__TrackStatement__SpeedAssignment_5_1_0 ) )
-            // InternalRailSL.g:2517:2: ( rule__TrackStatement__SpeedAssignment_5_1_0 )
+            // InternalRailSL.g:2546:1: ( ( rule__TrackStatement__SpeedAssignment_5_1_0 ) )
+            // InternalRailSL.g:2547:2: ( rule__TrackStatement__SpeedAssignment_5_1_0 )
             {
              before(grammarAccess.getTrackStatementAccess().getSpeedAssignment_5_1_0()); 
-            // InternalRailSL.g:2518:2: ( rule__TrackStatement__SpeedAssignment_5_1_0 )
-            // InternalRailSL.g:2518:3: rule__TrackStatement__SpeedAssignment_5_1_0
+            // InternalRailSL.g:2548:2: ( rule__TrackStatement__SpeedAssignment_5_1_0 )
+            // InternalRailSL.g:2548:3: rule__TrackStatement__SpeedAssignment_5_1_0
             {
             pushFollow(FOLLOW_2);
             rule__TrackStatement__SpeedAssignment_5_1_0();
@@ -8754,14 +8889,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group_5_1__1"
-    // InternalRailSL.g:2526:1: rule__TrackStatement__Group_5_1__1 : rule__TrackStatement__Group_5_1__1__Impl ;
+    // InternalRailSL.g:2556:1: rule__TrackStatement__Group_5_1__1 : rule__TrackStatement__Group_5_1__1__Impl ;
     public final void rule__TrackStatement__Group_5_1__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2530:1: ( rule__TrackStatement__Group_5_1__1__Impl )
-            // InternalRailSL.g:2531:2: rule__TrackStatement__Group_5_1__1__Impl
+            // InternalRailSL.g:2560:1: ( rule__TrackStatement__Group_5_1__1__Impl )
+            // InternalRailSL.g:2561:2: rule__TrackStatement__Group_5_1__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__TrackStatement__Group_5_1__1__Impl();
@@ -8787,29 +8922,29 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__Group_5_1__1__Impl"
-    // InternalRailSL.g:2537:1: rule__TrackStatement__Group_5_1__1__Impl : ( ( rule__TrackStatement__ReverseAssignment_5_1_1 )? ) ;
+    // InternalRailSL.g:2567:1: rule__TrackStatement__Group_5_1__1__Impl : ( ( rule__TrackStatement__ReverseAssignment_5_1_1 )? ) ;
     public final void rule__TrackStatement__Group_5_1__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2541:1: ( ( ( rule__TrackStatement__ReverseAssignment_5_1_1 )? ) )
-            // InternalRailSL.g:2542:1: ( ( rule__TrackStatement__ReverseAssignment_5_1_1 )? )
+            // InternalRailSL.g:2571:1: ( ( ( rule__TrackStatement__ReverseAssignment_5_1_1 )? ) )
+            // InternalRailSL.g:2572:1: ( ( rule__TrackStatement__ReverseAssignment_5_1_1 )? )
             {
-            // InternalRailSL.g:2542:1: ( ( rule__TrackStatement__ReverseAssignment_5_1_1 )? )
-            // InternalRailSL.g:2543:2: ( rule__TrackStatement__ReverseAssignment_5_1_1 )?
+            // InternalRailSL.g:2572:1: ( ( rule__TrackStatement__ReverseAssignment_5_1_1 )? )
+            // InternalRailSL.g:2573:2: ( rule__TrackStatement__ReverseAssignment_5_1_1 )?
             {
              before(grammarAccess.getTrackStatementAccess().getReverseAssignment_5_1_1()); 
-            // InternalRailSL.g:2544:2: ( rule__TrackStatement__ReverseAssignment_5_1_1 )?
+            // InternalRailSL.g:2574:2: ( rule__TrackStatement__ReverseAssignment_5_1_1 )?
             int alt40=2;
             int LA40_0 = input.LA(1);
 
-            if ( (LA40_0==117) ) {
+            if ( (LA40_0==122) ) {
                 alt40=1;
             }
             switch (alt40) {
                 case 1 :
-                    // InternalRailSL.g:2544:3: rule__TrackStatement__ReverseAssignment_5_1_1
+                    // InternalRailSL.g:2574:3: rule__TrackStatement__ReverseAssignment_5_1_1
                     {
                     pushFollow(FOLLOW_2);
                     rule__TrackStatement__ReverseAssignment_5_1_1();
@@ -8845,14 +8980,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__0"
-    // InternalRailSL.g:2553:1: rule__PointStatement__Group__0 : rule__PointStatement__Group__0__Impl rule__PointStatement__Group__1 ;
+    // InternalRailSL.g:2583:1: rule__PointStatement__Group__0 : rule__PointStatement__Group__0__Impl rule__PointStatement__Group__1 ;
     public final void rule__PointStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2557:1: ( rule__PointStatement__Group__0__Impl rule__PointStatement__Group__1 )
-            // InternalRailSL.g:2558:2: rule__PointStatement__Group__0__Impl rule__PointStatement__Group__1
+            // InternalRailSL.g:2587:1: ( rule__PointStatement__Group__0__Impl rule__PointStatement__Group__1 )
+            // InternalRailSL.g:2588:2: rule__PointStatement__Group__0__Impl rule__PointStatement__Group__1
             {
             pushFollow(FOLLOW_16);
             rule__PointStatement__Group__0__Impl();
@@ -8883,21 +9018,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__0__Impl"
-    // InternalRailSL.g:2565:1: rule__PointStatement__Group__0__Impl : ( ( rule__PointStatement__Alternatives_0 ) ) ;
+    // InternalRailSL.g:2595:1: rule__PointStatement__Group__0__Impl : ( ( rule__PointStatement__Alternatives_0 ) ) ;
     public final void rule__PointStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2569:1: ( ( ( rule__PointStatement__Alternatives_0 ) ) )
-            // InternalRailSL.g:2570:1: ( ( rule__PointStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2599:1: ( ( ( rule__PointStatement__Alternatives_0 ) ) )
+            // InternalRailSL.g:2600:1: ( ( rule__PointStatement__Alternatives_0 ) )
             {
-            // InternalRailSL.g:2570:1: ( ( rule__PointStatement__Alternatives_0 ) )
-            // InternalRailSL.g:2571:2: ( rule__PointStatement__Alternatives_0 )
+            // InternalRailSL.g:2600:1: ( ( rule__PointStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2601:2: ( rule__PointStatement__Alternatives_0 )
             {
              before(grammarAccess.getPointStatementAccess().getAlternatives_0()); 
-            // InternalRailSL.g:2572:2: ( rule__PointStatement__Alternatives_0 )
-            // InternalRailSL.g:2572:3: rule__PointStatement__Alternatives_0
+            // InternalRailSL.g:2602:2: ( rule__PointStatement__Alternatives_0 )
+            // InternalRailSL.g:2602:3: rule__PointStatement__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__PointStatement__Alternatives_0();
@@ -8930,14 +9065,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__1"
-    // InternalRailSL.g:2580:1: rule__PointStatement__Group__1 : rule__PointStatement__Group__1__Impl rule__PointStatement__Group__2 ;
+    // InternalRailSL.g:2610:1: rule__PointStatement__Group__1 : rule__PointStatement__Group__1__Impl rule__PointStatement__Group__2 ;
     public final void rule__PointStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2584:1: ( rule__PointStatement__Group__1__Impl rule__PointStatement__Group__2 )
-            // InternalRailSL.g:2585:2: rule__PointStatement__Group__1__Impl rule__PointStatement__Group__2
+            // InternalRailSL.g:2614:1: ( rule__PointStatement__Group__1__Impl rule__PointStatement__Group__2 )
+            // InternalRailSL.g:2615:2: rule__PointStatement__Group__1__Impl rule__PointStatement__Group__2
             {
             pushFollow(FOLLOW_17);
             rule__PointStatement__Group__1__Impl();
@@ -8968,20 +9103,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__1__Impl"
-    // InternalRailSL.g:2592:1: rule__PointStatement__Group__1__Impl : ( 'point' ) ;
+    // InternalRailSL.g:2622:1: rule__PointStatement__Group__1__Impl : ( 'point' ) ;
     public final void rule__PointStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2596:1: ( ( 'point' ) )
-            // InternalRailSL.g:2597:1: ( 'point' )
+            // InternalRailSL.g:2626:1: ( ( 'point' ) )
+            // InternalRailSL.g:2627:1: ( 'point' )
             {
-            // InternalRailSL.g:2597:1: ( 'point' )
-            // InternalRailSL.g:2598:2: 'point'
+            // InternalRailSL.g:2627:1: ( 'point' )
+            // InternalRailSL.g:2628:2: 'point'
             {
              before(grammarAccess.getPointStatementAccess().getPointKeyword_1()); 
-            match(input,109,FOLLOW_2); 
+            match(input,114,FOLLOW_2); 
              after(grammarAccess.getPointStatementAccess().getPointKeyword_1()); 
 
             }
@@ -9005,14 +9140,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__2"
-    // InternalRailSL.g:2607:1: rule__PointStatement__Group__2 : rule__PointStatement__Group__2__Impl rule__PointStatement__Group__3 ;
+    // InternalRailSL.g:2637:1: rule__PointStatement__Group__2 : rule__PointStatement__Group__2__Impl rule__PointStatement__Group__3 ;
     public final void rule__PointStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2611:1: ( rule__PointStatement__Group__2__Impl rule__PointStatement__Group__3 )
-            // InternalRailSL.g:2612:2: rule__PointStatement__Group__2__Impl rule__PointStatement__Group__3
+            // InternalRailSL.g:2641:1: ( rule__PointStatement__Group__2__Impl rule__PointStatement__Group__3 )
+            // InternalRailSL.g:2642:2: rule__PointStatement__Group__2__Impl rule__PointStatement__Group__3
             {
             pushFollow(FOLLOW_10);
             rule__PointStatement__Group__2__Impl();
@@ -9043,21 +9178,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__2__Impl"
-    // InternalRailSL.g:2619:1: rule__PointStatement__Group__2__Impl : ( ( rule__PointStatement__PointsAssignment_2 ) ) ;
+    // InternalRailSL.g:2649:1: rule__PointStatement__Group__2__Impl : ( ( rule__PointStatement__PointsAssignment_2 ) ) ;
     public final void rule__PointStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2623:1: ( ( ( rule__PointStatement__PointsAssignment_2 ) ) )
-            // InternalRailSL.g:2624:1: ( ( rule__PointStatement__PointsAssignment_2 ) )
+            // InternalRailSL.g:2653:1: ( ( ( rule__PointStatement__PointsAssignment_2 ) ) )
+            // InternalRailSL.g:2654:1: ( ( rule__PointStatement__PointsAssignment_2 ) )
             {
-            // InternalRailSL.g:2624:1: ( ( rule__PointStatement__PointsAssignment_2 ) )
-            // InternalRailSL.g:2625:2: ( rule__PointStatement__PointsAssignment_2 )
+            // InternalRailSL.g:2654:1: ( ( rule__PointStatement__PointsAssignment_2 ) )
+            // InternalRailSL.g:2655:2: ( rule__PointStatement__PointsAssignment_2 )
             {
              before(grammarAccess.getPointStatementAccess().getPointsAssignment_2()); 
-            // InternalRailSL.g:2626:2: ( rule__PointStatement__PointsAssignment_2 )
-            // InternalRailSL.g:2626:3: rule__PointStatement__PointsAssignment_2
+            // InternalRailSL.g:2656:2: ( rule__PointStatement__PointsAssignment_2 )
+            // InternalRailSL.g:2656:3: rule__PointStatement__PointsAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__PointStatement__PointsAssignment_2();
@@ -9090,14 +9225,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__3"
-    // InternalRailSL.g:2634:1: rule__PointStatement__Group__3 : rule__PointStatement__Group__3__Impl rule__PointStatement__Group__4 ;
+    // InternalRailSL.g:2664:1: rule__PointStatement__Group__3 : rule__PointStatement__Group__3__Impl rule__PointStatement__Group__4 ;
     public final void rule__PointStatement__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2638:1: ( rule__PointStatement__Group__3__Impl rule__PointStatement__Group__4 )
-            // InternalRailSL.g:2639:2: rule__PointStatement__Group__3__Impl rule__PointStatement__Group__4
+            // InternalRailSL.g:2668:1: ( rule__PointStatement__Group__3__Impl rule__PointStatement__Group__4 )
+            // InternalRailSL.g:2669:2: rule__PointStatement__Group__3__Impl rule__PointStatement__Group__4
             {
             pushFollow(FOLLOW_10);
             rule__PointStatement__Group__3__Impl();
@@ -9128,20 +9263,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__3__Impl"
-    // InternalRailSL.g:2646:1: rule__PointStatement__Group__3__Impl : ( ( rule__PointStatement__Group_3__0 )* ) ;
+    // InternalRailSL.g:2676:1: rule__PointStatement__Group__3__Impl : ( ( rule__PointStatement__Group_3__0 )* ) ;
     public final void rule__PointStatement__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2650:1: ( ( ( rule__PointStatement__Group_3__0 )* ) )
-            // InternalRailSL.g:2651:1: ( ( rule__PointStatement__Group_3__0 )* )
+            // InternalRailSL.g:2680:1: ( ( ( rule__PointStatement__Group_3__0 )* ) )
+            // InternalRailSL.g:2681:1: ( ( rule__PointStatement__Group_3__0 )* )
             {
-            // InternalRailSL.g:2651:1: ( ( rule__PointStatement__Group_3__0 )* )
-            // InternalRailSL.g:2652:2: ( rule__PointStatement__Group_3__0 )*
+            // InternalRailSL.g:2681:1: ( ( rule__PointStatement__Group_3__0 )* )
+            // InternalRailSL.g:2682:2: ( rule__PointStatement__Group_3__0 )*
             {
              before(grammarAccess.getPointStatementAccess().getGroup_3()); 
-            // InternalRailSL.g:2653:2: ( rule__PointStatement__Group_3__0 )*
+            // InternalRailSL.g:2683:2: ( rule__PointStatement__Group_3__0 )*
             loop41:
             do {
                 int alt41=2;
@@ -9154,7 +9289,7 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
                 switch (alt41) {
             	case 1 :
-            	    // InternalRailSL.g:2653:3: rule__PointStatement__Group_3__0
+            	    // InternalRailSL.g:2683:3: rule__PointStatement__Group_3__0
             	    {
             	    pushFollow(FOLLOW_11);
             	    rule__PointStatement__Group_3__0();
@@ -9193,14 +9328,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__4"
-    // InternalRailSL.g:2661:1: rule__PointStatement__Group__4 : rule__PointStatement__Group__4__Impl rule__PointStatement__Group__5 ;
+    // InternalRailSL.g:2691:1: rule__PointStatement__Group__4 : rule__PointStatement__Group__4__Impl rule__PointStatement__Group__5 ;
     public final void rule__PointStatement__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2665:1: ( rule__PointStatement__Group__4__Impl rule__PointStatement__Group__5 )
-            // InternalRailSL.g:2666:2: rule__PointStatement__Group__4__Impl rule__PointStatement__Group__5
+            // InternalRailSL.g:2695:1: ( rule__PointStatement__Group__4__Impl rule__PointStatement__Group__5 )
+            // InternalRailSL.g:2696:2: rule__PointStatement__Group__4__Impl rule__PointStatement__Group__5
             {
             pushFollow(FOLLOW_18);
             rule__PointStatement__Group__4__Impl();
@@ -9231,20 +9366,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__4__Impl"
-    // InternalRailSL.g:2673:1: rule__PointStatement__Group__4__Impl : ( 'to' ) ;
+    // InternalRailSL.g:2703:1: rule__PointStatement__Group__4__Impl : ( 'to' ) ;
     public final void rule__PointStatement__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2677:1: ( ( 'to' ) )
-            // InternalRailSL.g:2678:1: ( 'to' )
+            // InternalRailSL.g:2707:1: ( ( 'to' ) )
+            // InternalRailSL.g:2708:1: ( 'to' )
             {
-            // InternalRailSL.g:2678:1: ( 'to' )
-            // InternalRailSL.g:2679:2: 'to'
+            // InternalRailSL.g:2708:1: ( 'to' )
+            // InternalRailSL.g:2709:2: 'to'
             {
              before(grammarAccess.getPointStatementAccess().getToKeyword_4()); 
-            match(input,107,FOLLOW_2); 
+            match(input,112,FOLLOW_2); 
              after(grammarAccess.getPointStatementAccess().getToKeyword_4()); 
 
             }
@@ -9268,14 +9403,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__5"
-    // InternalRailSL.g:2688:1: rule__PointStatement__Group__5 : rule__PointStatement__Group__5__Impl rule__PointStatement__Group__6 ;
+    // InternalRailSL.g:2718:1: rule__PointStatement__Group__5 : rule__PointStatement__Group__5__Impl rule__PointStatement__Group__6 ;
     public final void rule__PointStatement__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2692:1: ( rule__PointStatement__Group__5__Impl rule__PointStatement__Group__6 )
-            // InternalRailSL.g:2693:2: rule__PointStatement__Group__5__Impl rule__PointStatement__Group__6
+            // InternalRailSL.g:2722:1: ( rule__PointStatement__Group__5__Impl rule__PointStatement__Group__6 )
+            // InternalRailSL.g:2723:2: rule__PointStatement__Group__5__Impl rule__PointStatement__Group__6
             {
             pushFollow(FOLLOW_7);
             rule__PointStatement__Group__5__Impl();
@@ -9306,21 +9441,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__5__Impl"
-    // InternalRailSL.g:2700:1: rule__PointStatement__Group__5__Impl : ( ( rule__PointStatement__OrientationAssignment_5 ) ) ;
+    // InternalRailSL.g:2730:1: rule__PointStatement__Group__5__Impl : ( ( rule__PointStatement__OrientationAssignment_5 ) ) ;
     public final void rule__PointStatement__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2704:1: ( ( ( rule__PointStatement__OrientationAssignment_5 ) ) )
-            // InternalRailSL.g:2705:1: ( ( rule__PointStatement__OrientationAssignment_5 ) )
+            // InternalRailSL.g:2734:1: ( ( ( rule__PointStatement__OrientationAssignment_5 ) ) )
+            // InternalRailSL.g:2735:1: ( ( rule__PointStatement__OrientationAssignment_5 ) )
             {
-            // InternalRailSL.g:2705:1: ( ( rule__PointStatement__OrientationAssignment_5 ) )
-            // InternalRailSL.g:2706:2: ( rule__PointStatement__OrientationAssignment_5 )
+            // InternalRailSL.g:2735:1: ( ( rule__PointStatement__OrientationAssignment_5 ) )
+            // InternalRailSL.g:2736:2: ( rule__PointStatement__OrientationAssignment_5 )
             {
              before(grammarAccess.getPointStatementAccess().getOrientationAssignment_5()); 
-            // InternalRailSL.g:2707:2: ( rule__PointStatement__OrientationAssignment_5 )
-            // InternalRailSL.g:2707:3: rule__PointStatement__OrientationAssignment_5
+            // InternalRailSL.g:2737:2: ( rule__PointStatement__OrientationAssignment_5 )
+            // InternalRailSL.g:2737:3: rule__PointStatement__OrientationAssignment_5
             {
             pushFollow(FOLLOW_2);
             rule__PointStatement__OrientationAssignment_5();
@@ -9353,14 +9488,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__6"
-    // InternalRailSL.g:2715:1: rule__PointStatement__Group__6 : rule__PointStatement__Group__6__Impl ;
+    // InternalRailSL.g:2745:1: rule__PointStatement__Group__6 : rule__PointStatement__Group__6__Impl ;
     public final void rule__PointStatement__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2719:1: ( rule__PointStatement__Group__6__Impl )
-            // InternalRailSL.g:2720:2: rule__PointStatement__Group__6__Impl
+            // InternalRailSL.g:2749:1: ( rule__PointStatement__Group__6__Impl )
+            // InternalRailSL.g:2750:2: rule__PointStatement__Group__6__Impl
             {
             pushFollow(FOLLOW_2);
             rule__PointStatement__Group__6__Impl();
@@ -9386,20 +9521,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group__6__Impl"
-    // InternalRailSL.g:2726:1: rule__PointStatement__Group__6__Impl : ( '.' ) ;
+    // InternalRailSL.g:2756:1: rule__PointStatement__Group__6__Impl : ( '.' ) ;
     public final void rule__PointStatement__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2730:1: ( ( '.' ) )
-            // InternalRailSL.g:2731:1: ( '.' )
+            // InternalRailSL.g:2760:1: ( ( '.' ) )
+            // InternalRailSL.g:2761:1: ( '.' )
             {
-            // InternalRailSL.g:2731:1: ( '.' )
-            // InternalRailSL.g:2732:2: '.'
+            // InternalRailSL.g:2761:1: ( '.' )
+            // InternalRailSL.g:2762:2: '.'
             {
              before(grammarAccess.getPointStatementAccess().getFullStopKeyword_6()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getPointStatementAccess().getFullStopKeyword_6()); 
 
             }
@@ -9423,14 +9558,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group_3__0"
-    // InternalRailSL.g:2742:1: rule__PointStatement__Group_3__0 : rule__PointStatement__Group_3__0__Impl rule__PointStatement__Group_3__1 ;
+    // InternalRailSL.g:2772:1: rule__PointStatement__Group_3__0 : rule__PointStatement__Group_3__0__Impl rule__PointStatement__Group_3__1 ;
     public final void rule__PointStatement__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2746:1: ( rule__PointStatement__Group_3__0__Impl rule__PointStatement__Group_3__1 )
-            // InternalRailSL.g:2747:2: rule__PointStatement__Group_3__0__Impl rule__PointStatement__Group_3__1
+            // InternalRailSL.g:2776:1: ( rule__PointStatement__Group_3__0__Impl rule__PointStatement__Group_3__1 )
+            // InternalRailSL.g:2777:2: rule__PointStatement__Group_3__0__Impl rule__PointStatement__Group_3__1
             {
             pushFollow(FOLLOW_17);
             rule__PointStatement__Group_3__0__Impl();
@@ -9461,21 +9596,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group_3__0__Impl"
-    // InternalRailSL.g:2754:1: rule__PointStatement__Group_3__0__Impl : ( ( rule__PointStatement__Alternatives_3_0 ) ) ;
+    // InternalRailSL.g:2784:1: rule__PointStatement__Group_3__0__Impl : ( ( rule__PointStatement__Alternatives_3_0 ) ) ;
     public final void rule__PointStatement__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2758:1: ( ( ( rule__PointStatement__Alternatives_3_0 ) ) )
-            // InternalRailSL.g:2759:1: ( ( rule__PointStatement__Alternatives_3_0 ) )
+            // InternalRailSL.g:2788:1: ( ( ( rule__PointStatement__Alternatives_3_0 ) ) )
+            // InternalRailSL.g:2789:1: ( ( rule__PointStatement__Alternatives_3_0 ) )
             {
-            // InternalRailSL.g:2759:1: ( ( rule__PointStatement__Alternatives_3_0 ) )
-            // InternalRailSL.g:2760:2: ( rule__PointStatement__Alternatives_3_0 )
+            // InternalRailSL.g:2789:1: ( ( rule__PointStatement__Alternatives_3_0 ) )
+            // InternalRailSL.g:2790:2: ( rule__PointStatement__Alternatives_3_0 )
             {
              before(grammarAccess.getPointStatementAccess().getAlternatives_3_0()); 
-            // InternalRailSL.g:2761:2: ( rule__PointStatement__Alternatives_3_0 )
-            // InternalRailSL.g:2761:3: rule__PointStatement__Alternatives_3_0
+            // InternalRailSL.g:2791:2: ( rule__PointStatement__Alternatives_3_0 )
+            // InternalRailSL.g:2791:3: rule__PointStatement__Alternatives_3_0
             {
             pushFollow(FOLLOW_2);
             rule__PointStatement__Alternatives_3_0();
@@ -9508,14 +9643,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group_3__1"
-    // InternalRailSL.g:2769:1: rule__PointStatement__Group_3__1 : rule__PointStatement__Group_3__1__Impl ;
+    // InternalRailSL.g:2799:1: rule__PointStatement__Group_3__1 : rule__PointStatement__Group_3__1__Impl ;
     public final void rule__PointStatement__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2773:1: ( rule__PointStatement__Group_3__1__Impl )
-            // InternalRailSL.g:2774:2: rule__PointStatement__Group_3__1__Impl
+            // InternalRailSL.g:2803:1: ( rule__PointStatement__Group_3__1__Impl )
+            // InternalRailSL.g:2804:2: rule__PointStatement__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__PointStatement__Group_3__1__Impl();
@@ -9541,21 +9676,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__Group_3__1__Impl"
-    // InternalRailSL.g:2780:1: rule__PointStatement__Group_3__1__Impl : ( ( rule__PointStatement__PointsAssignment_3_1 ) ) ;
+    // InternalRailSL.g:2810:1: rule__PointStatement__Group_3__1__Impl : ( ( rule__PointStatement__PointsAssignment_3_1 ) ) ;
     public final void rule__PointStatement__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2784:1: ( ( ( rule__PointStatement__PointsAssignment_3_1 ) ) )
-            // InternalRailSL.g:2785:1: ( ( rule__PointStatement__PointsAssignment_3_1 ) )
+            // InternalRailSL.g:2814:1: ( ( ( rule__PointStatement__PointsAssignment_3_1 ) ) )
+            // InternalRailSL.g:2815:1: ( ( rule__PointStatement__PointsAssignment_3_1 ) )
             {
-            // InternalRailSL.g:2785:1: ( ( rule__PointStatement__PointsAssignment_3_1 ) )
-            // InternalRailSL.g:2786:2: ( rule__PointStatement__PointsAssignment_3_1 )
+            // InternalRailSL.g:2815:1: ( ( rule__PointStatement__PointsAssignment_3_1 ) )
+            // InternalRailSL.g:2816:2: ( rule__PointStatement__PointsAssignment_3_1 )
             {
              before(grammarAccess.getPointStatementAccess().getPointsAssignment_3_1()); 
-            // InternalRailSL.g:2787:2: ( rule__PointStatement__PointsAssignment_3_1 )
-            // InternalRailSL.g:2787:3: rule__PointStatement__PointsAssignment_3_1
+            // InternalRailSL.g:2817:2: ( rule__PointStatement__PointsAssignment_3_1 )
+            // InternalRailSL.g:2817:3: rule__PointStatement__PointsAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__PointStatement__PointsAssignment_3_1();
@@ -9588,14 +9723,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__0"
-    // InternalRailSL.g:2796:1: rule__TimeWaitStatement__Group__0 : rule__TimeWaitStatement__Group__0__Impl rule__TimeWaitStatement__Group__1 ;
+    // InternalRailSL.g:2826:1: rule__TimeWaitStatement__Group__0 : rule__TimeWaitStatement__Group__0__Impl rule__TimeWaitStatement__Group__1 ;
     public final void rule__TimeWaitStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2800:1: ( rule__TimeWaitStatement__Group__0__Impl rule__TimeWaitStatement__Group__1 )
-            // InternalRailSL.g:2801:2: rule__TimeWaitStatement__Group__0__Impl rule__TimeWaitStatement__Group__1
+            // InternalRailSL.g:2830:1: ( rule__TimeWaitStatement__Group__0__Impl rule__TimeWaitStatement__Group__1 )
+            // InternalRailSL.g:2831:2: rule__TimeWaitStatement__Group__0__Impl rule__TimeWaitStatement__Group__1
             {
             pushFollow(FOLLOW_19);
             rule__TimeWaitStatement__Group__0__Impl();
@@ -9626,21 +9761,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__0__Impl"
-    // InternalRailSL.g:2808:1: rule__TimeWaitStatement__Group__0__Impl : ( ( rule__TimeWaitStatement__Alternatives_0 ) ) ;
+    // InternalRailSL.g:2838:1: rule__TimeWaitStatement__Group__0__Impl : ( ( rule__TimeWaitStatement__Alternatives_0 ) ) ;
     public final void rule__TimeWaitStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2812:1: ( ( ( rule__TimeWaitStatement__Alternatives_0 ) ) )
-            // InternalRailSL.g:2813:1: ( ( rule__TimeWaitStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2842:1: ( ( ( rule__TimeWaitStatement__Alternatives_0 ) ) )
+            // InternalRailSL.g:2843:1: ( ( rule__TimeWaitStatement__Alternatives_0 ) )
             {
-            // InternalRailSL.g:2813:1: ( ( rule__TimeWaitStatement__Alternatives_0 ) )
-            // InternalRailSL.g:2814:2: ( rule__TimeWaitStatement__Alternatives_0 )
+            // InternalRailSL.g:2843:1: ( ( rule__TimeWaitStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2844:2: ( rule__TimeWaitStatement__Alternatives_0 )
             {
              before(grammarAccess.getTimeWaitStatementAccess().getAlternatives_0()); 
-            // InternalRailSL.g:2815:2: ( rule__TimeWaitStatement__Alternatives_0 )
-            // InternalRailSL.g:2815:3: rule__TimeWaitStatement__Alternatives_0
+            // InternalRailSL.g:2845:2: ( rule__TimeWaitStatement__Alternatives_0 )
+            // InternalRailSL.g:2845:3: rule__TimeWaitStatement__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__TimeWaitStatement__Alternatives_0();
@@ -9673,14 +9808,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__1"
-    // InternalRailSL.g:2823:1: rule__TimeWaitStatement__Group__1 : rule__TimeWaitStatement__Group__1__Impl rule__TimeWaitStatement__Group__2 ;
+    // InternalRailSL.g:2853:1: rule__TimeWaitStatement__Group__1 : rule__TimeWaitStatement__Group__1__Impl rule__TimeWaitStatement__Group__2 ;
     public final void rule__TimeWaitStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2827:1: ( rule__TimeWaitStatement__Group__1__Impl rule__TimeWaitStatement__Group__2 )
-            // InternalRailSL.g:2828:2: rule__TimeWaitStatement__Group__1__Impl rule__TimeWaitStatement__Group__2
+            // InternalRailSL.g:2857:1: ( rule__TimeWaitStatement__Group__1__Impl rule__TimeWaitStatement__Group__2 )
+            // InternalRailSL.g:2858:2: rule__TimeWaitStatement__Group__1__Impl rule__TimeWaitStatement__Group__2
             {
             pushFollow(FOLLOW_19);
             rule__TimeWaitStatement__Group__1__Impl();
@@ -9711,31 +9846,31 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__1__Impl"
-    // InternalRailSL.g:2835:1: rule__TimeWaitStatement__Group__1__Impl : ( ( 'for' )? ) ;
+    // InternalRailSL.g:2865:1: rule__TimeWaitStatement__Group__1__Impl : ( ( 'for' )? ) ;
     public final void rule__TimeWaitStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2839:1: ( ( ( 'for' )? ) )
-            // InternalRailSL.g:2840:1: ( ( 'for' )? )
+            // InternalRailSL.g:2869:1: ( ( ( 'for' )? ) )
+            // InternalRailSL.g:2870:1: ( ( 'for' )? )
             {
-            // InternalRailSL.g:2840:1: ( ( 'for' )? )
-            // InternalRailSL.g:2841:2: ( 'for' )?
+            // InternalRailSL.g:2870:1: ( ( 'for' )? )
+            // InternalRailSL.g:2871:2: ( 'for' )?
             {
              before(grammarAccess.getTimeWaitStatementAccess().getForKeyword_1()); 
-            // InternalRailSL.g:2842:2: ( 'for' )?
+            // InternalRailSL.g:2872:2: ( 'for' )?
             int alt42=2;
             int LA42_0 = input.LA(1);
 
-            if ( (LA42_0==110) ) {
+            if ( (LA42_0==115) ) {
                 alt42=1;
             }
             switch (alt42) {
                 case 1 :
-                    // InternalRailSL.g:2842:3: 'for'
+                    // InternalRailSL.g:2872:3: 'for'
                     {
-                    match(input,110,FOLLOW_2); 
+                    match(input,115,FOLLOW_2); 
 
                     }
                     break;
@@ -9765,14 +9900,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__2"
-    // InternalRailSL.g:2850:1: rule__TimeWaitStatement__Group__2 : rule__TimeWaitStatement__Group__2__Impl rule__TimeWaitStatement__Group__3 ;
+    // InternalRailSL.g:2880:1: rule__TimeWaitStatement__Group__2 : rule__TimeWaitStatement__Group__2__Impl rule__TimeWaitStatement__Group__3 ;
     public final void rule__TimeWaitStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2854:1: ( rule__TimeWaitStatement__Group__2__Impl rule__TimeWaitStatement__Group__3 )
-            // InternalRailSL.g:2855:2: rule__TimeWaitStatement__Group__2__Impl rule__TimeWaitStatement__Group__3
+            // InternalRailSL.g:2884:1: ( rule__TimeWaitStatement__Group__2__Impl rule__TimeWaitStatement__Group__3 )
+            // InternalRailSL.g:2885:2: rule__TimeWaitStatement__Group__2__Impl rule__TimeWaitStatement__Group__3
             {
             pushFollow(FOLLOW_20);
             rule__TimeWaitStatement__Group__2__Impl();
@@ -9803,21 +9938,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__2__Impl"
-    // InternalRailSL.g:2862:1: rule__TimeWaitStatement__Group__2__Impl : ( ( rule__TimeWaitStatement__TimeAssignment_2 ) ) ;
+    // InternalRailSL.g:2892:1: rule__TimeWaitStatement__Group__2__Impl : ( ( rule__TimeWaitStatement__TimeAssignment_2 ) ) ;
     public final void rule__TimeWaitStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2866:1: ( ( ( rule__TimeWaitStatement__TimeAssignment_2 ) ) )
-            // InternalRailSL.g:2867:1: ( ( rule__TimeWaitStatement__TimeAssignment_2 ) )
+            // InternalRailSL.g:2896:1: ( ( ( rule__TimeWaitStatement__TimeAssignment_2 ) ) )
+            // InternalRailSL.g:2897:1: ( ( rule__TimeWaitStatement__TimeAssignment_2 ) )
             {
-            // InternalRailSL.g:2867:1: ( ( rule__TimeWaitStatement__TimeAssignment_2 ) )
-            // InternalRailSL.g:2868:2: ( rule__TimeWaitStatement__TimeAssignment_2 )
+            // InternalRailSL.g:2897:1: ( ( rule__TimeWaitStatement__TimeAssignment_2 ) )
+            // InternalRailSL.g:2898:2: ( rule__TimeWaitStatement__TimeAssignment_2 )
             {
              before(grammarAccess.getTimeWaitStatementAccess().getTimeAssignment_2()); 
-            // InternalRailSL.g:2869:2: ( rule__TimeWaitStatement__TimeAssignment_2 )
-            // InternalRailSL.g:2869:3: rule__TimeWaitStatement__TimeAssignment_2
+            // InternalRailSL.g:2899:2: ( rule__TimeWaitStatement__TimeAssignment_2 )
+            // InternalRailSL.g:2899:3: rule__TimeWaitStatement__TimeAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__TimeWaitStatement__TimeAssignment_2();
@@ -9850,14 +9985,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__3"
-    // InternalRailSL.g:2877:1: rule__TimeWaitStatement__Group__3 : rule__TimeWaitStatement__Group__3__Impl rule__TimeWaitStatement__Group__4 ;
+    // InternalRailSL.g:2907:1: rule__TimeWaitStatement__Group__3 : rule__TimeWaitStatement__Group__3__Impl rule__TimeWaitStatement__Group__4 ;
     public final void rule__TimeWaitStatement__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2881:1: ( rule__TimeWaitStatement__Group__3__Impl rule__TimeWaitStatement__Group__4 )
-            // InternalRailSL.g:2882:2: rule__TimeWaitStatement__Group__3__Impl rule__TimeWaitStatement__Group__4
+            // InternalRailSL.g:2911:1: ( rule__TimeWaitStatement__Group__3__Impl rule__TimeWaitStatement__Group__4 )
+            // InternalRailSL.g:2912:2: rule__TimeWaitStatement__Group__3__Impl rule__TimeWaitStatement__Group__4
             {
             pushFollow(FOLLOW_7);
             rule__TimeWaitStatement__Group__3__Impl();
@@ -9888,21 +10023,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__3__Impl"
-    // InternalRailSL.g:2889:1: rule__TimeWaitStatement__Group__3__Impl : ( ( rule__TimeWaitStatement__Alternatives_3 ) ) ;
+    // InternalRailSL.g:2919:1: rule__TimeWaitStatement__Group__3__Impl : ( ( rule__TimeWaitStatement__Alternatives_3 ) ) ;
     public final void rule__TimeWaitStatement__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2893:1: ( ( ( rule__TimeWaitStatement__Alternatives_3 ) ) )
-            // InternalRailSL.g:2894:1: ( ( rule__TimeWaitStatement__Alternatives_3 ) )
+            // InternalRailSL.g:2923:1: ( ( ( rule__TimeWaitStatement__Alternatives_3 ) ) )
+            // InternalRailSL.g:2924:1: ( ( rule__TimeWaitStatement__Alternatives_3 ) )
             {
-            // InternalRailSL.g:2894:1: ( ( rule__TimeWaitStatement__Alternatives_3 ) )
-            // InternalRailSL.g:2895:2: ( rule__TimeWaitStatement__Alternatives_3 )
+            // InternalRailSL.g:2924:1: ( ( rule__TimeWaitStatement__Alternatives_3 ) )
+            // InternalRailSL.g:2925:2: ( rule__TimeWaitStatement__Alternatives_3 )
             {
              before(grammarAccess.getTimeWaitStatementAccess().getAlternatives_3()); 
-            // InternalRailSL.g:2896:2: ( rule__TimeWaitStatement__Alternatives_3 )
-            // InternalRailSL.g:2896:3: rule__TimeWaitStatement__Alternatives_3
+            // InternalRailSL.g:2926:2: ( rule__TimeWaitStatement__Alternatives_3 )
+            // InternalRailSL.g:2926:3: rule__TimeWaitStatement__Alternatives_3
             {
             pushFollow(FOLLOW_2);
             rule__TimeWaitStatement__Alternatives_3();
@@ -9935,14 +10070,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__4"
-    // InternalRailSL.g:2904:1: rule__TimeWaitStatement__Group__4 : rule__TimeWaitStatement__Group__4__Impl ;
+    // InternalRailSL.g:2934:1: rule__TimeWaitStatement__Group__4 : rule__TimeWaitStatement__Group__4__Impl ;
     public final void rule__TimeWaitStatement__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2908:1: ( rule__TimeWaitStatement__Group__4__Impl )
-            // InternalRailSL.g:2909:2: rule__TimeWaitStatement__Group__4__Impl
+            // InternalRailSL.g:2938:1: ( rule__TimeWaitStatement__Group__4__Impl )
+            // InternalRailSL.g:2939:2: rule__TimeWaitStatement__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__TimeWaitStatement__Group__4__Impl();
@@ -9968,20 +10103,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__Group__4__Impl"
-    // InternalRailSL.g:2915:1: rule__TimeWaitStatement__Group__4__Impl : ( '.' ) ;
+    // InternalRailSL.g:2945:1: rule__TimeWaitStatement__Group__4__Impl : ( '.' ) ;
     public final void rule__TimeWaitStatement__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2919:1: ( ( '.' ) )
-            // InternalRailSL.g:2920:1: ( '.' )
+            // InternalRailSL.g:2949:1: ( ( '.' ) )
+            // InternalRailSL.g:2950:1: ( '.' )
             {
-            // InternalRailSL.g:2920:1: ( '.' )
-            // InternalRailSL.g:2921:2: '.'
+            // InternalRailSL.g:2950:1: ( '.' )
+            // InternalRailSL.g:2951:2: '.'
             {
              before(grammarAccess.getTimeWaitStatementAccess().getFullStopKeyword_4()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getTimeWaitStatementAccess().getFullStopKeyword_4()); 
 
             }
@@ -10005,14 +10140,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__0"
-    // InternalRailSL.g:2931:1: rule__ContactWaitStatement__Group__0 : rule__ContactWaitStatement__Group__0__Impl rule__ContactWaitStatement__Group__1 ;
+    // InternalRailSL.g:2961:1: rule__ContactWaitStatement__Group__0 : rule__ContactWaitStatement__Group__0__Impl rule__ContactWaitStatement__Group__1 ;
     public final void rule__ContactWaitStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2935:1: ( rule__ContactWaitStatement__Group__0__Impl rule__ContactWaitStatement__Group__1 )
-            // InternalRailSL.g:2936:2: rule__ContactWaitStatement__Group__0__Impl rule__ContactWaitStatement__Group__1
+            // InternalRailSL.g:2965:1: ( rule__ContactWaitStatement__Group__0__Impl rule__ContactWaitStatement__Group__1 )
+            // InternalRailSL.g:2966:2: rule__ContactWaitStatement__Group__0__Impl rule__ContactWaitStatement__Group__1
             {
             pushFollow(FOLLOW_21);
             rule__ContactWaitStatement__Group__0__Impl();
@@ -10043,21 +10178,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__0__Impl"
-    // InternalRailSL.g:2943:1: rule__ContactWaitStatement__Group__0__Impl : ( ( rule__ContactWaitStatement__Alternatives_0 ) ) ;
+    // InternalRailSL.g:2973:1: rule__ContactWaitStatement__Group__0__Impl : ( ( rule__ContactWaitStatement__Alternatives_0 ) ) ;
     public final void rule__ContactWaitStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2947:1: ( ( ( rule__ContactWaitStatement__Alternatives_0 ) ) )
-            // InternalRailSL.g:2948:1: ( ( rule__ContactWaitStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2977:1: ( ( ( rule__ContactWaitStatement__Alternatives_0 ) ) )
+            // InternalRailSL.g:2978:1: ( ( rule__ContactWaitStatement__Alternatives_0 ) )
             {
-            // InternalRailSL.g:2948:1: ( ( rule__ContactWaitStatement__Alternatives_0 ) )
-            // InternalRailSL.g:2949:2: ( rule__ContactWaitStatement__Alternatives_0 )
+            // InternalRailSL.g:2978:1: ( ( rule__ContactWaitStatement__Alternatives_0 ) )
+            // InternalRailSL.g:2979:2: ( rule__ContactWaitStatement__Alternatives_0 )
             {
              before(grammarAccess.getContactWaitStatementAccess().getAlternatives_0()); 
-            // InternalRailSL.g:2950:2: ( rule__ContactWaitStatement__Alternatives_0 )
-            // InternalRailSL.g:2950:3: rule__ContactWaitStatement__Alternatives_0
+            // InternalRailSL.g:2980:2: ( rule__ContactWaitStatement__Alternatives_0 )
+            // InternalRailSL.g:2980:3: rule__ContactWaitStatement__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__ContactWaitStatement__Alternatives_0();
@@ -10090,14 +10225,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__1"
-    // InternalRailSL.g:2958:1: rule__ContactWaitStatement__Group__1 : rule__ContactWaitStatement__Group__1__Impl rule__ContactWaitStatement__Group__2 ;
+    // InternalRailSL.g:2988:1: rule__ContactWaitStatement__Group__1 : rule__ContactWaitStatement__Group__1__Impl rule__ContactWaitStatement__Group__2 ;
     public final void rule__ContactWaitStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2962:1: ( rule__ContactWaitStatement__Group__1__Impl rule__ContactWaitStatement__Group__2 )
-            // InternalRailSL.g:2963:2: rule__ContactWaitStatement__Group__1__Impl rule__ContactWaitStatement__Group__2
+            // InternalRailSL.g:2992:1: ( rule__ContactWaitStatement__Group__1__Impl rule__ContactWaitStatement__Group__2 )
+            // InternalRailSL.g:2993:2: rule__ContactWaitStatement__Group__1__Impl rule__ContactWaitStatement__Group__2
             {
             pushFollow(FOLLOW_22);
             rule__ContactWaitStatement__Group__1__Impl();
@@ -10128,17 +10263,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__1__Impl"
-    // InternalRailSL.g:2970:1: rule__ContactWaitStatement__Group__1__Impl : ( 'until' ) ;
+    // InternalRailSL.g:3000:1: rule__ContactWaitStatement__Group__1__Impl : ( 'until' ) ;
     public final void rule__ContactWaitStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2974:1: ( ( 'until' ) )
-            // InternalRailSL.g:2975:1: ( 'until' )
+            // InternalRailSL.g:3004:1: ( ( 'until' ) )
+            // InternalRailSL.g:3005:1: ( 'until' )
             {
-            // InternalRailSL.g:2975:1: ( 'until' )
-            // InternalRailSL.g:2976:2: 'until'
+            // InternalRailSL.g:3005:1: ( 'until' )
+            // InternalRailSL.g:3006:2: 'until'
             {
              before(grammarAccess.getContactWaitStatementAccess().getUntilKeyword_1()); 
             match(input,27,FOLLOW_2); 
@@ -10165,14 +10300,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__2"
-    // InternalRailSL.g:2985:1: rule__ContactWaitStatement__Group__2 : rule__ContactWaitStatement__Group__2__Impl rule__ContactWaitStatement__Group__3 ;
+    // InternalRailSL.g:3015:1: rule__ContactWaitStatement__Group__2 : rule__ContactWaitStatement__Group__2__Impl rule__ContactWaitStatement__Group__3 ;
     public final void rule__ContactWaitStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:2989:1: ( rule__ContactWaitStatement__Group__2__Impl rule__ContactWaitStatement__Group__3 )
-            // InternalRailSL.g:2990:2: rule__ContactWaitStatement__Group__2__Impl rule__ContactWaitStatement__Group__3
+            // InternalRailSL.g:3019:1: ( rule__ContactWaitStatement__Group__2__Impl rule__ContactWaitStatement__Group__3 )
+            // InternalRailSL.g:3020:2: rule__ContactWaitStatement__Group__2__Impl rule__ContactWaitStatement__Group__3
             {
             pushFollow(FOLLOW_23);
             rule__ContactWaitStatement__Group__2__Impl();
@@ -10203,21 +10338,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__2__Impl"
-    // InternalRailSL.g:2997:1: rule__ContactWaitStatement__Group__2__Impl : ( ( rule__ContactWaitStatement__ContactAssignment_2 ) ) ;
+    // InternalRailSL.g:3027:1: rule__ContactWaitStatement__Group__2__Impl : ( ( rule__ContactWaitStatement__ContactAssignment_2 ) ) ;
     public final void rule__ContactWaitStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3001:1: ( ( ( rule__ContactWaitStatement__ContactAssignment_2 ) ) )
-            // InternalRailSL.g:3002:1: ( ( rule__ContactWaitStatement__ContactAssignment_2 ) )
+            // InternalRailSL.g:3031:1: ( ( ( rule__ContactWaitStatement__ContactAssignment_2 ) ) )
+            // InternalRailSL.g:3032:1: ( ( rule__ContactWaitStatement__ContactAssignment_2 ) )
             {
-            // InternalRailSL.g:3002:1: ( ( rule__ContactWaitStatement__ContactAssignment_2 ) )
-            // InternalRailSL.g:3003:2: ( rule__ContactWaitStatement__ContactAssignment_2 )
+            // InternalRailSL.g:3032:1: ( ( rule__ContactWaitStatement__ContactAssignment_2 ) )
+            // InternalRailSL.g:3033:2: ( rule__ContactWaitStatement__ContactAssignment_2 )
             {
              before(grammarAccess.getContactWaitStatementAccess().getContactAssignment_2()); 
-            // InternalRailSL.g:3004:2: ( rule__ContactWaitStatement__ContactAssignment_2 )
-            // InternalRailSL.g:3004:3: rule__ContactWaitStatement__ContactAssignment_2
+            // InternalRailSL.g:3034:2: ( rule__ContactWaitStatement__ContactAssignment_2 )
+            // InternalRailSL.g:3034:3: rule__ContactWaitStatement__ContactAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__ContactWaitStatement__ContactAssignment_2();
@@ -10250,14 +10385,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__3"
-    // InternalRailSL.g:3012:1: rule__ContactWaitStatement__Group__3 : rule__ContactWaitStatement__Group__3__Impl rule__ContactWaitStatement__Group__4 ;
+    // InternalRailSL.g:3042:1: rule__ContactWaitStatement__Group__3 : rule__ContactWaitStatement__Group__3__Impl rule__ContactWaitStatement__Group__4 ;
     public final void rule__ContactWaitStatement__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3016:1: ( rule__ContactWaitStatement__Group__3__Impl rule__ContactWaitStatement__Group__4 )
-            // InternalRailSL.g:3017:2: rule__ContactWaitStatement__Group__3__Impl rule__ContactWaitStatement__Group__4
+            // InternalRailSL.g:3046:1: ( rule__ContactWaitStatement__Group__3__Impl rule__ContactWaitStatement__Group__4 )
+            // InternalRailSL.g:3047:2: rule__ContactWaitStatement__Group__3__Impl rule__ContactWaitStatement__Group__4
             {
             pushFollow(FOLLOW_24);
             rule__ContactWaitStatement__Group__3__Impl();
@@ -10288,20 +10423,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__3__Impl"
-    // InternalRailSL.g:3024:1: rule__ContactWaitStatement__Group__3__Impl : ( 'contact' ) ;
+    // InternalRailSL.g:3054:1: rule__ContactWaitStatement__Group__3__Impl : ( 'contact' ) ;
     public final void rule__ContactWaitStatement__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3028:1: ( ( 'contact' ) )
-            // InternalRailSL.g:3029:1: ( 'contact' )
+            // InternalRailSL.g:3058:1: ( ( 'contact' ) )
+            // InternalRailSL.g:3059:1: ( 'contact' )
             {
-            // InternalRailSL.g:3029:1: ( 'contact' )
-            // InternalRailSL.g:3030:2: 'contact'
+            // InternalRailSL.g:3059:1: ( 'contact' )
+            // InternalRailSL.g:3060:2: 'contact'
             {
              before(grammarAccess.getContactWaitStatementAccess().getContactKeyword_3()); 
-            match(input,111,FOLLOW_2); 
+            match(input,116,FOLLOW_2); 
              after(grammarAccess.getContactWaitStatementAccess().getContactKeyword_3()); 
 
             }
@@ -10325,14 +10460,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__4"
-    // InternalRailSL.g:3039:1: rule__ContactWaitStatement__Group__4 : rule__ContactWaitStatement__Group__4__Impl rule__ContactWaitStatement__Group__5 ;
+    // InternalRailSL.g:3069:1: rule__ContactWaitStatement__Group__4 : rule__ContactWaitStatement__Group__4__Impl rule__ContactWaitStatement__Group__5 ;
     public final void rule__ContactWaitStatement__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3043:1: ( rule__ContactWaitStatement__Group__4__Impl rule__ContactWaitStatement__Group__5 )
-            // InternalRailSL.g:3044:2: rule__ContactWaitStatement__Group__4__Impl rule__ContactWaitStatement__Group__5
+            // InternalRailSL.g:3073:1: ( rule__ContactWaitStatement__Group__4__Impl rule__ContactWaitStatement__Group__5 )
+            // InternalRailSL.g:3074:2: rule__ContactWaitStatement__Group__4__Impl rule__ContactWaitStatement__Group__5
             {
             pushFollow(FOLLOW_24);
             rule__ContactWaitStatement__Group__4__Impl();
@@ -10363,31 +10498,31 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__4__Impl"
-    // InternalRailSL.g:3051:1: rule__ContactWaitStatement__Group__4__Impl : ( ( 'of' )? ) ;
+    // InternalRailSL.g:3081:1: rule__ContactWaitStatement__Group__4__Impl : ( ( 'of' )? ) ;
     public final void rule__ContactWaitStatement__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3055:1: ( ( ( 'of' )? ) )
-            // InternalRailSL.g:3056:1: ( ( 'of' )? )
+            // InternalRailSL.g:3085:1: ( ( ( 'of' )? ) )
+            // InternalRailSL.g:3086:1: ( ( 'of' )? )
             {
-            // InternalRailSL.g:3056:1: ( ( 'of' )? )
-            // InternalRailSL.g:3057:2: ( 'of' )?
+            // InternalRailSL.g:3086:1: ( ( 'of' )? )
+            // InternalRailSL.g:3087:2: ( 'of' )?
             {
              before(grammarAccess.getContactWaitStatementAccess().getOfKeyword_4()); 
-            // InternalRailSL.g:3058:2: ( 'of' )?
+            // InternalRailSL.g:3088:2: ( 'of' )?
             int alt43=2;
             int LA43_0 = input.LA(1);
 
-            if ( (LA43_0==112) ) {
+            if ( (LA43_0==117) ) {
                 alt43=1;
             }
             switch (alt43) {
                 case 1 :
-                    // InternalRailSL.g:3058:3: 'of'
+                    // InternalRailSL.g:3088:3: 'of'
                     {
-                    match(input,112,FOLLOW_2); 
+                    match(input,117,FOLLOW_2); 
 
                     }
                     break;
@@ -10417,14 +10552,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__5"
-    // InternalRailSL.g:3066:1: rule__ContactWaitStatement__Group__5 : rule__ContactWaitStatement__Group__5__Impl rule__ContactWaitStatement__Group__6 ;
+    // InternalRailSL.g:3096:1: rule__ContactWaitStatement__Group__5 : rule__ContactWaitStatement__Group__5__Impl rule__ContactWaitStatement__Group__6 ;
     public final void rule__ContactWaitStatement__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3070:1: ( rule__ContactWaitStatement__Group__5__Impl rule__ContactWaitStatement__Group__6 )
-            // InternalRailSL.g:3071:2: rule__ContactWaitStatement__Group__5__Impl rule__ContactWaitStatement__Group__6
+            // InternalRailSL.g:3100:1: ( rule__ContactWaitStatement__Group__5__Impl rule__ContactWaitStatement__Group__6 )
+            // InternalRailSL.g:3101:2: rule__ContactWaitStatement__Group__5__Impl rule__ContactWaitStatement__Group__6
             {
             pushFollow(FOLLOW_25);
             rule__ContactWaitStatement__Group__5__Impl();
@@ -10455,21 +10590,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__5__Impl"
-    // InternalRailSL.g:3078:1: rule__ContactWaitStatement__Group__5__Impl : ( ( rule__ContactWaitStatement__SegmentAssignment_5 ) ) ;
+    // InternalRailSL.g:3108:1: rule__ContactWaitStatement__Group__5__Impl : ( ( rule__ContactWaitStatement__SegmentAssignment_5 ) ) ;
     public final void rule__ContactWaitStatement__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3082:1: ( ( ( rule__ContactWaitStatement__SegmentAssignment_5 ) ) )
-            // InternalRailSL.g:3083:1: ( ( rule__ContactWaitStatement__SegmentAssignment_5 ) )
+            // InternalRailSL.g:3112:1: ( ( ( rule__ContactWaitStatement__SegmentAssignment_5 ) ) )
+            // InternalRailSL.g:3113:1: ( ( rule__ContactWaitStatement__SegmentAssignment_5 ) )
             {
-            // InternalRailSL.g:3083:1: ( ( rule__ContactWaitStatement__SegmentAssignment_5 ) )
-            // InternalRailSL.g:3084:2: ( rule__ContactWaitStatement__SegmentAssignment_5 )
+            // InternalRailSL.g:3113:1: ( ( rule__ContactWaitStatement__SegmentAssignment_5 ) )
+            // InternalRailSL.g:3114:2: ( rule__ContactWaitStatement__SegmentAssignment_5 )
             {
              before(grammarAccess.getContactWaitStatementAccess().getSegmentAssignment_5()); 
-            // InternalRailSL.g:3085:2: ( rule__ContactWaitStatement__SegmentAssignment_5 )
-            // InternalRailSL.g:3085:3: rule__ContactWaitStatement__SegmentAssignment_5
+            // InternalRailSL.g:3115:2: ( rule__ContactWaitStatement__SegmentAssignment_5 )
+            // InternalRailSL.g:3115:3: rule__ContactWaitStatement__SegmentAssignment_5
             {
             pushFollow(FOLLOW_2);
             rule__ContactWaitStatement__SegmentAssignment_5();
@@ -10502,14 +10637,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__6"
-    // InternalRailSL.g:3093:1: rule__ContactWaitStatement__Group__6 : rule__ContactWaitStatement__Group__6__Impl rule__ContactWaitStatement__Group__7 ;
+    // InternalRailSL.g:3123:1: rule__ContactWaitStatement__Group__6 : rule__ContactWaitStatement__Group__6__Impl rule__ContactWaitStatement__Group__7 ;
     public final void rule__ContactWaitStatement__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3097:1: ( rule__ContactWaitStatement__Group__6__Impl rule__ContactWaitStatement__Group__7 )
-            // InternalRailSL.g:3098:2: rule__ContactWaitStatement__Group__6__Impl rule__ContactWaitStatement__Group__7
+            // InternalRailSL.g:3127:1: ( rule__ContactWaitStatement__Group__6__Impl rule__ContactWaitStatement__Group__7 )
+            // InternalRailSL.g:3128:2: rule__ContactWaitStatement__Group__6__Impl rule__ContactWaitStatement__Group__7
             {
             pushFollow(FOLLOW_26);
             rule__ContactWaitStatement__Group__6__Impl();
@@ -10540,20 +10675,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__6__Impl"
-    // InternalRailSL.g:3105:1: rule__ContactWaitStatement__Group__6__Impl : ( 'is' ) ;
+    // InternalRailSL.g:3135:1: rule__ContactWaitStatement__Group__6__Impl : ( 'is' ) ;
     public final void rule__ContactWaitStatement__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3109:1: ( ( 'is' ) )
-            // InternalRailSL.g:3110:1: ( 'is' )
+            // InternalRailSL.g:3139:1: ( ( 'is' ) )
+            // InternalRailSL.g:3140:1: ( 'is' )
             {
-            // InternalRailSL.g:3110:1: ( 'is' )
-            // InternalRailSL.g:3111:2: 'is'
+            // InternalRailSL.g:3140:1: ( 'is' )
+            // InternalRailSL.g:3141:2: 'is'
             {
              before(grammarAccess.getContactWaitStatementAccess().getIsKeyword_6()); 
-            match(input,113,FOLLOW_2); 
+            match(input,118,FOLLOW_2); 
              after(grammarAccess.getContactWaitStatementAccess().getIsKeyword_6()); 
 
             }
@@ -10577,14 +10712,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__7"
-    // InternalRailSL.g:3120:1: rule__ContactWaitStatement__Group__7 : rule__ContactWaitStatement__Group__7__Impl rule__ContactWaitStatement__Group__8 ;
+    // InternalRailSL.g:3150:1: rule__ContactWaitStatement__Group__7 : rule__ContactWaitStatement__Group__7__Impl rule__ContactWaitStatement__Group__8 ;
     public final void rule__ContactWaitStatement__Group__7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3124:1: ( rule__ContactWaitStatement__Group__7__Impl rule__ContactWaitStatement__Group__8 )
-            // InternalRailSL.g:3125:2: rule__ContactWaitStatement__Group__7__Impl rule__ContactWaitStatement__Group__8
+            // InternalRailSL.g:3154:1: ( rule__ContactWaitStatement__Group__7__Impl rule__ContactWaitStatement__Group__8 )
+            // InternalRailSL.g:3155:2: rule__ContactWaitStatement__Group__7__Impl rule__ContactWaitStatement__Group__8
             {
             pushFollow(FOLLOW_7);
             rule__ContactWaitStatement__Group__7__Impl();
@@ -10615,21 +10750,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__7__Impl"
-    // InternalRailSL.g:3132:1: rule__ContactWaitStatement__Group__7__Impl : ( ( rule__ContactWaitStatement__EventAssignment_7 ) ) ;
+    // InternalRailSL.g:3162:1: rule__ContactWaitStatement__Group__7__Impl : ( ( rule__ContactWaitStatement__EventAssignment_7 ) ) ;
     public final void rule__ContactWaitStatement__Group__7__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3136:1: ( ( ( rule__ContactWaitStatement__EventAssignment_7 ) ) )
-            // InternalRailSL.g:3137:1: ( ( rule__ContactWaitStatement__EventAssignment_7 ) )
+            // InternalRailSL.g:3166:1: ( ( ( rule__ContactWaitStatement__EventAssignment_7 ) ) )
+            // InternalRailSL.g:3167:1: ( ( rule__ContactWaitStatement__EventAssignment_7 ) )
             {
-            // InternalRailSL.g:3137:1: ( ( rule__ContactWaitStatement__EventAssignment_7 ) )
-            // InternalRailSL.g:3138:2: ( rule__ContactWaitStatement__EventAssignment_7 )
+            // InternalRailSL.g:3167:1: ( ( rule__ContactWaitStatement__EventAssignment_7 ) )
+            // InternalRailSL.g:3168:2: ( rule__ContactWaitStatement__EventAssignment_7 )
             {
              before(grammarAccess.getContactWaitStatementAccess().getEventAssignment_7()); 
-            // InternalRailSL.g:3139:2: ( rule__ContactWaitStatement__EventAssignment_7 )
-            // InternalRailSL.g:3139:3: rule__ContactWaitStatement__EventAssignment_7
+            // InternalRailSL.g:3169:2: ( rule__ContactWaitStatement__EventAssignment_7 )
+            // InternalRailSL.g:3169:3: rule__ContactWaitStatement__EventAssignment_7
             {
             pushFollow(FOLLOW_2);
             rule__ContactWaitStatement__EventAssignment_7();
@@ -10662,14 +10797,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__8"
-    // InternalRailSL.g:3147:1: rule__ContactWaitStatement__Group__8 : rule__ContactWaitStatement__Group__8__Impl ;
+    // InternalRailSL.g:3177:1: rule__ContactWaitStatement__Group__8 : rule__ContactWaitStatement__Group__8__Impl ;
     public final void rule__ContactWaitStatement__Group__8() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3151:1: ( rule__ContactWaitStatement__Group__8__Impl )
-            // InternalRailSL.g:3152:2: rule__ContactWaitStatement__Group__8__Impl
+            // InternalRailSL.g:3181:1: ( rule__ContactWaitStatement__Group__8__Impl )
+            // InternalRailSL.g:3182:2: rule__ContactWaitStatement__Group__8__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ContactWaitStatement__Group__8__Impl();
@@ -10695,20 +10830,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__Group__8__Impl"
-    // InternalRailSL.g:3158:1: rule__ContactWaitStatement__Group__8__Impl : ( '.' ) ;
+    // InternalRailSL.g:3188:1: rule__ContactWaitStatement__Group__8__Impl : ( '.' ) ;
     public final void rule__ContactWaitStatement__Group__8__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3162:1: ( ( '.' ) )
-            // InternalRailSL.g:3163:1: ( '.' )
+            // InternalRailSL.g:3192:1: ( ( '.' ) )
+            // InternalRailSL.g:3193:1: ( '.' )
             {
-            // InternalRailSL.g:3163:1: ( '.' )
-            // InternalRailSL.g:3164:2: '.'
+            // InternalRailSL.g:3193:1: ( '.' )
+            // InternalRailSL.g:3194:2: '.'
             {
              before(grammarAccess.getContactWaitStatementAccess().getFullStopKeyword_8()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getContactWaitStatementAccess().getFullStopKeyword_8()); 
 
             }
@@ -10732,14 +10867,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__CrossingStatement__Group__0"
-    // InternalRailSL.g:3174:1: rule__CrossingStatement__Group__0 : rule__CrossingStatement__Group__0__Impl rule__CrossingStatement__Group__1 ;
+    // InternalRailSL.g:3204:1: rule__CrossingStatement__Group__0 : rule__CrossingStatement__Group__0__Impl rule__CrossingStatement__Group__1 ;
     public final void rule__CrossingStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3178:1: ( rule__CrossingStatement__Group__0__Impl rule__CrossingStatement__Group__1 )
-            // InternalRailSL.g:3179:2: rule__CrossingStatement__Group__0__Impl rule__CrossingStatement__Group__1
+            // InternalRailSL.g:3208:1: ( rule__CrossingStatement__Group__0__Impl rule__CrossingStatement__Group__1 )
+            // InternalRailSL.g:3209:2: rule__CrossingStatement__Group__0__Impl rule__CrossingStatement__Group__1
             {
             pushFollow(FOLLOW_27);
             rule__CrossingStatement__Group__0__Impl();
@@ -10770,21 +10905,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__CrossingStatement__Group__0__Impl"
-    // InternalRailSL.g:3186:1: rule__CrossingStatement__Group__0__Impl : ( ( rule__CrossingStatement__ModeAssignment_0 ) ) ;
+    // InternalRailSL.g:3216:1: rule__CrossingStatement__Group__0__Impl : ( ( rule__CrossingStatement__ModeAssignment_0 ) ) ;
     public final void rule__CrossingStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3190:1: ( ( ( rule__CrossingStatement__ModeAssignment_0 ) ) )
-            // InternalRailSL.g:3191:1: ( ( rule__CrossingStatement__ModeAssignment_0 ) )
+            // InternalRailSL.g:3220:1: ( ( ( rule__CrossingStatement__ModeAssignment_0 ) ) )
+            // InternalRailSL.g:3221:1: ( ( rule__CrossingStatement__ModeAssignment_0 ) )
             {
-            // InternalRailSL.g:3191:1: ( ( rule__CrossingStatement__ModeAssignment_0 ) )
-            // InternalRailSL.g:3192:2: ( rule__CrossingStatement__ModeAssignment_0 )
+            // InternalRailSL.g:3221:1: ( ( rule__CrossingStatement__ModeAssignment_0 ) )
+            // InternalRailSL.g:3222:2: ( rule__CrossingStatement__ModeAssignment_0 )
             {
              before(grammarAccess.getCrossingStatementAccess().getModeAssignment_0()); 
-            // InternalRailSL.g:3193:2: ( rule__CrossingStatement__ModeAssignment_0 )
-            // InternalRailSL.g:3193:3: rule__CrossingStatement__ModeAssignment_0
+            // InternalRailSL.g:3223:2: ( rule__CrossingStatement__ModeAssignment_0 )
+            // InternalRailSL.g:3223:3: rule__CrossingStatement__ModeAssignment_0
             {
             pushFollow(FOLLOW_2);
             rule__CrossingStatement__ModeAssignment_0();
@@ -10817,14 +10952,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__CrossingStatement__Group__1"
-    // InternalRailSL.g:3201:1: rule__CrossingStatement__Group__1 : rule__CrossingStatement__Group__1__Impl rule__CrossingStatement__Group__2 ;
+    // InternalRailSL.g:3231:1: rule__CrossingStatement__Group__1 : rule__CrossingStatement__Group__1__Impl rule__CrossingStatement__Group__2 ;
     public final void rule__CrossingStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3205:1: ( rule__CrossingStatement__Group__1__Impl rule__CrossingStatement__Group__2 )
-            // InternalRailSL.g:3206:2: rule__CrossingStatement__Group__1__Impl rule__CrossingStatement__Group__2
+            // InternalRailSL.g:3235:1: ( rule__CrossingStatement__Group__1__Impl rule__CrossingStatement__Group__2 )
+            // InternalRailSL.g:3236:2: rule__CrossingStatement__Group__1__Impl rule__CrossingStatement__Group__2
             {
             pushFollow(FOLLOW_7);
             rule__CrossingStatement__Group__1__Impl();
@@ -10855,20 +10990,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__CrossingStatement__Group__1__Impl"
-    // InternalRailSL.g:3213:1: rule__CrossingStatement__Group__1__Impl : ( 'crossing' ) ;
+    // InternalRailSL.g:3243:1: rule__CrossingStatement__Group__1__Impl : ( 'crossing' ) ;
     public final void rule__CrossingStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3217:1: ( ( 'crossing' ) )
-            // InternalRailSL.g:3218:1: ( 'crossing' )
+            // InternalRailSL.g:3247:1: ( ( 'crossing' ) )
+            // InternalRailSL.g:3248:1: ( 'crossing' )
             {
-            // InternalRailSL.g:3218:1: ( 'crossing' )
-            // InternalRailSL.g:3219:2: 'crossing'
+            // InternalRailSL.g:3248:1: ( 'crossing' )
+            // InternalRailSL.g:3249:2: 'crossing'
             {
              before(grammarAccess.getCrossingStatementAccess().getCrossingKeyword_1()); 
-            match(input,114,FOLLOW_2); 
+            match(input,119,FOLLOW_2); 
              after(grammarAccess.getCrossingStatementAccess().getCrossingKeyword_1()); 
 
             }
@@ -10892,14 +11027,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__CrossingStatement__Group__2"
-    // InternalRailSL.g:3228:1: rule__CrossingStatement__Group__2 : rule__CrossingStatement__Group__2__Impl ;
+    // InternalRailSL.g:3258:1: rule__CrossingStatement__Group__2 : rule__CrossingStatement__Group__2__Impl ;
     public final void rule__CrossingStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3232:1: ( rule__CrossingStatement__Group__2__Impl )
-            // InternalRailSL.g:3233:2: rule__CrossingStatement__Group__2__Impl
+            // InternalRailSL.g:3262:1: ( rule__CrossingStatement__Group__2__Impl )
+            // InternalRailSL.g:3263:2: rule__CrossingStatement__Group__2__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CrossingStatement__Group__2__Impl();
@@ -10925,20 +11060,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__CrossingStatement__Group__2__Impl"
-    // InternalRailSL.g:3239:1: rule__CrossingStatement__Group__2__Impl : ( '.' ) ;
+    // InternalRailSL.g:3269:1: rule__CrossingStatement__Group__2__Impl : ( '.' ) ;
     public final void rule__CrossingStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3243:1: ( ( '.' ) )
-            // InternalRailSL.g:3244:1: ( '.' )
+            // InternalRailSL.g:3273:1: ( ( '.' ) )
+            // InternalRailSL.g:3274:1: ( '.' )
             {
-            // InternalRailSL.g:3244:1: ( '.' )
-            // InternalRailSL.g:3245:2: '.'
+            // InternalRailSL.g:3274:1: ( '.' )
+            // InternalRailSL.g:3275:2: '.'
             {
              before(grammarAccess.getCrossingStatementAccess().getFullStopKeyword_2()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getCrossingStatementAccess().getFullStopKeyword_2()); 
 
             }
@@ -10962,14 +11097,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__0"
-    // InternalRailSL.g:3255:1: rule__LightStatement__Group__0 : rule__LightStatement__Group__0__Impl rule__LightStatement__Group__1 ;
+    // InternalRailSL.g:3285:1: rule__LightStatement__Group__0 : rule__LightStatement__Group__0__Impl rule__LightStatement__Group__1 ;
     public final void rule__LightStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3259:1: ( rule__LightStatement__Group__0__Impl rule__LightStatement__Group__1 )
-            // InternalRailSL.g:3260:2: rule__LightStatement__Group__0__Impl rule__LightStatement__Group__1
+            // InternalRailSL.g:3289:1: ( rule__LightStatement__Group__0__Impl rule__LightStatement__Group__1 )
+            // InternalRailSL.g:3290:2: rule__LightStatement__Group__0__Impl rule__LightStatement__Group__1
             {
             pushFollow(FOLLOW_28);
             rule__LightStatement__Group__0__Impl();
@@ -11000,21 +11135,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__0__Impl"
-    // InternalRailSL.g:3267:1: rule__LightStatement__Group__0__Impl : ( ( rule__LightStatement__Alternatives_0 ) ) ;
+    // InternalRailSL.g:3297:1: rule__LightStatement__Group__0__Impl : ( ( rule__LightStatement__Alternatives_0 ) ) ;
     public final void rule__LightStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3271:1: ( ( ( rule__LightStatement__Alternatives_0 ) ) )
-            // InternalRailSL.g:3272:1: ( ( rule__LightStatement__Alternatives_0 ) )
+            // InternalRailSL.g:3301:1: ( ( ( rule__LightStatement__Alternatives_0 ) ) )
+            // InternalRailSL.g:3302:1: ( ( rule__LightStatement__Alternatives_0 ) )
             {
-            // InternalRailSL.g:3272:1: ( ( rule__LightStatement__Alternatives_0 ) )
-            // InternalRailSL.g:3273:2: ( rule__LightStatement__Alternatives_0 )
+            // InternalRailSL.g:3302:1: ( ( rule__LightStatement__Alternatives_0 ) )
+            // InternalRailSL.g:3303:2: ( rule__LightStatement__Alternatives_0 )
             {
              before(grammarAccess.getLightStatementAccess().getAlternatives_0()); 
-            // InternalRailSL.g:3274:2: ( rule__LightStatement__Alternatives_0 )
-            // InternalRailSL.g:3274:3: rule__LightStatement__Alternatives_0
+            // InternalRailSL.g:3304:2: ( rule__LightStatement__Alternatives_0 )
+            // InternalRailSL.g:3304:3: rule__LightStatement__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__LightStatement__Alternatives_0();
@@ -11047,14 +11182,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__1"
-    // InternalRailSL.g:3282:1: rule__LightStatement__Group__1 : rule__LightStatement__Group__1__Impl rule__LightStatement__Group__2 ;
+    // InternalRailSL.g:3312:1: rule__LightStatement__Group__1 : rule__LightStatement__Group__1__Impl rule__LightStatement__Group__2 ;
     public final void rule__LightStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3286:1: ( rule__LightStatement__Group__1__Impl rule__LightStatement__Group__2 )
-            // InternalRailSL.g:3287:2: rule__LightStatement__Group__1__Impl rule__LightStatement__Group__2
+            // InternalRailSL.g:3316:1: ( rule__LightStatement__Group__1__Impl rule__LightStatement__Group__2 )
+            // InternalRailSL.g:3317:2: rule__LightStatement__Group__1__Impl rule__LightStatement__Group__2
             {
             pushFollow(FOLLOW_17);
             rule__LightStatement__Group__1__Impl();
@@ -11085,20 +11220,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__1__Impl"
-    // InternalRailSL.g:3294:1: rule__LightStatement__Group__1__Impl : ( 'light' ) ;
+    // InternalRailSL.g:3324:1: rule__LightStatement__Group__1__Impl : ( 'light' ) ;
     public final void rule__LightStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3298:1: ( ( 'light' ) )
-            // InternalRailSL.g:3299:1: ( 'light' )
+            // InternalRailSL.g:3328:1: ( ( 'light' ) )
+            // InternalRailSL.g:3329:1: ( 'light' )
             {
-            // InternalRailSL.g:3299:1: ( 'light' )
-            // InternalRailSL.g:3300:2: 'light'
+            // InternalRailSL.g:3329:1: ( 'light' )
+            // InternalRailSL.g:3330:2: 'light'
             {
              before(grammarAccess.getLightStatementAccess().getLightKeyword_1()); 
-            match(input,115,FOLLOW_2); 
+            match(input,120,FOLLOW_2); 
              after(grammarAccess.getLightStatementAccess().getLightKeyword_1()); 
 
             }
@@ -11122,14 +11257,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__2"
-    // InternalRailSL.g:3309:1: rule__LightStatement__Group__2 : rule__LightStatement__Group__2__Impl rule__LightStatement__Group__3 ;
+    // InternalRailSL.g:3339:1: rule__LightStatement__Group__2 : rule__LightStatement__Group__2__Impl rule__LightStatement__Group__3 ;
     public final void rule__LightStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3313:1: ( rule__LightStatement__Group__2__Impl rule__LightStatement__Group__3 )
-            // InternalRailSL.g:3314:2: rule__LightStatement__Group__2__Impl rule__LightStatement__Group__3
+            // InternalRailSL.g:3343:1: ( rule__LightStatement__Group__2__Impl rule__LightStatement__Group__3 )
+            // InternalRailSL.g:3344:2: rule__LightStatement__Group__2__Impl rule__LightStatement__Group__3
             {
             pushFollow(FOLLOW_29);
             rule__LightStatement__Group__2__Impl();
@@ -11160,21 +11295,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__2__Impl"
-    // InternalRailSL.g:3321:1: rule__LightStatement__Group__2__Impl : ( ( rule__LightStatement__LightsAssignment_2 ) ) ;
+    // InternalRailSL.g:3351:1: rule__LightStatement__Group__2__Impl : ( ( rule__LightStatement__LightsAssignment_2 ) ) ;
     public final void rule__LightStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3325:1: ( ( ( rule__LightStatement__LightsAssignment_2 ) ) )
-            // InternalRailSL.g:3326:1: ( ( rule__LightStatement__LightsAssignment_2 ) )
+            // InternalRailSL.g:3355:1: ( ( ( rule__LightStatement__LightsAssignment_2 ) ) )
+            // InternalRailSL.g:3356:1: ( ( rule__LightStatement__LightsAssignment_2 ) )
             {
-            // InternalRailSL.g:3326:1: ( ( rule__LightStatement__LightsAssignment_2 ) )
-            // InternalRailSL.g:3327:2: ( rule__LightStatement__LightsAssignment_2 )
+            // InternalRailSL.g:3356:1: ( ( rule__LightStatement__LightsAssignment_2 ) )
+            // InternalRailSL.g:3357:2: ( rule__LightStatement__LightsAssignment_2 )
             {
              before(grammarAccess.getLightStatementAccess().getLightsAssignment_2()); 
-            // InternalRailSL.g:3328:2: ( rule__LightStatement__LightsAssignment_2 )
-            // InternalRailSL.g:3328:3: rule__LightStatement__LightsAssignment_2
+            // InternalRailSL.g:3358:2: ( rule__LightStatement__LightsAssignment_2 )
+            // InternalRailSL.g:3358:3: rule__LightStatement__LightsAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__LightStatement__LightsAssignment_2();
@@ -11207,14 +11342,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__3"
-    // InternalRailSL.g:3336:1: rule__LightStatement__Group__3 : rule__LightStatement__Group__3__Impl rule__LightStatement__Group__4 ;
+    // InternalRailSL.g:3366:1: rule__LightStatement__Group__3 : rule__LightStatement__Group__3__Impl rule__LightStatement__Group__4 ;
     public final void rule__LightStatement__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3340:1: ( rule__LightStatement__Group__3__Impl rule__LightStatement__Group__4 )
-            // InternalRailSL.g:3341:2: rule__LightStatement__Group__3__Impl rule__LightStatement__Group__4
+            // InternalRailSL.g:3370:1: ( rule__LightStatement__Group__3__Impl rule__LightStatement__Group__4 )
+            // InternalRailSL.g:3371:2: rule__LightStatement__Group__3__Impl rule__LightStatement__Group__4
             {
             pushFollow(FOLLOW_29);
             rule__LightStatement__Group__3__Impl();
@@ -11245,20 +11380,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__3__Impl"
-    // InternalRailSL.g:3348:1: rule__LightStatement__Group__3__Impl : ( ( rule__LightStatement__Group_3__0 )* ) ;
+    // InternalRailSL.g:3378:1: rule__LightStatement__Group__3__Impl : ( ( rule__LightStatement__Group_3__0 )* ) ;
     public final void rule__LightStatement__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3352:1: ( ( ( rule__LightStatement__Group_3__0 )* ) )
-            // InternalRailSL.g:3353:1: ( ( rule__LightStatement__Group_3__0 )* )
+            // InternalRailSL.g:3382:1: ( ( ( rule__LightStatement__Group_3__0 )* ) )
+            // InternalRailSL.g:3383:1: ( ( rule__LightStatement__Group_3__0 )* )
             {
-            // InternalRailSL.g:3353:1: ( ( rule__LightStatement__Group_3__0 )* )
-            // InternalRailSL.g:3354:2: ( rule__LightStatement__Group_3__0 )*
+            // InternalRailSL.g:3383:1: ( ( rule__LightStatement__Group_3__0 )* )
+            // InternalRailSL.g:3384:2: ( rule__LightStatement__Group_3__0 )*
             {
              before(grammarAccess.getLightStatementAccess().getGroup_3()); 
-            // InternalRailSL.g:3355:2: ( rule__LightStatement__Group_3__0 )*
+            // InternalRailSL.g:3385:2: ( rule__LightStatement__Group_3__0 )*
             loop44:
             do {
                 int alt44=2;
@@ -11271,7 +11406,7 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
                 switch (alt44) {
             	case 1 :
-            	    // InternalRailSL.g:3355:3: rule__LightStatement__Group_3__0
+            	    // InternalRailSL.g:3385:3: rule__LightStatement__Group_3__0
             	    {
             	    pushFollow(FOLLOW_11);
             	    rule__LightStatement__Group_3__0();
@@ -11310,14 +11445,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__4"
-    // InternalRailSL.g:3363:1: rule__LightStatement__Group__4 : rule__LightStatement__Group__4__Impl rule__LightStatement__Group__5 ;
+    // InternalRailSL.g:3393:1: rule__LightStatement__Group__4 : rule__LightStatement__Group__4__Impl rule__LightStatement__Group__5 ;
     public final void rule__LightStatement__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3367:1: ( rule__LightStatement__Group__4__Impl rule__LightStatement__Group__5 )
-            // InternalRailSL.g:3368:2: rule__LightStatement__Group__4__Impl rule__LightStatement__Group__5
+            // InternalRailSL.g:3397:1: ( rule__LightStatement__Group__4__Impl rule__LightStatement__Group__5 )
+            // InternalRailSL.g:3398:2: rule__LightStatement__Group__4__Impl rule__LightStatement__Group__5
             {
             pushFollow(FOLLOW_7);
             rule__LightStatement__Group__4__Impl();
@@ -11348,21 +11483,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__4__Impl"
-    // InternalRailSL.g:3375:1: rule__LightStatement__Group__4__Impl : ( ( rule__LightStatement__StateAssignment_4 ) ) ;
+    // InternalRailSL.g:3405:1: rule__LightStatement__Group__4__Impl : ( ( rule__LightStatement__StateAssignment_4 ) ) ;
     public final void rule__LightStatement__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3379:1: ( ( ( rule__LightStatement__StateAssignment_4 ) ) )
-            // InternalRailSL.g:3380:1: ( ( rule__LightStatement__StateAssignment_4 ) )
+            // InternalRailSL.g:3409:1: ( ( ( rule__LightStatement__StateAssignment_4 ) ) )
+            // InternalRailSL.g:3410:1: ( ( rule__LightStatement__StateAssignment_4 ) )
             {
-            // InternalRailSL.g:3380:1: ( ( rule__LightStatement__StateAssignment_4 ) )
-            // InternalRailSL.g:3381:2: ( rule__LightStatement__StateAssignment_4 )
+            // InternalRailSL.g:3410:1: ( ( rule__LightStatement__StateAssignment_4 ) )
+            // InternalRailSL.g:3411:2: ( rule__LightStatement__StateAssignment_4 )
             {
              before(grammarAccess.getLightStatementAccess().getStateAssignment_4()); 
-            // InternalRailSL.g:3382:2: ( rule__LightStatement__StateAssignment_4 )
-            // InternalRailSL.g:3382:3: rule__LightStatement__StateAssignment_4
+            // InternalRailSL.g:3412:2: ( rule__LightStatement__StateAssignment_4 )
+            // InternalRailSL.g:3412:3: rule__LightStatement__StateAssignment_4
             {
             pushFollow(FOLLOW_2);
             rule__LightStatement__StateAssignment_4();
@@ -11395,14 +11530,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__5"
-    // InternalRailSL.g:3390:1: rule__LightStatement__Group__5 : rule__LightStatement__Group__5__Impl ;
+    // InternalRailSL.g:3420:1: rule__LightStatement__Group__5 : rule__LightStatement__Group__5__Impl ;
     public final void rule__LightStatement__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3394:1: ( rule__LightStatement__Group__5__Impl )
-            // InternalRailSL.g:3395:2: rule__LightStatement__Group__5__Impl
+            // InternalRailSL.g:3424:1: ( rule__LightStatement__Group__5__Impl )
+            // InternalRailSL.g:3425:2: rule__LightStatement__Group__5__Impl
             {
             pushFollow(FOLLOW_2);
             rule__LightStatement__Group__5__Impl();
@@ -11428,20 +11563,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group__5__Impl"
-    // InternalRailSL.g:3401:1: rule__LightStatement__Group__5__Impl : ( '.' ) ;
+    // InternalRailSL.g:3431:1: rule__LightStatement__Group__5__Impl : ( '.' ) ;
     public final void rule__LightStatement__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3405:1: ( ( '.' ) )
-            // InternalRailSL.g:3406:1: ( '.' )
+            // InternalRailSL.g:3435:1: ( ( '.' ) )
+            // InternalRailSL.g:3436:1: ( '.' )
             {
-            // InternalRailSL.g:3406:1: ( '.' )
-            // InternalRailSL.g:3407:2: '.'
+            // InternalRailSL.g:3436:1: ( '.' )
+            // InternalRailSL.g:3437:2: '.'
             {
              before(grammarAccess.getLightStatementAccess().getFullStopKeyword_5()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getLightStatementAccess().getFullStopKeyword_5()); 
 
             }
@@ -11465,14 +11600,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group_3__0"
-    // InternalRailSL.g:3417:1: rule__LightStatement__Group_3__0 : rule__LightStatement__Group_3__0__Impl rule__LightStatement__Group_3__1 ;
+    // InternalRailSL.g:3447:1: rule__LightStatement__Group_3__0 : rule__LightStatement__Group_3__0__Impl rule__LightStatement__Group_3__1 ;
     public final void rule__LightStatement__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3421:1: ( rule__LightStatement__Group_3__0__Impl rule__LightStatement__Group_3__1 )
-            // InternalRailSL.g:3422:2: rule__LightStatement__Group_3__0__Impl rule__LightStatement__Group_3__1
+            // InternalRailSL.g:3451:1: ( rule__LightStatement__Group_3__0__Impl rule__LightStatement__Group_3__1 )
+            // InternalRailSL.g:3452:2: rule__LightStatement__Group_3__0__Impl rule__LightStatement__Group_3__1
             {
             pushFollow(FOLLOW_17);
             rule__LightStatement__Group_3__0__Impl();
@@ -11503,21 +11638,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group_3__0__Impl"
-    // InternalRailSL.g:3429:1: rule__LightStatement__Group_3__0__Impl : ( ( rule__LightStatement__Alternatives_3_0 ) ) ;
+    // InternalRailSL.g:3459:1: rule__LightStatement__Group_3__0__Impl : ( ( rule__LightStatement__Alternatives_3_0 ) ) ;
     public final void rule__LightStatement__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3433:1: ( ( ( rule__LightStatement__Alternatives_3_0 ) ) )
-            // InternalRailSL.g:3434:1: ( ( rule__LightStatement__Alternatives_3_0 ) )
+            // InternalRailSL.g:3463:1: ( ( ( rule__LightStatement__Alternatives_3_0 ) ) )
+            // InternalRailSL.g:3464:1: ( ( rule__LightStatement__Alternatives_3_0 ) )
             {
-            // InternalRailSL.g:3434:1: ( ( rule__LightStatement__Alternatives_3_0 ) )
-            // InternalRailSL.g:3435:2: ( rule__LightStatement__Alternatives_3_0 )
+            // InternalRailSL.g:3464:1: ( ( rule__LightStatement__Alternatives_3_0 ) )
+            // InternalRailSL.g:3465:2: ( rule__LightStatement__Alternatives_3_0 )
             {
              before(grammarAccess.getLightStatementAccess().getAlternatives_3_0()); 
-            // InternalRailSL.g:3436:2: ( rule__LightStatement__Alternatives_3_0 )
-            // InternalRailSL.g:3436:3: rule__LightStatement__Alternatives_3_0
+            // InternalRailSL.g:3466:2: ( rule__LightStatement__Alternatives_3_0 )
+            // InternalRailSL.g:3466:3: rule__LightStatement__Alternatives_3_0
             {
             pushFollow(FOLLOW_2);
             rule__LightStatement__Alternatives_3_0();
@@ -11550,14 +11685,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group_3__1"
-    // InternalRailSL.g:3444:1: rule__LightStatement__Group_3__1 : rule__LightStatement__Group_3__1__Impl ;
+    // InternalRailSL.g:3474:1: rule__LightStatement__Group_3__1 : rule__LightStatement__Group_3__1__Impl ;
     public final void rule__LightStatement__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3448:1: ( rule__LightStatement__Group_3__1__Impl )
-            // InternalRailSL.g:3449:2: rule__LightStatement__Group_3__1__Impl
+            // InternalRailSL.g:3478:1: ( rule__LightStatement__Group_3__1__Impl )
+            // InternalRailSL.g:3479:2: rule__LightStatement__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__LightStatement__Group_3__1__Impl();
@@ -11583,21 +11718,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__Group_3__1__Impl"
-    // InternalRailSL.g:3455:1: rule__LightStatement__Group_3__1__Impl : ( ( rule__LightStatement__LightsAssignment_3_1 ) ) ;
+    // InternalRailSL.g:3485:1: rule__LightStatement__Group_3__1__Impl : ( ( rule__LightStatement__LightsAssignment_3_1 ) ) ;
     public final void rule__LightStatement__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3459:1: ( ( ( rule__LightStatement__LightsAssignment_3_1 ) ) )
-            // InternalRailSL.g:3460:1: ( ( rule__LightStatement__LightsAssignment_3_1 ) )
+            // InternalRailSL.g:3489:1: ( ( ( rule__LightStatement__LightsAssignment_3_1 ) ) )
+            // InternalRailSL.g:3490:1: ( ( rule__LightStatement__LightsAssignment_3_1 ) )
             {
-            // InternalRailSL.g:3460:1: ( ( rule__LightStatement__LightsAssignment_3_1 ) )
-            // InternalRailSL.g:3461:2: ( rule__LightStatement__LightsAssignment_3_1 )
+            // InternalRailSL.g:3490:1: ( ( rule__LightStatement__LightsAssignment_3_1 ) )
+            // InternalRailSL.g:3491:2: ( rule__LightStatement__LightsAssignment_3_1 )
             {
              before(grammarAccess.getLightStatementAccess().getLightsAssignment_3_1()); 
-            // InternalRailSL.g:3462:2: ( rule__LightStatement__LightsAssignment_3_1 )
-            // InternalRailSL.g:3462:3: rule__LightStatement__LightsAssignment_3_1
+            // InternalRailSL.g:3492:2: ( rule__LightStatement__LightsAssignment_3_1 )
+            // InternalRailSL.g:3492:3: rule__LightStatement__LightsAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__LightStatement__LightsAssignment_3_1();
@@ -11630,14 +11765,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__BellStatement__Group__0"
-    // InternalRailSL.g:3471:1: rule__BellStatement__Group__0 : rule__BellStatement__Group__0__Impl rule__BellStatement__Group__1 ;
+    // InternalRailSL.g:3501:1: rule__BellStatement__Group__0 : rule__BellStatement__Group__0__Impl rule__BellStatement__Group__1 ;
     public final void rule__BellStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3475:1: ( rule__BellStatement__Group__0__Impl rule__BellStatement__Group__1 )
-            // InternalRailSL.g:3476:2: rule__BellStatement__Group__0__Impl rule__BellStatement__Group__1
+            // InternalRailSL.g:3505:1: ( rule__BellStatement__Group__0__Impl rule__BellStatement__Group__1 )
+            // InternalRailSL.g:3506:2: rule__BellStatement__Group__0__Impl rule__BellStatement__Group__1
             {
             pushFollow(FOLLOW_30);
             rule__BellStatement__Group__0__Impl();
@@ -11668,21 +11803,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__BellStatement__Group__0__Impl"
-    // InternalRailSL.g:3483:1: rule__BellStatement__Group__0__Impl : ( ( rule__BellStatement__MuterAssignment_0 ) ) ;
+    // InternalRailSL.g:3513:1: rule__BellStatement__Group__0__Impl : ( ( rule__BellStatement__MuterAssignment_0 ) ) ;
     public final void rule__BellStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3487:1: ( ( ( rule__BellStatement__MuterAssignment_0 ) ) )
-            // InternalRailSL.g:3488:1: ( ( rule__BellStatement__MuterAssignment_0 ) )
+            // InternalRailSL.g:3517:1: ( ( ( rule__BellStatement__MuterAssignment_0 ) ) )
+            // InternalRailSL.g:3518:1: ( ( rule__BellStatement__MuterAssignment_0 ) )
             {
-            // InternalRailSL.g:3488:1: ( ( rule__BellStatement__MuterAssignment_0 ) )
-            // InternalRailSL.g:3489:2: ( rule__BellStatement__MuterAssignment_0 )
+            // InternalRailSL.g:3518:1: ( ( rule__BellStatement__MuterAssignment_0 ) )
+            // InternalRailSL.g:3519:2: ( rule__BellStatement__MuterAssignment_0 )
             {
              before(grammarAccess.getBellStatementAccess().getMuterAssignment_0()); 
-            // InternalRailSL.g:3490:2: ( rule__BellStatement__MuterAssignment_0 )
-            // InternalRailSL.g:3490:3: rule__BellStatement__MuterAssignment_0
+            // InternalRailSL.g:3520:2: ( rule__BellStatement__MuterAssignment_0 )
+            // InternalRailSL.g:3520:3: rule__BellStatement__MuterAssignment_0
             {
             pushFollow(FOLLOW_2);
             rule__BellStatement__MuterAssignment_0();
@@ -11715,14 +11850,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__BellStatement__Group__1"
-    // InternalRailSL.g:3498:1: rule__BellStatement__Group__1 : rule__BellStatement__Group__1__Impl rule__BellStatement__Group__2 ;
+    // InternalRailSL.g:3528:1: rule__BellStatement__Group__1 : rule__BellStatement__Group__1__Impl rule__BellStatement__Group__2 ;
     public final void rule__BellStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3502:1: ( rule__BellStatement__Group__1__Impl rule__BellStatement__Group__2 )
-            // InternalRailSL.g:3503:2: rule__BellStatement__Group__1__Impl rule__BellStatement__Group__2
+            // InternalRailSL.g:3532:1: ( rule__BellStatement__Group__1__Impl rule__BellStatement__Group__2 )
+            // InternalRailSL.g:3533:2: rule__BellStatement__Group__1__Impl rule__BellStatement__Group__2
             {
             pushFollow(FOLLOW_7);
             rule__BellStatement__Group__1__Impl();
@@ -11753,20 +11888,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__BellStatement__Group__1__Impl"
-    // InternalRailSL.g:3510:1: rule__BellStatement__Group__1__Impl : ( 'bell' ) ;
+    // InternalRailSL.g:3540:1: rule__BellStatement__Group__1__Impl : ( 'bell' ) ;
     public final void rule__BellStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3514:1: ( ( 'bell' ) )
-            // InternalRailSL.g:3515:1: ( 'bell' )
+            // InternalRailSL.g:3544:1: ( ( 'bell' ) )
+            // InternalRailSL.g:3545:1: ( 'bell' )
             {
-            // InternalRailSL.g:3515:1: ( 'bell' )
-            // InternalRailSL.g:3516:2: 'bell'
+            // InternalRailSL.g:3545:1: ( 'bell' )
+            // InternalRailSL.g:3546:2: 'bell'
             {
              before(grammarAccess.getBellStatementAccess().getBellKeyword_1()); 
-            match(input,116,FOLLOW_2); 
+            match(input,121,FOLLOW_2); 
              after(grammarAccess.getBellStatementAccess().getBellKeyword_1()); 
 
             }
@@ -11790,14 +11925,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__BellStatement__Group__2"
-    // InternalRailSL.g:3525:1: rule__BellStatement__Group__2 : rule__BellStatement__Group__2__Impl ;
+    // InternalRailSL.g:3555:1: rule__BellStatement__Group__2 : rule__BellStatement__Group__2__Impl ;
     public final void rule__BellStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3529:1: ( rule__BellStatement__Group__2__Impl )
-            // InternalRailSL.g:3530:2: rule__BellStatement__Group__2__Impl
+            // InternalRailSL.g:3559:1: ( rule__BellStatement__Group__2__Impl )
+            // InternalRailSL.g:3560:2: rule__BellStatement__Group__2__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BellStatement__Group__2__Impl();
@@ -11823,20 +11958,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__BellStatement__Group__2__Impl"
-    // InternalRailSL.g:3536:1: rule__BellStatement__Group__2__Impl : ( '.' ) ;
+    // InternalRailSL.g:3566:1: rule__BellStatement__Group__2__Impl : ( '.' ) ;
     public final void rule__BellStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3540:1: ( ( '.' ) )
-            // InternalRailSL.g:3541:1: ( '.' )
+            // InternalRailSL.g:3570:1: ( ( '.' ) )
+            // InternalRailSL.g:3571:1: ( '.' )
             {
-            // InternalRailSL.g:3541:1: ( '.' )
-            // InternalRailSL.g:3542:2: '.'
+            // InternalRailSL.g:3571:1: ( '.' )
+            // InternalRailSL.g:3572:2: '.'
             {
              before(grammarAccess.getBellStatementAccess().getFullStopKeyword_2()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getBellStatementAccess().getFullStopKeyword_2()); 
 
             }
@@ -11860,14 +11995,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__0"
-    // InternalRailSL.g:3552:1: rule__ConditionalStatement__Group__0 : rule__ConditionalStatement__Group__0__Impl rule__ConditionalStatement__Group__1 ;
+    // InternalRailSL.g:3582:1: rule__ConditionalStatement__Group__0 : rule__ConditionalStatement__Group__0__Impl rule__ConditionalStatement__Group__1 ;
     public final void rule__ConditionalStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3556:1: ( rule__ConditionalStatement__Group__0__Impl rule__ConditionalStatement__Group__1 )
-            // InternalRailSL.g:3557:2: rule__ConditionalStatement__Group__0__Impl rule__ConditionalStatement__Group__1
+            // InternalRailSL.g:3586:1: ( rule__ConditionalStatement__Group__0__Impl rule__ConditionalStatement__Group__1 )
+            // InternalRailSL.g:3587:2: rule__ConditionalStatement__Group__0__Impl rule__ConditionalStatement__Group__1
             {
             pushFollow(FOLLOW_3);
             rule__ConditionalStatement__Group__0__Impl();
@@ -11898,21 +12033,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__0__Impl"
-    // InternalRailSL.g:3564:1: rule__ConditionalStatement__Group__0__Impl : ( ( rule__ConditionalStatement__Alternatives_0 ) ) ;
+    // InternalRailSL.g:3594:1: rule__ConditionalStatement__Group__0__Impl : ( ( rule__ConditionalStatement__Alternatives_0 ) ) ;
     public final void rule__ConditionalStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3568:1: ( ( ( rule__ConditionalStatement__Alternatives_0 ) ) )
-            // InternalRailSL.g:3569:1: ( ( rule__ConditionalStatement__Alternatives_0 ) )
+            // InternalRailSL.g:3598:1: ( ( ( rule__ConditionalStatement__Alternatives_0 ) ) )
+            // InternalRailSL.g:3599:1: ( ( rule__ConditionalStatement__Alternatives_0 ) )
             {
-            // InternalRailSL.g:3569:1: ( ( rule__ConditionalStatement__Alternatives_0 ) )
-            // InternalRailSL.g:3570:2: ( rule__ConditionalStatement__Alternatives_0 )
+            // InternalRailSL.g:3599:1: ( ( rule__ConditionalStatement__Alternatives_0 ) )
+            // InternalRailSL.g:3600:2: ( rule__ConditionalStatement__Alternatives_0 )
             {
              before(grammarAccess.getConditionalStatementAccess().getAlternatives_0()); 
-            // InternalRailSL.g:3571:2: ( rule__ConditionalStatement__Alternatives_0 )
-            // InternalRailSL.g:3571:3: rule__ConditionalStatement__Alternatives_0
+            // InternalRailSL.g:3601:2: ( rule__ConditionalStatement__Alternatives_0 )
+            // InternalRailSL.g:3601:3: rule__ConditionalStatement__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__ConditionalStatement__Alternatives_0();
@@ -11945,14 +12080,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__1"
-    // InternalRailSL.g:3579:1: rule__ConditionalStatement__Group__1 : rule__ConditionalStatement__Group__1__Impl rule__ConditionalStatement__Group__2 ;
+    // InternalRailSL.g:3609:1: rule__ConditionalStatement__Group__1 : rule__ConditionalStatement__Group__1__Impl rule__ConditionalStatement__Group__2 ;
     public final void rule__ConditionalStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3583:1: ( rule__ConditionalStatement__Group__1__Impl rule__ConditionalStatement__Group__2 )
-            // InternalRailSL.g:3584:2: rule__ConditionalStatement__Group__1__Impl rule__ConditionalStatement__Group__2
+            // InternalRailSL.g:3613:1: ( rule__ConditionalStatement__Group__1__Impl rule__ConditionalStatement__Group__2 )
+            // InternalRailSL.g:3614:2: rule__ConditionalStatement__Group__1__Impl rule__ConditionalStatement__Group__2
             {
             pushFollow(FOLLOW_31);
             rule__ConditionalStatement__Group__1__Impl();
@@ -11983,20 +12118,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__1__Impl"
-    // InternalRailSL.g:3591:1: rule__ConditionalStatement__Group__1__Impl : ( ':' ) ;
+    // InternalRailSL.g:3621:1: rule__ConditionalStatement__Group__1__Impl : ( ':' ) ;
     public final void rule__ConditionalStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3595:1: ( ( ':' ) )
-            // InternalRailSL.g:3596:1: ( ':' )
+            // InternalRailSL.g:3625:1: ( ( ':' ) )
+            // InternalRailSL.g:3626:1: ( ':' )
             {
-            // InternalRailSL.g:3596:1: ( ':' )
-            // InternalRailSL.g:3597:2: ':'
+            // InternalRailSL.g:3626:1: ( ':' )
+            // InternalRailSL.g:3627:2: ':'
             {
              before(grammarAccess.getConditionalStatementAccess().getColonKeyword_1()); 
-            match(input,104,FOLLOW_2); 
+            match(input,109,FOLLOW_2); 
              after(grammarAccess.getConditionalStatementAccess().getColonKeyword_1()); 
 
             }
@@ -12020,14 +12155,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__2"
-    // InternalRailSL.g:3606:1: rule__ConditionalStatement__Group__2 : rule__ConditionalStatement__Group__2__Impl rule__ConditionalStatement__Group__3 ;
+    // InternalRailSL.g:3636:1: rule__ConditionalStatement__Group__2 : rule__ConditionalStatement__Group__2__Impl rule__ConditionalStatement__Group__3 ;
     public final void rule__ConditionalStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3610:1: ( rule__ConditionalStatement__Group__2__Impl rule__ConditionalStatement__Group__3 )
-            // InternalRailSL.g:3611:2: rule__ConditionalStatement__Group__2__Impl rule__ConditionalStatement__Group__3
+            // InternalRailSL.g:3640:1: ( rule__ConditionalStatement__Group__2__Impl rule__ConditionalStatement__Group__3 )
+            // InternalRailSL.g:3641:2: rule__ConditionalStatement__Group__2__Impl rule__ConditionalStatement__Group__3
             {
             pushFollow(FOLLOW_5);
             rule__ConditionalStatement__Group__2__Impl();
@@ -12058,24 +12193,24 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__2__Impl"
-    // InternalRailSL.g:3618:1: rule__ConditionalStatement__Group__2__Impl : ( ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* ) ) ;
+    // InternalRailSL.g:3648:1: rule__ConditionalStatement__Group__2__Impl : ( ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* ) ) ;
     public final void rule__ConditionalStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3622:1: ( ( ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* ) ) )
-            // InternalRailSL.g:3623:1: ( ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* ) )
+            // InternalRailSL.g:3652:1: ( ( ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* ) ) )
+            // InternalRailSL.g:3653:1: ( ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* ) )
             {
-            // InternalRailSL.g:3623:1: ( ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* ) )
-            // InternalRailSL.g:3624:2: ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* )
+            // InternalRailSL.g:3653:1: ( ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* ) )
+            // InternalRailSL.g:3654:2: ( ( rule__ConditionalStatement__LinesAssignment_2 ) ) ( ( rule__ConditionalStatement__LinesAssignment_2 )* )
             {
-            // InternalRailSL.g:3624:2: ( ( rule__ConditionalStatement__LinesAssignment_2 ) )
-            // InternalRailSL.g:3625:3: ( rule__ConditionalStatement__LinesAssignment_2 )
+            // InternalRailSL.g:3654:2: ( ( rule__ConditionalStatement__LinesAssignment_2 ) )
+            // InternalRailSL.g:3655:3: ( rule__ConditionalStatement__LinesAssignment_2 )
             {
              before(grammarAccess.getConditionalStatementAccess().getLinesAssignment_2()); 
-            // InternalRailSL.g:3626:3: ( rule__ConditionalStatement__LinesAssignment_2 )
-            // InternalRailSL.g:3626:4: rule__ConditionalStatement__LinesAssignment_2
+            // InternalRailSL.g:3656:3: ( rule__ConditionalStatement__LinesAssignment_2 )
+            // InternalRailSL.g:3656:4: rule__ConditionalStatement__LinesAssignment_2
             {
             pushFollow(FOLLOW_32);
             rule__ConditionalStatement__LinesAssignment_2();
@@ -12089,24 +12224,24 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
             }
 
-            // InternalRailSL.g:3629:2: ( ( rule__ConditionalStatement__LinesAssignment_2 )* )
-            // InternalRailSL.g:3630:3: ( rule__ConditionalStatement__LinesAssignment_2 )*
+            // InternalRailSL.g:3659:2: ( ( rule__ConditionalStatement__LinesAssignment_2 )* )
+            // InternalRailSL.g:3660:3: ( rule__ConditionalStatement__LinesAssignment_2 )*
             {
              before(grammarAccess.getConditionalStatementAccess().getLinesAssignment_2()); 
-            // InternalRailSL.g:3631:3: ( rule__ConditionalStatement__LinesAssignment_2 )*
+            // InternalRailSL.g:3661:3: ( rule__ConditionalStatement__LinesAssignment_2 )*
             loop45:
             do {
                 int alt45=2;
                 int LA45_0 = input.LA(1);
 
-                if ( (LA45_0==RULE_INT||(LA45_0>=26 && LA45_0<=27)||LA45_0==110) ) {
+                if ( (LA45_0==RULE_INT||(LA45_0>=26 && LA45_0<=27)||LA45_0==115) ) {
                     alt45=1;
                 }
 
 
                 switch (alt45) {
             	case 1 :
-            	    // InternalRailSL.g:3631:4: rule__ConditionalStatement__LinesAssignment_2
+            	    // InternalRailSL.g:3661:4: rule__ConditionalStatement__LinesAssignment_2
             	    {
             	    pushFollow(FOLLOW_32);
             	    rule__ConditionalStatement__LinesAssignment_2();
@@ -12148,14 +12283,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__3"
-    // InternalRailSL.g:3640:1: rule__ConditionalStatement__Group__3 : rule__ConditionalStatement__Group__3__Impl rule__ConditionalStatement__Group__4 ;
+    // InternalRailSL.g:3670:1: rule__ConditionalStatement__Group__3 : rule__ConditionalStatement__Group__3__Impl rule__ConditionalStatement__Group__4 ;
     public final void rule__ConditionalStatement__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3644:1: ( rule__ConditionalStatement__Group__3__Impl rule__ConditionalStatement__Group__4 )
-            // InternalRailSL.g:3645:2: rule__ConditionalStatement__Group__3__Impl rule__ConditionalStatement__Group__4
+            // InternalRailSL.g:3674:1: ( rule__ConditionalStatement__Group__3__Impl rule__ConditionalStatement__Group__4 )
+            // InternalRailSL.g:3675:2: rule__ConditionalStatement__Group__3__Impl rule__ConditionalStatement__Group__4
             {
             pushFollow(FOLLOW_7);
             rule__ConditionalStatement__Group__3__Impl();
@@ -12186,17 +12321,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__3__Impl"
-    // InternalRailSL.g:3652:1: rule__ConditionalStatement__Group__3__Impl : ( ruleBlockEnd ) ;
+    // InternalRailSL.g:3682:1: rule__ConditionalStatement__Group__3__Impl : ( ruleBlockEnd ) ;
     public final void rule__ConditionalStatement__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3656:1: ( ( ruleBlockEnd ) )
-            // InternalRailSL.g:3657:1: ( ruleBlockEnd )
+            // InternalRailSL.g:3686:1: ( ( ruleBlockEnd ) )
+            // InternalRailSL.g:3687:1: ( ruleBlockEnd )
             {
-            // InternalRailSL.g:3657:1: ( ruleBlockEnd )
-            // InternalRailSL.g:3658:2: ruleBlockEnd
+            // InternalRailSL.g:3687:1: ( ruleBlockEnd )
+            // InternalRailSL.g:3688:2: ruleBlockEnd
             {
              before(grammarAccess.getConditionalStatementAccess().getBlockEndParserRuleCall_3()); 
             pushFollow(FOLLOW_2);
@@ -12227,14 +12362,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__4"
-    // InternalRailSL.g:3667:1: rule__ConditionalStatement__Group__4 : rule__ConditionalStatement__Group__4__Impl ;
+    // InternalRailSL.g:3697:1: rule__ConditionalStatement__Group__4 : rule__ConditionalStatement__Group__4__Impl ;
     public final void rule__ConditionalStatement__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3671:1: ( rule__ConditionalStatement__Group__4__Impl )
-            // InternalRailSL.g:3672:2: rule__ConditionalStatement__Group__4__Impl
+            // InternalRailSL.g:3701:1: ( rule__ConditionalStatement__Group__4__Impl )
+            // InternalRailSL.g:3702:2: rule__ConditionalStatement__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ConditionalStatement__Group__4__Impl();
@@ -12260,20 +12395,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__Group__4__Impl"
-    // InternalRailSL.g:3678:1: rule__ConditionalStatement__Group__4__Impl : ( '.' ) ;
+    // InternalRailSL.g:3708:1: rule__ConditionalStatement__Group__4__Impl : ( '.' ) ;
     public final void rule__ConditionalStatement__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3682:1: ( ( '.' ) )
-            // InternalRailSL.g:3683:1: ( '.' )
+            // InternalRailSL.g:3712:1: ( ( '.' ) )
+            // InternalRailSL.g:3713:1: ( '.' )
             {
-            // InternalRailSL.g:3683:1: ( '.' )
-            // InternalRailSL.g:3684:2: '.'
+            // InternalRailSL.g:3713:1: ( '.' )
+            // InternalRailSL.g:3714:2: '.'
             {
              before(grammarAccess.getConditionalStatementAccess().getFullStopKeyword_4()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getConditionalStatementAccess().getFullStopKeyword_4()); 
 
             }
@@ -12297,14 +12432,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__0"
-    // InternalRailSL.g:3694:1: rule__ContactConditionalLine__Group__0 : rule__ContactConditionalLine__Group__0__Impl rule__ContactConditionalLine__Group__1 ;
+    // InternalRailSL.g:3724:1: rule__ContactConditionalLine__Group__0 : rule__ContactConditionalLine__Group__0__Impl rule__ContactConditionalLine__Group__1 ;
     public final void rule__ContactConditionalLine__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3698:1: ( rule__ContactConditionalLine__Group__0__Impl rule__ContactConditionalLine__Group__1 )
-            // InternalRailSL.g:3699:2: rule__ContactConditionalLine__Group__0__Impl rule__ContactConditionalLine__Group__1
+            // InternalRailSL.g:3728:1: ( rule__ContactConditionalLine__Group__0__Impl rule__ContactConditionalLine__Group__1 )
+            // InternalRailSL.g:3729:2: rule__ContactConditionalLine__Group__0__Impl rule__ContactConditionalLine__Group__1
             {
             pushFollow(FOLLOW_22);
             rule__ContactConditionalLine__Group__0__Impl();
@@ -12335,21 +12470,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__0__Impl"
-    // InternalRailSL.g:3706:1: rule__ContactConditionalLine__Group__0__Impl : ( ( rule__ContactConditionalLine__Alternatives_0 ) ) ;
+    // InternalRailSL.g:3736:1: rule__ContactConditionalLine__Group__0__Impl : ( ( rule__ContactConditionalLine__Alternatives_0 ) ) ;
     public final void rule__ContactConditionalLine__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3710:1: ( ( ( rule__ContactConditionalLine__Alternatives_0 ) ) )
-            // InternalRailSL.g:3711:1: ( ( rule__ContactConditionalLine__Alternatives_0 ) )
+            // InternalRailSL.g:3740:1: ( ( ( rule__ContactConditionalLine__Alternatives_0 ) ) )
+            // InternalRailSL.g:3741:1: ( ( rule__ContactConditionalLine__Alternatives_0 ) )
             {
-            // InternalRailSL.g:3711:1: ( ( rule__ContactConditionalLine__Alternatives_0 ) )
-            // InternalRailSL.g:3712:2: ( rule__ContactConditionalLine__Alternatives_0 )
+            // InternalRailSL.g:3741:1: ( ( rule__ContactConditionalLine__Alternatives_0 ) )
+            // InternalRailSL.g:3742:2: ( rule__ContactConditionalLine__Alternatives_0 )
             {
              before(grammarAccess.getContactConditionalLineAccess().getAlternatives_0()); 
-            // InternalRailSL.g:3713:2: ( rule__ContactConditionalLine__Alternatives_0 )
-            // InternalRailSL.g:3713:3: rule__ContactConditionalLine__Alternatives_0
+            // InternalRailSL.g:3743:2: ( rule__ContactConditionalLine__Alternatives_0 )
+            // InternalRailSL.g:3743:3: rule__ContactConditionalLine__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__ContactConditionalLine__Alternatives_0();
@@ -12382,14 +12517,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__1"
-    // InternalRailSL.g:3721:1: rule__ContactConditionalLine__Group__1 : rule__ContactConditionalLine__Group__1__Impl rule__ContactConditionalLine__Group__2 ;
+    // InternalRailSL.g:3751:1: rule__ContactConditionalLine__Group__1 : rule__ContactConditionalLine__Group__1__Impl rule__ContactConditionalLine__Group__2 ;
     public final void rule__ContactConditionalLine__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3725:1: ( rule__ContactConditionalLine__Group__1__Impl rule__ContactConditionalLine__Group__2 )
-            // InternalRailSL.g:3726:2: rule__ContactConditionalLine__Group__1__Impl rule__ContactConditionalLine__Group__2
+            // InternalRailSL.g:3755:1: ( rule__ContactConditionalLine__Group__1__Impl rule__ContactConditionalLine__Group__2 )
+            // InternalRailSL.g:3756:2: rule__ContactConditionalLine__Group__1__Impl rule__ContactConditionalLine__Group__2
             {
             pushFollow(FOLLOW_23);
             rule__ContactConditionalLine__Group__1__Impl();
@@ -12420,21 +12555,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__1__Impl"
-    // InternalRailSL.g:3733:1: rule__ContactConditionalLine__Group__1__Impl : ( ( rule__ContactConditionalLine__ContactAssignment_1 ) ) ;
+    // InternalRailSL.g:3763:1: rule__ContactConditionalLine__Group__1__Impl : ( ( rule__ContactConditionalLine__ContactAssignment_1 ) ) ;
     public final void rule__ContactConditionalLine__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3737:1: ( ( ( rule__ContactConditionalLine__ContactAssignment_1 ) ) )
-            // InternalRailSL.g:3738:1: ( ( rule__ContactConditionalLine__ContactAssignment_1 ) )
+            // InternalRailSL.g:3767:1: ( ( ( rule__ContactConditionalLine__ContactAssignment_1 ) ) )
+            // InternalRailSL.g:3768:1: ( ( rule__ContactConditionalLine__ContactAssignment_1 ) )
             {
-            // InternalRailSL.g:3738:1: ( ( rule__ContactConditionalLine__ContactAssignment_1 ) )
-            // InternalRailSL.g:3739:2: ( rule__ContactConditionalLine__ContactAssignment_1 )
+            // InternalRailSL.g:3768:1: ( ( rule__ContactConditionalLine__ContactAssignment_1 ) )
+            // InternalRailSL.g:3769:2: ( rule__ContactConditionalLine__ContactAssignment_1 )
             {
              before(grammarAccess.getContactConditionalLineAccess().getContactAssignment_1()); 
-            // InternalRailSL.g:3740:2: ( rule__ContactConditionalLine__ContactAssignment_1 )
-            // InternalRailSL.g:3740:3: rule__ContactConditionalLine__ContactAssignment_1
+            // InternalRailSL.g:3770:2: ( rule__ContactConditionalLine__ContactAssignment_1 )
+            // InternalRailSL.g:3770:3: rule__ContactConditionalLine__ContactAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__ContactConditionalLine__ContactAssignment_1();
@@ -12467,14 +12602,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__2"
-    // InternalRailSL.g:3748:1: rule__ContactConditionalLine__Group__2 : rule__ContactConditionalLine__Group__2__Impl rule__ContactConditionalLine__Group__3 ;
+    // InternalRailSL.g:3778:1: rule__ContactConditionalLine__Group__2 : rule__ContactConditionalLine__Group__2__Impl rule__ContactConditionalLine__Group__3 ;
     public final void rule__ContactConditionalLine__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3752:1: ( rule__ContactConditionalLine__Group__2__Impl rule__ContactConditionalLine__Group__3 )
-            // InternalRailSL.g:3753:2: rule__ContactConditionalLine__Group__2__Impl rule__ContactConditionalLine__Group__3
+            // InternalRailSL.g:3782:1: ( rule__ContactConditionalLine__Group__2__Impl rule__ContactConditionalLine__Group__3 )
+            // InternalRailSL.g:3783:2: rule__ContactConditionalLine__Group__2__Impl rule__ContactConditionalLine__Group__3
             {
             pushFollow(FOLLOW_24);
             rule__ContactConditionalLine__Group__2__Impl();
@@ -12505,20 +12640,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__2__Impl"
-    // InternalRailSL.g:3760:1: rule__ContactConditionalLine__Group__2__Impl : ( 'contact' ) ;
+    // InternalRailSL.g:3790:1: rule__ContactConditionalLine__Group__2__Impl : ( 'contact' ) ;
     public final void rule__ContactConditionalLine__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3764:1: ( ( 'contact' ) )
-            // InternalRailSL.g:3765:1: ( 'contact' )
+            // InternalRailSL.g:3794:1: ( ( 'contact' ) )
+            // InternalRailSL.g:3795:1: ( 'contact' )
             {
-            // InternalRailSL.g:3765:1: ( 'contact' )
-            // InternalRailSL.g:3766:2: 'contact'
+            // InternalRailSL.g:3795:1: ( 'contact' )
+            // InternalRailSL.g:3796:2: 'contact'
             {
              before(grammarAccess.getContactConditionalLineAccess().getContactKeyword_2()); 
-            match(input,111,FOLLOW_2); 
+            match(input,116,FOLLOW_2); 
              after(grammarAccess.getContactConditionalLineAccess().getContactKeyword_2()); 
 
             }
@@ -12542,14 +12677,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__3"
-    // InternalRailSL.g:3775:1: rule__ContactConditionalLine__Group__3 : rule__ContactConditionalLine__Group__3__Impl rule__ContactConditionalLine__Group__4 ;
+    // InternalRailSL.g:3805:1: rule__ContactConditionalLine__Group__3 : rule__ContactConditionalLine__Group__3__Impl rule__ContactConditionalLine__Group__4 ;
     public final void rule__ContactConditionalLine__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3779:1: ( rule__ContactConditionalLine__Group__3__Impl rule__ContactConditionalLine__Group__4 )
-            // InternalRailSL.g:3780:2: rule__ContactConditionalLine__Group__3__Impl rule__ContactConditionalLine__Group__4
+            // InternalRailSL.g:3809:1: ( rule__ContactConditionalLine__Group__3__Impl rule__ContactConditionalLine__Group__4 )
+            // InternalRailSL.g:3810:2: rule__ContactConditionalLine__Group__3__Impl rule__ContactConditionalLine__Group__4
             {
             pushFollow(FOLLOW_24);
             rule__ContactConditionalLine__Group__3__Impl();
@@ -12580,31 +12715,31 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__3__Impl"
-    // InternalRailSL.g:3787:1: rule__ContactConditionalLine__Group__3__Impl : ( ( 'of' )? ) ;
+    // InternalRailSL.g:3817:1: rule__ContactConditionalLine__Group__3__Impl : ( ( 'of' )? ) ;
     public final void rule__ContactConditionalLine__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3791:1: ( ( ( 'of' )? ) )
-            // InternalRailSL.g:3792:1: ( ( 'of' )? )
+            // InternalRailSL.g:3821:1: ( ( ( 'of' )? ) )
+            // InternalRailSL.g:3822:1: ( ( 'of' )? )
             {
-            // InternalRailSL.g:3792:1: ( ( 'of' )? )
-            // InternalRailSL.g:3793:2: ( 'of' )?
+            // InternalRailSL.g:3822:1: ( ( 'of' )? )
+            // InternalRailSL.g:3823:2: ( 'of' )?
             {
              before(grammarAccess.getContactConditionalLineAccess().getOfKeyword_3()); 
-            // InternalRailSL.g:3794:2: ( 'of' )?
+            // InternalRailSL.g:3824:2: ( 'of' )?
             int alt46=2;
             int LA46_0 = input.LA(1);
 
-            if ( (LA46_0==112) ) {
+            if ( (LA46_0==117) ) {
                 alt46=1;
             }
             switch (alt46) {
                 case 1 :
-                    // InternalRailSL.g:3794:3: 'of'
+                    // InternalRailSL.g:3824:3: 'of'
                     {
-                    match(input,112,FOLLOW_2); 
+                    match(input,117,FOLLOW_2); 
 
                     }
                     break;
@@ -12634,14 +12769,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__4"
-    // InternalRailSL.g:3802:1: rule__ContactConditionalLine__Group__4 : rule__ContactConditionalLine__Group__4__Impl rule__ContactConditionalLine__Group__5 ;
+    // InternalRailSL.g:3832:1: rule__ContactConditionalLine__Group__4 : rule__ContactConditionalLine__Group__4__Impl rule__ContactConditionalLine__Group__5 ;
     public final void rule__ContactConditionalLine__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3806:1: ( rule__ContactConditionalLine__Group__4__Impl rule__ContactConditionalLine__Group__5 )
-            // InternalRailSL.g:3807:2: rule__ContactConditionalLine__Group__4__Impl rule__ContactConditionalLine__Group__5
+            // InternalRailSL.g:3836:1: ( rule__ContactConditionalLine__Group__4__Impl rule__ContactConditionalLine__Group__5 )
+            // InternalRailSL.g:3837:2: rule__ContactConditionalLine__Group__4__Impl rule__ContactConditionalLine__Group__5
             {
             pushFollow(FOLLOW_25);
             rule__ContactConditionalLine__Group__4__Impl();
@@ -12672,21 +12807,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__4__Impl"
-    // InternalRailSL.g:3814:1: rule__ContactConditionalLine__Group__4__Impl : ( ( rule__ContactConditionalLine__SegmentAssignment_4 ) ) ;
+    // InternalRailSL.g:3844:1: rule__ContactConditionalLine__Group__4__Impl : ( ( rule__ContactConditionalLine__SegmentAssignment_4 ) ) ;
     public final void rule__ContactConditionalLine__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3818:1: ( ( ( rule__ContactConditionalLine__SegmentAssignment_4 ) ) )
-            // InternalRailSL.g:3819:1: ( ( rule__ContactConditionalLine__SegmentAssignment_4 ) )
+            // InternalRailSL.g:3848:1: ( ( ( rule__ContactConditionalLine__SegmentAssignment_4 ) ) )
+            // InternalRailSL.g:3849:1: ( ( rule__ContactConditionalLine__SegmentAssignment_4 ) )
             {
-            // InternalRailSL.g:3819:1: ( ( rule__ContactConditionalLine__SegmentAssignment_4 ) )
-            // InternalRailSL.g:3820:2: ( rule__ContactConditionalLine__SegmentAssignment_4 )
+            // InternalRailSL.g:3849:1: ( ( rule__ContactConditionalLine__SegmentAssignment_4 ) )
+            // InternalRailSL.g:3850:2: ( rule__ContactConditionalLine__SegmentAssignment_4 )
             {
              before(grammarAccess.getContactConditionalLineAccess().getSegmentAssignment_4()); 
-            // InternalRailSL.g:3821:2: ( rule__ContactConditionalLine__SegmentAssignment_4 )
-            // InternalRailSL.g:3821:3: rule__ContactConditionalLine__SegmentAssignment_4
+            // InternalRailSL.g:3851:2: ( rule__ContactConditionalLine__SegmentAssignment_4 )
+            // InternalRailSL.g:3851:3: rule__ContactConditionalLine__SegmentAssignment_4
             {
             pushFollow(FOLLOW_2);
             rule__ContactConditionalLine__SegmentAssignment_4();
@@ -12719,14 +12854,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__5"
-    // InternalRailSL.g:3829:1: rule__ContactConditionalLine__Group__5 : rule__ContactConditionalLine__Group__5__Impl rule__ContactConditionalLine__Group__6 ;
+    // InternalRailSL.g:3859:1: rule__ContactConditionalLine__Group__5 : rule__ContactConditionalLine__Group__5__Impl rule__ContactConditionalLine__Group__6 ;
     public final void rule__ContactConditionalLine__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3833:1: ( rule__ContactConditionalLine__Group__5__Impl rule__ContactConditionalLine__Group__6 )
-            // InternalRailSL.g:3834:2: rule__ContactConditionalLine__Group__5__Impl rule__ContactConditionalLine__Group__6
+            // InternalRailSL.g:3863:1: ( rule__ContactConditionalLine__Group__5__Impl rule__ContactConditionalLine__Group__6 )
+            // InternalRailSL.g:3864:2: rule__ContactConditionalLine__Group__5__Impl rule__ContactConditionalLine__Group__6
             {
             pushFollow(FOLLOW_26);
             rule__ContactConditionalLine__Group__5__Impl();
@@ -12757,20 +12892,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__5__Impl"
-    // InternalRailSL.g:3841:1: rule__ContactConditionalLine__Group__5__Impl : ( 'is' ) ;
+    // InternalRailSL.g:3871:1: rule__ContactConditionalLine__Group__5__Impl : ( 'is' ) ;
     public final void rule__ContactConditionalLine__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3845:1: ( ( 'is' ) )
-            // InternalRailSL.g:3846:1: ( 'is' )
+            // InternalRailSL.g:3875:1: ( ( 'is' ) )
+            // InternalRailSL.g:3876:1: ( 'is' )
             {
-            // InternalRailSL.g:3846:1: ( 'is' )
-            // InternalRailSL.g:3847:2: 'is'
+            // InternalRailSL.g:3876:1: ( 'is' )
+            // InternalRailSL.g:3877:2: 'is'
             {
              before(grammarAccess.getContactConditionalLineAccess().getIsKeyword_5()); 
-            match(input,113,FOLLOW_2); 
+            match(input,118,FOLLOW_2); 
              after(grammarAccess.getContactConditionalLineAccess().getIsKeyword_5()); 
 
             }
@@ -12794,14 +12929,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__6"
-    // InternalRailSL.g:3856:1: rule__ContactConditionalLine__Group__6 : rule__ContactConditionalLine__Group__6__Impl rule__ContactConditionalLine__Group__7 ;
+    // InternalRailSL.g:3886:1: rule__ContactConditionalLine__Group__6 : rule__ContactConditionalLine__Group__6__Impl rule__ContactConditionalLine__Group__7 ;
     public final void rule__ContactConditionalLine__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3860:1: ( rule__ContactConditionalLine__Group__6__Impl rule__ContactConditionalLine__Group__7 )
-            // InternalRailSL.g:3861:2: rule__ContactConditionalLine__Group__6__Impl rule__ContactConditionalLine__Group__7
+            // InternalRailSL.g:3890:1: ( rule__ContactConditionalLine__Group__6__Impl rule__ContactConditionalLine__Group__7 )
+            // InternalRailSL.g:3891:2: rule__ContactConditionalLine__Group__6__Impl rule__ContactConditionalLine__Group__7
             {
             pushFollow(FOLLOW_3);
             rule__ContactConditionalLine__Group__6__Impl();
@@ -12832,21 +12967,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__6__Impl"
-    // InternalRailSL.g:3868:1: rule__ContactConditionalLine__Group__6__Impl : ( ( rule__ContactConditionalLine__EventAssignment_6 ) ) ;
+    // InternalRailSL.g:3898:1: rule__ContactConditionalLine__Group__6__Impl : ( ( rule__ContactConditionalLine__EventAssignment_6 ) ) ;
     public final void rule__ContactConditionalLine__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3872:1: ( ( ( rule__ContactConditionalLine__EventAssignment_6 ) ) )
-            // InternalRailSL.g:3873:1: ( ( rule__ContactConditionalLine__EventAssignment_6 ) )
+            // InternalRailSL.g:3902:1: ( ( ( rule__ContactConditionalLine__EventAssignment_6 ) ) )
+            // InternalRailSL.g:3903:1: ( ( rule__ContactConditionalLine__EventAssignment_6 ) )
             {
-            // InternalRailSL.g:3873:1: ( ( rule__ContactConditionalLine__EventAssignment_6 ) )
-            // InternalRailSL.g:3874:2: ( rule__ContactConditionalLine__EventAssignment_6 )
+            // InternalRailSL.g:3903:1: ( ( rule__ContactConditionalLine__EventAssignment_6 ) )
+            // InternalRailSL.g:3904:2: ( rule__ContactConditionalLine__EventAssignment_6 )
             {
              before(grammarAccess.getContactConditionalLineAccess().getEventAssignment_6()); 
-            // InternalRailSL.g:3875:2: ( rule__ContactConditionalLine__EventAssignment_6 )
-            // InternalRailSL.g:3875:3: rule__ContactConditionalLine__EventAssignment_6
+            // InternalRailSL.g:3905:2: ( rule__ContactConditionalLine__EventAssignment_6 )
+            // InternalRailSL.g:3905:3: rule__ContactConditionalLine__EventAssignment_6
             {
             pushFollow(FOLLOW_2);
             rule__ContactConditionalLine__EventAssignment_6();
@@ -12879,14 +13014,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__7"
-    // InternalRailSL.g:3883:1: rule__ContactConditionalLine__Group__7 : rule__ContactConditionalLine__Group__7__Impl ;
+    // InternalRailSL.g:3913:1: rule__ContactConditionalLine__Group__7 : rule__ContactConditionalLine__Group__7__Impl ;
     public final void rule__ContactConditionalLine__Group__7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3887:1: ( rule__ContactConditionalLine__Group__7__Impl )
-            // InternalRailSL.g:3888:2: rule__ContactConditionalLine__Group__7__Impl
+            // InternalRailSL.g:3917:1: ( rule__ContactConditionalLine__Group__7__Impl )
+            // InternalRailSL.g:3918:2: rule__ContactConditionalLine__Group__7__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ContactConditionalLine__Group__7__Impl();
@@ -12912,20 +13047,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__Group__7__Impl"
-    // InternalRailSL.g:3894:1: rule__ContactConditionalLine__Group__7__Impl : ( ':' ) ;
+    // InternalRailSL.g:3924:1: rule__ContactConditionalLine__Group__7__Impl : ( ':' ) ;
     public final void rule__ContactConditionalLine__Group__7__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3898:1: ( ( ':' ) )
-            // InternalRailSL.g:3899:1: ( ':' )
+            // InternalRailSL.g:3928:1: ( ( ':' ) )
+            // InternalRailSL.g:3929:1: ( ':' )
             {
-            // InternalRailSL.g:3899:1: ( ':' )
-            // InternalRailSL.g:3900:2: ':'
+            // InternalRailSL.g:3929:1: ( ':' )
+            // InternalRailSL.g:3930:2: ':'
             {
              before(grammarAccess.getContactConditionalLineAccess().getColonKeyword_7()); 
-            match(input,104,FOLLOW_2); 
+            match(input,109,FOLLOW_2); 
              after(grammarAccess.getContactConditionalLineAccess().getColonKeyword_7()); 
 
             }
@@ -12949,14 +13084,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeConditionalLine__Group__0"
-    // InternalRailSL.g:3910:1: rule__TimeConditionalLine__Group__0 : rule__TimeConditionalLine__Group__0__Impl rule__TimeConditionalLine__Group__1 ;
+    // InternalRailSL.g:3940:1: rule__TimeConditionalLine__Group__0 : rule__TimeConditionalLine__Group__0__Impl rule__TimeConditionalLine__Group__1 ;
     public final void rule__TimeConditionalLine__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3914:1: ( rule__TimeConditionalLine__Group__0__Impl rule__TimeConditionalLine__Group__1 )
-            // InternalRailSL.g:3915:2: rule__TimeConditionalLine__Group__0__Impl rule__TimeConditionalLine__Group__1
+            // InternalRailSL.g:3944:1: ( rule__TimeConditionalLine__Group__0__Impl rule__TimeConditionalLine__Group__1 )
+            // InternalRailSL.g:3945:2: rule__TimeConditionalLine__Group__0__Impl rule__TimeConditionalLine__Group__1
             {
             pushFollow(FOLLOW_31);
             rule__TimeConditionalLine__Group__0__Impl();
@@ -12987,31 +13122,31 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeConditionalLine__Group__0__Impl"
-    // InternalRailSL.g:3922:1: rule__TimeConditionalLine__Group__0__Impl : ( ( 'for' )? ) ;
+    // InternalRailSL.g:3952:1: rule__TimeConditionalLine__Group__0__Impl : ( ( 'for' )? ) ;
     public final void rule__TimeConditionalLine__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3926:1: ( ( ( 'for' )? ) )
-            // InternalRailSL.g:3927:1: ( ( 'for' )? )
+            // InternalRailSL.g:3956:1: ( ( ( 'for' )? ) )
+            // InternalRailSL.g:3957:1: ( ( 'for' )? )
             {
-            // InternalRailSL.g:3927:1: ( ( 'for' )? )
-            // InternalRailSL.g:3928:2: ( 'for' )?
+            // InternalRailSL.g:3957:1: ( ( 'for' )? )
+            // InternalRailSL.g:3958:2: ( 'for' )?
             {
              before(grammarAccess.getTimeConditionalLineAccess().getForKeyword_0()); 
-            // InternalRailSL.g:3929:2: ( 'for' )?
+            // InternalRailSL.g:3959:2: ( 'for' )?
             int alt47=2;
             int LA47_0 = input.LA(1);
 
-            if ( (LA47_0==110) ) {
+            if ( (LA47_0==115) ) {
                 alt47=1;
             }
             switch (alt47) {
                 case 1 :
-                    // InternalRailSL.g:3929:3: 'for'
+                    // InternalRailSL.g:3959:3: 'for'
                     {
-                    match(input,110,FOLLOW_2); 
+                    match(input,115,FOLLOW_2); 
 
                     }
                     break;
@@ -13041,14 +13176,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeConditionalLine__Group__1"
-    // InternalRailSL.g:3937:1: rule__TimeConditionalLine__Group__1 : rule__TimeConditionalLine__Group__1__Impl rule__TimeConditionalLine__Group__2 ;
+    // InternalRailSL.g:3967:1: rule__TimeConditionalLine__Group__1 : rule__TimeConditionalLine__Group__1__Impl rule__TimeConditionalLine__Group__2 ;
     public final void rule__TimeConditionalLine__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3941:1: ( rule__TimeConditionalLine__Group__1__Impl rule__TimeConditionalLine__Group__2 )
-            // InternalRailSL.g:3942:2: rule__TimeConditionalLine__Group__1__Impl rule__TimeConditionalLine__Group__2
+            // InternalRailSL.g:3971:1: ( rule__TimeConditionalLine__Group__1__Impl rule__TimeConditionalLine__Group__2 )
+            // InternalRailSL.g:3972:2: rule__TimeConditionalLine__Group__1__Impl rule__TimeConditionalLine__Group__2
             {
             pushFollow(FOLLOW_20);
             rule__TimeConditionalLine__Group__1__Impl();
@@ -13079,21 +13214,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeConditionalLine__Group__1__Impl"
-    // InternalRailSL.g:3949:1: rule__TimeConditionalLine__Group__1__Impl : ( ( rule__TimeConditionalLine__TimeAssignment_1 ) ) ;
+    // InternalRailSL.g:3979:1: rule__TimeConditionalLine__Group__1__Impl : ( ( rule__TimeConditionalLine__TimeAssignment_1 ) ) ;
     public final void rule__TimeConditionalLine__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3953:1: ( ( ( rule__TimeConditionalLine__TimeAssignment_1 ) ) )
-            // InternalRailSL.g:3954:1: ( ( rule__TimeConditionalLine__TimeAssignment_1 ) )
+            // InternalRailSL.g:3983:1: ( ( ( rule__TimeConditionalLine__TimeAssignment_1 ) ) )
+            // InternalRailSL.g:3984:1: ( ( rule__TimeConditionalLine__TimeAssignment_1 ) )
             {
-            // InternalRailSL.g:3954:1: ( ( rule__TimeConditionalLine__TimeAssignment_1 ) )
-            // InternalRailSL.g:3955:2: ( rule__TimeConditionalLine__TimeAssignment_1 )
+            // InternalRailSL.g:3984:1: ( ( rule__TimeConditionalLine__TimeAssignment_1 ) )
+            // InternalRailSL.g:3985:2: ( rule__TimeConditionalLine__TimeAssignment_1 )
             {
              before(grammarAccess.getTimeConditionalLineAccess().getTimeAssignment_1()); 
-            // InternalRailSL.g:3956:2: ( rule__TimeConditionalLine__TimeAssignment_1 )
-            // InternalRailSL.g:3956:3: rule__TimeConditionalLine__TimeAssignment_1
+            // InternalRailSL.g:3986:2: ( rule__TimeConditionalLine__TimeAssignment_1 )
+            // InternalRailSL.g:3986:3: rule__TimeConditionalLine__TimeAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__TimeConditionalLine__TimeAssignment_1();
@@ -13126,14 +13261,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeConditionalLine__Group__2"
-    // InternalRailSL.g:3964:1: rule__TimeConditionalLine__Group__2 : rule__TimeConditionalLine__Group__2__Impl rule__TimeConditionalLine__Group__3 ;
+    // InternalRailSL.g:3994:1: rule__TimeConditionalLine__Group__2 : rule__TimeConditionalLine__Group__2__Impl rule__TimeConditionalLine__Group__3 ;
     public final void rule__TimeConditionalLine__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3968:1: ( rule__TimeConditionalLine__Group__2__Impl rule__TimeConditionalLine__Group__3 )
-            // InternalRailSL.g:3969:2: rule__TimeConditionalLine__Group__2__Impl rule__TimeConditionalLine__Group__3
+            // InternalRailSL.g:3998:1: ( rule__TimeConditionalLine__Group__2__Impl rule__TimeConditionalLine__Group__3 )
+            // InternalRailSL.g:3999:2: rule__TimeConditionalLine__Group__2__Impl rule__TimeConditionalLine__Group__3
             {
             pushFollow(FOLLOW_3);
             rule__TimeConditionalLine__Group__2__Impl();
@@ -13164,21 +13299,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeConditionalLine__Group__2__Impl"
-    // InternalRailSL.g:3976:1: rule__TimeConditionalLine__Group__2__Impl : ( ( rule__TimeConditionalLine__Alternatives_2 ) ) ;
+    // InternalRailSL.g:4006:1: rule__TimeConditionalLine__Group__2__Impl : ( ( rule__TimeConditionalLine__Alternatives_2 ) ) ;
     public final void rule__TimeConditionalLine__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3980:1: ( ( ( rule__TimeConditionalLine__Alternatives_2 ) ) )
-            // InternalRailSL.g:3981:1: ( ( rule__TimeConditionalLine__Alternatives_2 ) )
+            // InternalRailSL.g:4010:1: ( ( ( rule__TimeConditionalLine__Alternatives_2 ) ) )
+            // InternalRailSL.g:4011:1: ( ( rule__TimeConditionalLine__Alternatives_2 ) )
             {
-            // InternalRailSL.g:3981:1: ( ( rule__TimeConditionalLine__Alternatives_2 ) )
-            // InternalRailSL.g:3982:2: ( rule__TimeConditionalLine__Alternatives_2 )
+            // InternalRailSL.g:4011:1: ( ( rule__TimeConditionalLine__Alternatives_2 ) )
+            // InternalRailSL.g:4012:2: ( rule__TimeConditionalLine__Alternatives_2 )
             {
              before(grammarAccess.getTimeConditionalLineAccess().getAlternatives_2()); 
-            // InternalRailSL.g:3983:2: ( rule__TimeConditionalLine__Alternatives_2 )
-            // InternalRailSL.g:3983:3: rule__TimeConditionalLine__Alternatives_2
+            // InternalRailSL.g:4013:2: ( rule__TimeConditionalLine__Alternatives_2 )
+            // InternalRailSL.g:4013:3: rule__TimeConditionalLine__Alternatives_2
             {
             pushFollow(FOLLOW_2);
             rule__TimeConditionalLine__Alternatives_2();
@@ -13211,14 +13346,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeConditionalLine__Group__3"
-    // InternalRailSL.g:3991:1: rule__TimeConditionalLine__Group__3 : rule__TimeConditionalLine__Group__3__Impl ;
+    // InternalRailSL.g:4021:1: rule__TimeConditionalLine__Group__3 : rule__TimeConditionalLine__Group__3__Impl ;
     public final void rule__TimeConditionalLine__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:3995:1: ( rule__TimeConditionalLine__Group__3__Impl )
-            // InternalRailSL.g:3996:2: rule__TimeConditionalLine__Group__3__Impl
+            // InternalRailSL.g:4025:1: ( rule__TimeConditionalLine__Group__3__Impl )
+            // InternalRailSL.g:4026:2: rule__TimeConditionalLine__Group__3__Impl
             {
             pushFollow(FOLLOW_2);
             rule__TimeConditionalLine__Group__3__Impl();
@@ -13244,20 +13379,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeConditionalLine__Group__3__Impl"
-    // InternalRailSL.g:4002:1: rule__TimeConditionalLine__Group__3__Impl : ( ':' ) ;
+    // InternalRailSL.g:4032:1: rule__TimeConditionalLine__Group__3__Impl : ( ':' ) ;
     public final void rule__TimeConditionalLine__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4006:1: ( ( ':' ) )
-            // InternalRailSL.g:4007:1: ( ':' )
+            // InternalRailSL.g:4036:1: ( ( ':' ) )
+            // InternalRailSL.g:4037:1: ( ':' )
             {
-            // InternalRailSL.g:4007:1: ( ':' )
-            // InternalRailSL.g:4008:2: ':'
+            // InternalRailSL.g:4037:1: ( ':' )
+            // InternalRailSL.g:4038:2: ':'
             {
              before(grammarAccess.getTimeConditionalLineAccess().getColonKeyword_3()); 
-            match(input,104,FOLLOW_2); 
+            match(input,109,FOLLOW_2); 
              after(grammarAccess.getTimeConditionalLineAccess().getColonKeyword_3()); 
 
             }
@@ -13281,14 +13416,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalLine__Group__0"
-    // InternalRailSL.g:4018:1: rule__ConditionalLine__Group__0 : rule__ConditionalLine__Group__0__Impl rule__ConditionalLine__Group__1 ;
+    // InternalRailSL.g:4048:1: rule__ConditionalLine__Group__0 : rule__ConditionalLine__Group__0__Impl rule__ConditionalLine__Group__1 ;
     public final void rule__ConditionalLine__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4022:1: ( rule__ConditionalLine__Group__0__Impl rule__ConditionalLine__Group__1 )
-            // InternalRailSL.g:4023:2: rule__ConditionalLine__Group__0__Impl rule__ConditionalLine__Group__1
+            // InternalRailSL.g:4052:1: ( rule__ConditionalLine__Group__0__Impl rule__ConditionalLine__Group__1 )
+            // InternalRailSL.g:4053:2: rule__ConditionalLine__Group__0__Impl rule__ConditionalLine__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__ConditionalLine__Group__0__Impl();
@@ -13319,31 +13454,31 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalLine__Group__0__Impl"
-    // InternalRailSL.g:4030:1: rule__ConditionalLine__Group__0__Impl : ( ( rule__ConditionalLine__ConditionAssignment_0 ) ) ;
+    // InternalRailSL.g:4060:1: rule__ConditionalLine__Group__0__Impl : ( ( rule__ConditionalLine__ConditionsAssignment_0 ) ) ;
     public final void rule__ConditionalLine__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4034:1: ( ( ( rule__ConditionalLine__ConditionAssignment_0 ) ) )
-            // InternalRailSL.g:4035:1: ( ( rule__ConditionalLine__ConditionAssignment_0 ) )
+            // InternalRailSL.g:4064:1: ( ( ( rule__ConditionalLine__ConditionsAssignment_0 ) ) )
+            // InternalRailSL.g:4065:1: ( ( rule__ConditionalLine__ConditionsAssignment_0 ) )
             {
-            // InternalRailSL.g:4035:1: ( ( rule__ConditionalLine__ConditionAssignment_0 ) )
-            // InternalRailSL.g:4036:2: ( rule__ConditionalLine__ConditionAssignment_0 )
+            // InternalRailSL.g:4065:1: ( ( rule__ConditionalLine__ConditionsAssignment_0 ) )
+            // InternalRailSL.g:4066:2: ( rule__ConditionalLine__ConditionsAssignment_0 )
             {
-             before(grammarAccess.getConditionalLineAccess().getConditionAssignment_0()); 
-            // InternalRailSL.g:4037:2: ( rule__ConditionalLine__ConditionAssignment_0 )
-            // InternalRailSL.g:4037:3: rule__ConditionalLine__ConditionAssignment_0
+             before(grammarAccess.getConditionalLineAccess().getConditionsAssignment_0()); 
+            // InternalRailSL.g:4067:2: ( rule__ConditionalLine__ConditionsAssignment_0 )
+            // InternalRailSL.g:4067:3: rule__ConditionalLine__ConditionsAssignment_0
             {
             pushFollow(FOLLOW_2);
-            rule__ConditionalLine__ConditionAssignment_0();
+            rule__ConditionalLine__ConditionsAssignment_0();
 
             state._fsp--;
 
 
             }
 
-             after(grammarAccess.getConditionalLineAccess().getConditionAssignment_0()); 
+             after(grammarAccess.getConditionalLineAccess().getConditionsAssignment_0()); 
 
             }
 
@@ -13366,14 +13501,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalLine__Group__1"
-    // InternalRailSL.g:4045:1: rule__ConditionalLine__Group__1 : rule__ConditionalLine__Group__1__Impl rule__ConditionalLine__Group__2 ;
+    // InternalRailSL.g:4075:1: rule__ConditionalLine__Group__1 : rule__ConditionalLine__Group__1__Impl rule__ConditionalLine__Group__2 ;
     public final void rule__ConditionalLine__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4049:1: ( rule__ConditionalLine__Group__1__Impl rule__ConditionalLine__Group__2 )
-            // InternalRailSL.g:4050:2: rule__ConditionalLine__Group__1__Impl rule__ConditionalLine__Group__2
+            // InternalRailSL.g:4079:1: ( rule__ConditionalLine__Group__1__Impl rule__ConditionalLine__Group__2 )
+            // InternalRailSL.g:4080:2: rule__ConditionalLine__Group__1__Impl rule__ConditionalLine__Group__2
             {
             pushFollow(FOLLOW_33);
             rule__ConditionalLine__Group__1__Impl();
@@ -13404,24 +13539,24 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalLine__Group__1__Impl"
-    // InternalRailSL.g:4057:1: rule__ConditionalLine__Group__1__Impl : ( ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* ) ) ;
+    // InternalRailSL.g:4087:1: rule__ConditionalLine__Group__1__Impl : ( ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* ) ) ;
     public final void rule__ConditionalLine__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4061:1: ( ( ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* ) ) )
-            // InternalRailSL.g:4062:1: ( ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* ) )
+            // InternalRailSL.g:4091:1: ( ( ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* ) ) )
+            // InternalRailSL.g:4092:1: ( ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* ) )
             {
-            // InternalRailSL.g:4062:1: ( ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* ) )
-            // InternalRailSL.g:4063:2: ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* )
+            // InternalRailSL.g:4092:1: ( ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* ) )
+            // InternalRailSL.g:4093:2: ( ( rule__ConditionalLine__StatementsAssignment_1 ) ) ( ( rule__ConditionalLine__StatementsAssignment_1 )* )
             {
-            // InternalRailSL.g:4063:2: ( ( rule__ConditionalLine__StatementsAssignment_1 ) )
-            // InternalRailSL.g:4064:3: ( rule__ConditionalLine__StatementsAssignment_1 )
+            // InternalRailSL.g:4093:2: ( ( rule__ConditionalLine__StatementsAssignment_1 ) )
+            // InternalRailSL.g:4094:3: ( rule__ConditionalLine__StatementsAssignment_1 )
             {
              before(grammarAccess.getConditionalLineAccess().getStatementsAssignment_1()); 
-            // InternalRailSL.g:4065:3: ( rule__ConditionalLine__StatementsAssignment_1 )
-            // InternalRailSL.g:4065:4: rule__ConditionalLine__StatementsAssignment_1
+            // InternalRailSL.g:4095:3: ( rule__ConditionalLine__StatementsAssignment_1 )
+            // InternalRailSL.g:4095:4: rule__ConditionalLine__StatementsAssignment_1
             {
             pushFollow(FOLLOW_6);
             rule__ConditionalLine__StatementsAssignment_1();
@@ -13435,11 +13570,11 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
             }
 
-            // InternalRailSL.g:4068:2: ( ( rule__ConditionalLine__StatementsAssignment_1 )* )
-            // InternalRailSL.g:4069:3: ( rule__ConditionalLine__StatementsAssignment_1 )*
+            // InternalRailSL.g:4098:2: ( ( rule__ConditionalLine__StatementsAssignment_1 )* )
+            // InternalRailSL.g:4099:3: ( rule__ConditionalLine__StatementsAssignment_1 )*
             {
              before(grammarAccess.getConditionalLineAccess().getStatementsAssignment_1()); 
-            // InternalRailSL.g:4070:3: ( rule__ConditionalLine__StatementsAssignment_1 )*
+            // InternalRailSL.g:4100:3: ( rule__ConditionalLine__StatementsAssignment_1 )*
             loop48:
             do {
                 int alt48=2;
@@ -13452,7 +13587,7 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
                 switch (alt48) {
             	case 1 :
-            	    // InternalRailSL.g:4070:4: rule__ConditionalLine__StatementsAssignment_1
+            	    // InternalRailSL.g:4100:4: rule__ConditionalLine__StatementsAssignment_1
             	    {
             	    pushFollow(FOLLOW_6);
             	    rule__ConditionalLine__StatementsAssignment_1();
@@ -13494,14 +13629,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalLine__Group__2"
-    // InternalRailSL.g:4079:1: rule__ConditionalLine__Group__2 : rule__ConditionalLine__Group__2__Impl rule__ConditionalLine__Group__3 ;
+    // InternalRailSL.g:4109:1: rule__ConditionalLine__Group__2 : rule__ConditionalLine__Group__2__Impl rule__ConditionalLine__Group__3 ;
     public final void rule__ConditionalLine__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4083:1: ( rule__ConditionalLine__Group__2__Impl rule__ConditionalLine__Group__3 )
-            // InternalRailSL.g:4084:2: rule__ConditionalLine__Group__2__Impl rule__ConditionalLine__Group__3
+            // InternalRailSL.g:4113:1: ( rule__ConditionalLine__Group__2__Impl rule__ConditionalLine__Group__3 )
+            // InternalRailSL.g:4114:2: rule__ConditionalLine__Group__2__Impl rule__ConditionalLine__Group__3
             {
             pushFollow(FOLLOW_7);
             rule__ConditionalLine__Group__2__Impl();
@@ -13532,21 +13667,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalLine__Group__2__Impl"
-    // InternalRailSL.g:4091:1: rule__ConditionalLine__Group__2__Impl : ( ( rule__ConditionalLine__EndAssignment_2 ) ) ;
+    // InternalRailSL.g:4121:1: rule__ConditionalLine__Group__2__Impl : ( ( rule__ConditionalLine__EndAssignment_2 ) ) ;
     public final void rule__ConditionalLine__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4095:1: ( ( ( rule__ConditionalLine__EndAssignment_2 ) ) )
-            // InternalRailSL.g:4096:1: ( ( rule__ConditionalLine__EndAssignment_2 ) )
+            // InternalRailSL.g:4125:1: ( ( ( rule__ConditionalLine__EndAssignment_2 ) ) )
+            // InternalRailSL.g:4126:1: ( ( rule__ConditionalLine__EndAssignment_2 ) )
             {
-            // InternalRailSL.g:4096:1: ( ( rule__ConditionalLine__EndAssignment_2 ) )
-            // InternalRailSL.g:4097:2: ( rule__ConditionalLine__EndAssignment_2 )
+            // InternalRailSL.g:4126:1: ( ( rule__ConditionalLine__EndAssignment_2 ) )
+            // InternalRailSL.g:4127:2: ( rule__ConditionalLine__EndAssignment_2 )
             {
              before(grammarAccess.getConditionalLineAccess().getEndAssignment_2()); 
-            // InternalRailSL.g:4098:2: ( rule__ConditionalLine__EndAssignment_2 )
-            // InternalRailSL.g:4098:3: rule__ConditionalLine__EndAssignment_2
+            // InternalRailSL.g:4128:2: ( rule__ConditionalLine__EndAssignment_2 )
+            // InternalRailSL.g:4128:3: rule__ConditionalLine__EndAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__ConditionalLine__EndAssignment_2();
@@ -13579,14 +13714,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalLine__Group__3"
-    // InternalRailSL.g:4106:1: rule__ConditionalLine__Group__3 : rule__ConditionalLine__Group__3__Impl ;
+    // InternalRailSL.g:4136:1: rule__ConditionalLine__Group__3 : rule__ConditionalLine__Group__3__Impl ;
     public final void rule__ConditionalLine__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4110:1: ( rule__ConditionalLine__Group__3__Impl )
-            // InternalRailSL.g:4111:2: rule__ConditionalLine__Group__3__Impl
+            // InternalRailSL.g:4140:1: ( rule__ConditionalLine__Group__3__Impl )
+            // InternalRailSL.g:4141:2: rule__ConditionalLine__Group__3__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ConditionalLine__Group__3__Impl();
@@ -13612,20 +13747,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalLine__Group__3__Impl"
-    // InternalRailSL.g:4117:1: rule__ConditionalLine__Group__3__Impl : ( '.' ) ;
+    // InternalRailSL.g:4147:1: rule__ConditionalLine__Group__3__Impl : ( '.' ) ;
     public final void rule__ConditionalLine__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4121:1: ( ( '.' ) )
-            // InternalRailSL.g:4122:1: ( '.' )
+            // InternalRailSL.g:4151:1: ( ( '.' ) )
+            // InternalRailSL.g:4152:1: ( '.' )
             {
-            // InternalRailSL.g:4122:1: ( '.' )
-            // InternalRailSL.g:4123:2: '.'
+            // InternalRailSL.g:4152:1: ( '.' )
+            // InternalRailSL.g:4153:2: '.'
             {
              before(grammarAccess.getConditionalLineAccess().getFullStopKeyword_3()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getConditionalLineAccess().getFullStopKeyword_3()); 
 
             }
@@ -13649,14 +13784,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__0"
-    // InternalRailSL.g:4133:1: rule__ParallelStatement__Group__0 : rule__ParallelStatement__Group__0__Impl rule__ParallelStatement__Group__1 ;
+    // InternalRailSL.g:4163:1: rule__ParallelStatement__Group__0 : rule__ParallelStatement__Group__0__Impl rule__ParallelStatement__Group__1 ;
     public final void rule__ParallelStatement__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4137:1: ( rule__ParallelStatement__Group__0__Impl rule__ParallelStatement__Group__1 )
-            // InternalRailSL.g:4138:2: rule__ParallelStatement__Group__0__Impl rule__ParallelStatement__Group__1
+            // InternalRailSL.g:4167:1: ( rule__ParallelStatement__Group__0__Impl rule__ParallelStatement__Group__1 )
+            // InternalRailSL.g:4168:2: rule__ParallelStatement__Group__0__Impl rule__ParallelStatement__Group__1
             {
             pushFollow(FOLLOW_3);
             rule__ParallelStatement__Group__0__Impl();
@@ -13687,21 +13822,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__0__Impl"
-    // InternalRailSL.g:4145:1: rule__ParallelStatement__Group__0__Impl : ( ( rule__ParallelStatement__Alternatives_0 ) ) ;
+    // InternalRailSL.g:4175:1: rule__ParallelStatement__Group__0__Impl : ( ( rule__ParallelStatement__Alternatives_0 ) ) ;
     public final void rule__ParallelStatement__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4149:1: ( ( ( rule__ParallelStatement__Alternatives_0 ) ) )
-            // InternalRailSL.g:4150:1: ( ( rule__ParallelStatement__Alternatives_0 ) )
+            // InternalRailSL.g:4179:1: ( ( ( rule__ParallelStatement__Alternatives_0 ) ) )
+            // InternalRailSL.g:4180:1: ( ( rule__ParallelStatement__Alternatives_0 ) )
             {
-            // InternalRailSL.g:4150:1: ( ( rule__ParallelStatement__Alternatives_0 ) )
-            // InternalRailSL.g:4151:2: ( rule__ParallelStatement__Alternatives_0 )
+            // InternalRailSL.g:4180:1: ( ( rule__ParallelStatement__Alternatives_0 ) )
+            // InternalRailSL.g:4181:2: ( rule__ParallelStatement__Alternatives_0 )
             {
              before(grammarAccess.getParallelStatementAccess().getAlternatives_0()); 
-            // InternalRailSL.g:4152:2: ( rule__ParallelStatement__Alternatives_0 )
-            // InternalRailSL.g:4152:3: rule__ParallelStatement__Alternatives_0
+            // InternalRailSL.g:4182:2: ( rule__ParallelStatement__Alternatives_0 )
+            // InternalRailSL.g:4182:3: rule__ParallelStatement__Alternatives_0
             {
             pushFollow(FOLLOW_2);
             rule__ParallelStatement__Alternatives_0();
@@ -13734,14 +13869,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__1"
-    // InternalRailSL.g:4160:1: rule__ParallelStatement__Group__1 : rule__ParallelStatement__Group__1__Impl rule__ParallelStatement__Group__2 ;
+    // InternalRailSL.g:4190:1: rule__ParallelStatement__Group__1 : rule__ParallelStatement__Group__1__Impl rule__ParallelStatement__Group__2 ;
     public final void rule__ParallelStatement__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4164:1: ( rule__ParallelStatement__Group__1__Impl rule__ParallelStatement__Group__2 )
-            // InternalRailSL.g:4165:2: rule__ParallelStatement__Group__1__Impl rule__ParallelStatement__Group__2
+            // InternalRailSL.g:4194:1: ( rule__ParallelStatement__Group__1__Impl rule__ParallelStatement__Group__2 )
+            // InternalRailSL.g:4195:2: rule__ParallelStatement__Group__1__Impl rule__ParallelStatement__Group__2
             {
             pushFollow(FOLLOW_4);
             rule__ParallelStatement__Group__1__Impl();
@@ -13772,20 +13907,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__1__Impl"
-    // InternalRailSL.g:4172:1: rule__ParallelStatement__Group__1__Impl : ( ':' ) ;
+    // InternalRailSL.g:4202:1: rule__ParallelStatement__Group__1__Impl : ( ':' ) ;
     public final void rule__ParallelStatement__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4176:1: ( ( ':' ) )
-            // InternalRailSL.g:4177:1: ( ':' )
+            // InternalRailSL.g:4206:1: ( ( ':' ) )
+            // InternalRailSL.g:4207:1: ( ':' )
             {
-            // InternalRailSL.g:4177:1: ( ':' )
-            // InternalRailSL.g:4178:2: ':'
+            // InternalRailSL.g:4207:1: ( ':' )
+            // InternalRailSL.g:4208:2: ':'
             {
              before(grammarAccess.getParallelStatementAccess().getColonKeyword_1()); 
-            match(input,104,FOLLOW_2); 
+            match(input,109,FOLLOW_2); 
              after(grammarAccess.getParallelStatementAccess().getColonKeyword_1()); 
 
             }
@@ -13809,14 +13944,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__2"
-    // InternalRailSL.g:4187:1: rule__ParallelStatement__Group__2 : rule__ParallelStatement__Group__2__Impl rule__ParallelStatement__Group__3 ;
+    // InternalRailSL.g:4217:1: rule__ParallelStatement__Group__2 : rule__ParallelStatement__Group__2__Impl rule__ParallelStatement__Group__3 ;
     public final void rule__ParallelStatement__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4191:1: ( rule__ParallelStatement__Group__2__Impl rule__ParallelStatement__Group__3 )
-            // InternalRailSL.g:4192:2: rule__ParallelStatement__Group__2__Impl rule__ParallelStatement__Group__3
+            // InternalRailSL.g:4221:1: ( rule__ParallelStatement__Group__2__Impl rule__ParallelStatement__Group__3 )
+            // InternalRailSL.g:4222:2: rule__ParallelStatement__Group__2__Impl rule__ParallelStatement__Group__3
             {
             pushFollow(FOLLOW_34);
             rule__ParallelStatement__Group__2__Impl();
@@ -13847,24 +13982,24 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__2__Impl"
-    // InternalRailSL.g:4199:1: rule__ParallelStatement__Group__2__Impl : ( ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* ) ) ;
+    // InternalRailSL.g:4229:1: rule__ParallelStatement__Group__2__Impl : ( ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* ) ) ;
     public final void rule__ParallelStatement__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4203:1: ( ( ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* ) ) )
-            // InternalRailSL.g:4204:1: ( ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* ) )
+            // InternalRailSL.g:4233:1: ( ( ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* ) ) )
+            // InternalRailSL.g:4234:1: ( ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* ) )
             {
-            // InternalRailSL.g:4204:1: ( ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* ) )
-            // InternalRailSL.g:4205:2: ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* )
+            // InternalRailSL.g:4234:1: ( ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* ) )
+            // InternalRailSL.g:4235:2: ( ( rule__ParallelStatement__BlocksAssignment_2 ) ) ( ( rule__ParallelStatement__BlocksAssignment_2 )* )
             {
-            // InternalRailSL.g:4205:2: ( ( rule__ParallelStatement__BlocksAssignment_2 ) )
-            // InternalRailSL.g:4206:3: ( rule__ParallelStatement__BlocksAssignment_2 )
+            // InternalRailSL.g:4235:2: ( ( rule__ParallelStatement__BlocksAssignment_2 ) )
+            // InternalRailSL.g:4236:3: ( rule__ParallelStatement__BlocksAssignment_2 )
             {
              before(grammarAccess.getParallelStatementAccess().getBlocksAssignment_2()); 
-            // InternalRailSL.g:4207:3: ( rule__ParallelStatement__BlocksAssignment_2 )
-            // InternalRailSL.g:4207:4: rule__ParallelStatement__BlocksAssignment_2
+            // InternalRailSL.g:4237:3: ( rule__ParallelStatement__BlocksAssignment_2 )
+            // InternalRailSL.g:4237:4: rule__ParallelStatement__BlocksAssignment_2
             {
             pushFollow(FOLLOW_6);
             rule__ParallelStatement__BlocksAssignment_2();
@@ -13878,11 +14013,11 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
             }
 
-            // InternalRailSL.g:4210:2: ( ( rule__ParallelStatement__BlocksAssignment_2 )* )
-            // InternalRailSL.g:4211:3: ( rule__ParallelStatement__BlocksAssignment_2 )*
+            // InternalRailSL.g:4240:2: ( ( rule__ParallelStatement__BlocksAssignment_2 )* )
+            // InternalRailSL.g:4241:3: ( rule__ParallelStatement__BlocksAssignment_2 )*
             {
              before(grammarAccess.getParallelStatementAccess().getBlocksAssignment_2()); 
-            // InternalRailSL.g:4212:3: ( rule__ParallelStatement__BlocksAssignment_2 )*
+            // InternalRailSL.g:4242:3: ( rule__ParallelStatement__BlocksAssignment_2 )*
             loop49:
             do {
                 int alt49=2;
@@ -13895,7 +14030,7 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
                 switch (alt49) {
             	case 1 :
-            	    // InternalRailSL.g:4212:4: rule__ParallelStatement__BlocksAssignment_2
+            	    // InternalRailSL.g:4242:4: rule__ParallelStatement__BlocksAssignment_2
             	    {
             	    pushFollow(FOLLOW_6);
             	    rule__ParallelStatement__BlocksAssignment_2();
@@ -13937,14 +14072,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__3"
-    // InternalRailSL.g:4221:1: rule__ParallelStatement__Group__3 : rule__ParallelStatement__Group__3__Impl rule__ParallelStatement__Group__4 ;
+    // InternalRailSL.g:4251:1: rule__ParallelStatement__Group__3 : rule__ParallelStatement__Group__3__Impl rule__ParallelStatement__Group__4 ;
     public final void rule__ParallelStatement__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4225:1: ( rule__ParallelStatement__Group__3__Impl rule__ParallelStatement__Group__4 )
-            // InternalRailSL.g:4226:2: rule__ParallelStatement__Group__3__Impl rule__ParallelStatement__Group__4
+            // InternalRailSL.g:4255:1: ( rule__ParallelStatement__Group__3__Impl rule__ParallelStatement__Group__4 )
+            // InternalRailSL.g:4256:2: rule__ParallelStatement__Group__3__Impl rule__ParallelStatement__Group__4
             {
             pushFollow(FOLLOW_7);
             rule__ParallelStatement__Group__3__Impl();
@@ -13975,21 +14110,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__3__Impl"
-    // InternalRailSL.g:4233:1: rule__ParallelStatement__Group__3__Impl : ( ( rule__ParallelStatement__Alternatives_3 ) ) ;
+    // InternalRailSL.g:4263:1: rule__ParallelStatement__Group__3__Impl : ( ( rule__ParallelStatement__Alternatives_3 ) ) ;
     public final void rule__ParallelStatement__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4237:1: ( ( ( rule__ParallelStatement__Alternatives_3 ) ) )
-            // InternalRailSL.g:4238:1: ( ( rule__ParallelStatement__Alternatives_3 ) )
+            // InternalRailSL.g:4267:1: ( ( ( rule__ParallelStatement__Alternatives_3 ) ) )
+            // InternalRailSL.g:4268:1: ( ( rule__ParallelStatement__Alternatives_3 ) )
             {
-            // InternalRailSL.g:4238:1: ( ( rule__ParallelStatement__Alternatives_3 ) )
-            // InternalRailSL.g:4239:2: ( rule__ParallelStatement__Alternatives_3 )
+            // InternalRailSL.g:4268:1: ( ( rule__ParallelStatement__Alternatives_3 ) )
+            // InternalRailSL.g:4269:2: ( rule__ParallelStatement__Alternatives_3 )
             {
              before(grammarAccess.getParallelStatementAccess().getAlternatives_3()); 
-            // InternalRailSL.g:4240:2: ( rule__ParallelStatement__Alternatives_3 )
-            // InternalRailSL.g:4240:3: rule__ParallelStatement__Alternatives_3
+            // InternalRailSL.g:4270:2: ( rule__ParallelStatement__Alternatives_3 )
+            // InternalRailSL.g:4270:3: rule__ParallelStatement__Alternatives_3
             {
             pushFollow(FOLLOW_2);
             rule__ParallelStatement__Alternatives_3();
@@ -14022,14 +14157,14 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__4"
-    // InternalRailSL.g:4248:1: rule__ParallelStatement__Group__4 : rule__ParallelStatement__Group__4__Impl ;
+    // InternalRailSL.g:4278:1: rule__ParallelStatement__Group__4 : rule__ParallelStatement__Group__4__Impl ;
     public final void rule__ParallelStatement__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4252:1: ( rule__ParallelStatement__Group__4__Impl )
-            // InternalRailSL.g:4253:2: rule__ParallelStatement__Group__4__Impl
+            // InternalRailSL.g:4282:1: ( rule__ParallelStatement__Group__4__Impl )
+            // InternalRailSL.g:4283:2: rule__ParallelStatement__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ParallelStatement__Group__4__Impl();
@@ -14055,20 +14190,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__Group__4__Impl"
-    // InternalRailSL.g:4259:1: rule__ParallelStatement__Group__4__Impl : ( '.' ) ;
+    // InternalRailSL.g:4289:1: rule__ParallelStatement__Group__4__Impl : ( '.' ) ;
     public final void rule__ParallelStatement__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4263:1: ( ( '.' ) )
-            // InternalRailSL.g:4264:1: ( '.' )
+            // InternalRailSL.g:4293:1: ( ( '.' ) )
+            // InternalRailSL.g:4294:1: ( '.' )
             {
-            // InternalRailSL.g:4264:1: ( '.' )
-            // InternalRailSL.g:4265:2: '.'
+            // InternalRailSL.g:4294:1: ( '.' )
+            // InternalRailSL.g:4295:2: '.'
             {
              before(grammarAccess.getParallelStatementAccess().getFullStopKeyword_4()); 
-            match(input,105,FOLLOW_2); 
+            match(input,110,FOLLOW_2); 
              after(grammarAccess.getParallelStatementAccess().getFullStopKeyword_4()); 
 
             }
@@ -14092,17 +14227,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__RailProgram__BlockAssignment"
-    // InternalRailSL.g:4275:1: rule__RailProgram__BlockAssignment : ( ruleBlock ) ;
+    // InternalRailSL.g:4305:1: rule__RailProgram__BlockAssignment : ( ruleBlock ) ;
     public final void rule__RailProgram__BlockAssignment() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4279:1: ( ( ruleBlock ) )
-            // InternalRailSL.g:4280:2: ( ruleBlock )
+            // InternalRailSL.g:4309:1: ( ( ruleBlock ) )
+            // InternalRailSL.g:4310:2: ( ruleBlock )
             {
-            // InternalRailSL.g:4280:2: ( ruleBlock )
-            // InternalRailSL.g:4281:3: ruleBlock
+            // InternalRailSL.g:4310:2: ( ruleBlock )
+            // InternalRailSL.g:4311:3: ruleBlock
             {
              before(grammarAccess.getRailProgramAccess().getBlockBlockParserRuleCall_0()); 
             pushFollow(FOLLOW_2);
@@ -14133,17 +14268,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__Block__StatementsAssignment_2"
-    // InternalRailSL.g:4290:1: rule__Block__StatementsAssignment_2 : ( ruleStatement ) ;
+    // InternalRailSL.g:4320:1: rule__Block__StatementsAssignment_2 : ( ruleStatement ) ;
     public final void rule__Block__StatementsAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4294:1: ( ( ruleStatement ) )
-            // InternalRailSL.g:4295:2: ( ruleStatement )
+            // InternalRailSL.g:4324:1: ( ( ruleStatement ) )
+            // InternalRailSL.g:4325:2: ( ruleStatement )
             {
-            // InternalRailSL.g:4295:2: ( ruleStatement )
-            // InternalRailSL.g:4296:3: ruleStatement
+            // InternalRailSL.g:4325:2: ( ruleStatement )
+            // InternalRailSL.g:4326:3: ruleStatement
             {
              before(grammarAccess.getBlockAccess().getStatementsStatementParserRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -14174,17 +14309,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__RailLinesAssignment_2"
-    // InternalRailSL.g:4305:1: rule__LineStatement__RailLinesAssignment_2 : ( ruleRailLine ) ;
+    // InternalRailSL.g:4335:1: rule__LineStatement__RailLinesAssignment_2 : ( ruleRailLine ) ;
     public final void rule__LineStatement__RailLinesAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4309:1: ( ( ruleRailLine ) )
-            // InternalRailSL.g:4310:2: ( ruleRailLine )
+            // InternalRailSL.g:4339:1: ( ( ruleRailLine ) )
+            // InternalRailSL.g:4340:2: ( ruleRailLine )
             {
-            // InternalRailSL.g:4310:2: ( ruleRailLine )
-            // InternalRailSL.g:4311:3: ruleRailLine
+            // InternalRailSL.g:4340:2: ( ruleRailLine )
+            // InternalRailSL.g:4341:3: ruleRailLine
             {
              before(grammarAccess.getLineStatementAccess().getRailLinesRailLineEnumRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -14215,17 +14350,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__RailLinesAssignment_3_1"
-    // InternalRailSL.g:4320:1: rule__LineStatement__RailLinesAssignment_3_1 : ( ruleRailLine ) ;
+    // InternalRailSL.g:4350:1: rule__LineStatement__RailLinesAssignment_3_1 : ( ruleRailLine ) ;
     public final void rule__LineStatement__RailLinesAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4324:1: ( ( ruleRailLine ) )
-            // InternalRailSL.g:4325:2: ( ruleRailLine )
+            // InternalRailSL.g:4354:1: ( ( ruleRailLine ) )
+            // InternalRailSL.g:4355:2: ( ruleRailLine )
             {
-            // InternalRailSL.g:4325:2: ( ruleRailLine )
-            // InternalRailSL.g:4326:3: ruleRailLine
+            // InternalRailSL.g:4355:2: ( ruleRailLine )
+            // InternalRailSL.g:4356:3: ruleRailLine
             {
              before(grammarAccess.getLineStatementAccess().getRailLinesRailLineEnumRuleCall_3_1_0()); 
             pushFollow(FOLLOW_2);
@@ -14256,17 +14391,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__SpeedAssignment_5_0"
-    // InternalRailSL.g:4335:1: rule__LineStatement__SpeedAssignment_5_0 : ( ruleTrackSpeedStop ) ;
+    // InternalRailSL.g:4365:1: rule__LineStatement__SpeedAssignment_5_0 : ( ruleTrackSpeedStop ) ;
     public final void rule__LineStatement__SpeedAssignment_5_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4339:1: ( ( ruleTrackSpeedStop ) )
-            // InternalRailSL.g:4340:2: ( ruleTrackSpeedStop )
+            // InternalRailSL.g:4369:1: ( ( ruleTrackSpeedStop ) )
+            // InternalRailSL.g:4370:2: ( ruleTrackSpeedStop )
             {
-            // InternalRailSL.g:4340:2: ( ruleTrackSpeedStop )
-            // InternalRailSL.g:4341:3: ruleTrackSpeedStop
+            // InternalRailSL.g:4370:2: ( ruleTrackSpeedStop )
+            // InternalRailSL.g:4371:3: ruleTrackSpeedStop
             {
              before(grammarAccess.getLineStatementAccess().getSpeedTrackSpeedStopEnumRuleCall_5_0_0()); 
             pushFollow(FOLLOW_2);
@@ -14297,17 +14432,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__SpeedAssignment_5_1_0"
-    // InternalRailSL.g:4350:1: rule__LineStatement__SpeedAssignment_5_1_0 : ( ruleTrackSpeedDrive ) ;
+    // InternalRailSL.g:4380:1: rule__LineStatement__SpeedAssignment_5_1_0 : ( ruleTrackSpeedDrive ) ;
     public final void rule__LineStatement__SpeedAssignment_5_1_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4354:1: ( ( ruleTrackSpeedDrive ) )
-            // InternalRailSL.g:4355:2: ( ruleTrackSpeedDrive )
+            // InternalRailSL.g:4384:1: ( ( ruleTrackSpeedDrive ) )
+            // InternalRailSL.g:4385:2: ( ruleTrackSpeedDrive )
             {
-            // InternalRailSL.g:4355:2: ( ruleTrackSpeedDrive )
-            // InternalRailSL.g:4356:3: ruleTrackSpeedDrive
+            // InternalRailSL.g:4385:2: ( ruleTrackSpeedDrive )
+            // InternalRailSL.g:4386:3: ruleTrackSpeedDrive
             {
              before(grammarAccess.getLineStatementAccess().getSpeedTrackSpeedDriveEnumRuleCall_5_1_0_0()); 
             pushFollow(FOLLOW_2);
@@ -14338,24 +14473,24 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LineStatement__ReverseAssignment_5_1_1"
-    // InternalRailSL.g:4365:1: rule__LineStatement__ReverseAssignment_5_1_1 : ( ( 'reverse' ) ) ;
+    // InternalRailSL.g:4395:1: rule__LineStatement__ReverseAssignment_5_1_1 : ( ( 'reverse' ) ) ;
     public final void rule__LineStatement__ReverseAssignment_5_1_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4369:1: ( ( ( 'reverse' ) ) )
-            // InternalRailSL.g:4370:2: ( ( 'reverse' ) )
+            // InternalRailSL.g:4399:1: ( ( ( 'reverse' ) ) )
+            // InternalRailSL.g:4400:2: ( ( 'reverse' ) )
             {
-            // InternalRailSL.g:4370:2: ( ( 'reverse' ) )
-            // InternalRailSL.g:4371:3: ( 'reverse' )
-            {
-             before(grammarAccess.getLineStatementAccess().getReverseReverseKeyword_5_1_1_0()); 
-            // InternalRailSL.g:4372:3: ( 'reverse' )
-            // InternalRailSL.g:4373:4: 'reverse'
+            // InternalRailSL.g:4400:2: ( ( 'reverse' ) )
+            // InternalRailSL.g:4401:3: ( 'reverse' )
             {
              before(grammarAccess.getLineStatementAccess().getReverseReverseKeyword_5_1_1_0()); 
-            match(input,117,FOLLOW_2); 
+            // InternalRailSL.g:4402:3: ( 'reverse' )
+            // InternalRailSL.g:4403:4: 'reverse'
+            {
+             before(grammarAccess.getLineStatementAccess().getReverseReverseKeyword_5_1_1_0()); 
+            match(input,122,FOLLOW_2); 
              after(grammarAccess.getLineStatementAccess().getReverseReverseKeyword_5_1_1_0()); 
 
             }
@@ -14383,17 +14518,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__SegmentsAssignment_2"
-    // InternalRailSL.g:4384:1: rule__TrackStatement__SegmentsAssignment_2 : ( ruleRailSegment ) ;
+    // InternalRailSL.g:4414:1: rule__TrackStatement__SegmentsAssignment_2 : ( ruleRailSegment ) ;
     public final void rule__TrackStatement__SegmentsAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4388:1: ( ( ruleRailSegment ) )
-            // InternalRailSL.g:4389:2: ( ruleRailSegment )
+            // InternalRailSL.g:4418:1: ( ( ruleRailSegment ) )
+            // InternalRailSL.g:4419:2: ( ruleRailSegment )
             {
-            // InternalRailSL.g:4389:2: ( ruleRailSegment )
-            // InternalRailSL.g:4390:3: ruleRailSegment
+            // InternalRailSL.g:4419:2: ( ruleRailSegment )
+            // InternalRailSL.g:4420:3: ruleRailSegment
             {
              before(grammarAccess.getTrackStatementAccess().getSegmentsRailSegmentEnumRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -14424,17 +14559,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__SegmentsAssignment_3_1"
-    // InternalRailSL.g:4399:1: rule__TrackStatement__SegmentsAssignment_3_1 : ( ruleRailSegment ) ;
+    // InternalRailSL.g:4429:1: rule__TrackStatement__SegmentsAssignment_3_1 : ( ruleRailSegment ) ;
     public final void rule__TrackStatement__SegmentsAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4403:1: ( ( ruleRailSegment ) )
-            // InternalRailSL.g:4404:2: ( ruleRailSegment )
+            // InternalRailSL.g:4433:1: ( ( ruleRailSegment ) )
+            // InternalRailSL.g:4434:2: ( ruleRailSegment )
             {
-            // InternalRailSL.g:4404:2: ( ruleRailSegment )
-            // InternalRailSL.g:4405:3: ruleRailSegment
+            // InternalRailSL.g:4434:2: ( ruleRailSegment )
+            // InternalRailSL.g:4435:3: ruleRailSegment
             {
              before(grammarAccess.getTrackStatementAccess().getSegmentsRailSegmentEnumRuleCall_3_1_0()); 
             pushFollow(FOLLOW_2);
@@ -14465,17 +14600,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__SpeedAssignment_5_0"
-    // InternalRailSL.g:4414:1: rule__TrackStatement__SpeedAssignment_5_0 : ( ruleTrackSpeedStop ) ;
+    // InternalRailSL.g:4444:1: rule__TrackStatement__SpeedAssignment_5_0 : ( ruleTrackSpeedStop ) ;
     public final void rule__TrackStatement__SpeedAssignment_5_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4418:1: ( ( ruleTrackSpeedStop ) )
-            // InternalRailSL.g:4419:2: ( ruleTrackSpeedStop )
+            // InternalRailSL.g:4448:1: ( ( ruleTrackSpeedStop ) )
+            // InternalRailSL.g:4449:2: ( ruleTrackSpeedStop )
             {
-            // InternalRailSL.g:4419:2: ( ruleTrackSpeedStop )
-            // InternalRailSL.g:4420:3: ruleTrackSpeedStop
+            // InternalRailSL.g:4449:2: ( ruleTrackSpeedStop )
+            // InternalRailSL.g:4450:3: ruleTrackSpeedStop
             {
              before(grammarAccess.getTrackStatementAccess().getSpeedTrackSpeedStopEnumRuleCall_5_0_0()); 
             pushFollow(FOLLOW_2);
@@ -14506,17 +14641,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__SpeedAssignment_5_1_0"
-    // InternalRailSL.g:4429:1: rule__TrackStatement__SpeedAssignment_5_1_0 : ( ruleTrackSpeedDrive ) ;
+    // InternalRailSL.g:4459:1: rule__TrackStatement__SpeedAssignment_5_1_0 : ( ruleTrackSpeedDrive ) ;
     public final void rule__TrackStatement__SpeedAssignment_5_1_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4433:1: ( ( ruleTrackSpeedDrive ) )
-            // InternalRailSL.g:4434:2: ( ruleTrackSpeedDrive )
+            // InternalRailSL.g:4463:1: ( ( ruleTrackSpeedDrive ) )
+            // InternalRailSL.g:4464:2: ( ruleTrackSpeedDrive )
             {
-            // InternalRailSL.g:4434:2: ( ruleTrackSpeedDrive )
-            // InternalRailSL.g:4435:3: ruleTrackSpeedDrive
+            // InternalRailSL.g:4464:2: ( ruleTrackSpeedDrive )
+            // InternalRailSL.g:4465:3: ruleTrackSpeedDrive
             {
              before(grammarAccess.getTrackStatementAccess().getSpeedTrackSpeedDriveEnumRuleCall_5_1_0_0()); 
             pushFollow(FOLLOW_2);
@@ -14547,24 +14682,24 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackStatement__ReverseAssignment_5_1_1"
-    // InternalRailSL.g:4444:1: rule__TrackStatement__ReverseAssignment_5_1_1 : ( ( 'reverse' ) ) ;
+    // InternalRailSL.g:4474:1: rule__TrackStatement__ReverseAssignment_5_1_1 : ( ( 'reverse' ) ) ;
     public final void rule__TrackStatement__ReverseAssignment_5_1_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4448:1: ( ( ( 'reverse' ) ) )
-            // InternalRailSL.g:4449:2: ( ( 'reverse' ) )
+            // InternalRailSL.g:4478:1: ( ( ( 'reverse' ) ) )
+            // InternalRailSL.g:4479:2: ( ( 'reverse' ) )
             {
-            // InternalRailSL.g:4449:2: ( ( 'reverse' ) )
-            // InternalRailSL.g:4450:3: ( 'reverse' )
-            {
-             before(grammarAccess.getTrackStatementAccess().getReverseReverseKeyword_5_1_1_0()); 
-            // InternalRailSL.g:4451:3: ( 'reverse' )
-            // InternalRailSL.g:4452:4: 'reverse'
+            // InternalRailSL.g:4479:2: ( ( 'reverse' ) )
+            // InternalRailSL.g:4480:3: ( 'reverse' )
             {
              before(grammarAccess.getTrackStatementAccess().getReverseReverseKeyword_5_1_1_0()); 
-            match(input,117,FOLLOW_2); 
+            // InternalRailSL.g:4481:3: ( 'reverse' )
+            // InternalRailSL.g:4482:4: 'reverse'
+            {
+             before(grammarAccess.getTrackStatementAccess().getReverseReverseKeyword_5_1_1_0()); 
+            match(input,122,FOLLOW_2); 
              after(grammarAccess.getTrackStatementAccess().getReverseReverseKeyword_5_1_1_0()); 
 
             }
@@ -14592,17 +14727,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__PointsAssignment_2"
-    // InternalRailSL.g:4463:1: rule__PointStatement__PointsAssignment_2 : ( RULE_INT ) ;
+    // InternalRailSL.g:4493:1: rule__PointStatement__PointsAssignment_2 : ( RULE_INT ) ;
     public final void rule__PointStatement__PointsAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4467:1: ( ( RULE_INT ) )
-            // InternalRailSL.g:4468:2: ( RULE_INT )
+            // InternalRailSL.g:4497:1: ( ( RULE_INT ) )
+            // InternalRailSL.g:4498:2: ( RULE_INT )
             {
-            // InternalRailSL.g:4468:2: ( RULE_INT )
-            // InternalRailSL.g:4469:3: RULE_INT
+            // InternalRailSL.g:4498:2: ( RULE_INT )
+            // InternalRailSL.g:4499:3: RULE_INT
             {
              before(grammarAccess.getPointStatementAccess().getPointsINTTerminalRuleCall_2_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -14629,17 +14764,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__PointsAssignment_3_1"
-    // InternalRailSL.g:4478:1: rule__PointStatement__PointsAssignment_3_1 : ( RULE_INT ) ;
+    // InternalRailSL.g:4508:1: rule__PointStatement__PointsAssignment_3_1 : ( RULE_INT ) ;
     public final void rule__PointStatement__PointsAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4482:1: ( ( RULE_INT ) )
-            // InternalRailSL.g:4483:2: ( RULE_INT )
+            // InternalRailSL.g:4512:1: ( ( RULE_INT ) )
+            // InternalRailSL.g:4513:2: ( RULE_INT )
             {
-            // InternalRailSL.g:4483:2: ( RULE_INT )
-            // InternalRailSL.g:4484:3: RULE_INT
+            // InternalRailSL.g:4513:2: ( RULE_INT )
+            // InternalRailSL.g:4514:3: RULE_INT
             {
              before(grammarAccess.getPointStatementAccess().getPointsINTTerminalRuleCall_3_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -14666,17 +14801,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__PointStatement__OrientationAssignment_5"
-    // InternalRailSL.g:4493:1: rule__PointStatement__OrientationAssignment_5 : ( rulePointOrientation ) ;
+    // InternalRailSL.g:4523:1: rule__PointStatement__OrientationAssignment_5 : ( rulePointOrientation ) ;
     public final void rule__PointStatement__OrientationAssignment_5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4497:1: ( ( rulePointOrientation ) )
-            // InternalRailSL.g:4498:2: ( rulePointOrientation )
+            // InternalRailSL.g:4527:1: ( ( rulePointOrientation ) )
+            // InternalRailSL.g:4528:2: ( rulePointOrientation )
             {
-            // InternalRailSL.g:4498:2: ( rulePointOrientation )
-            // InternalRailSL.g:4499:3: rulePointOrientation
+            // InternalRailSL.g:4528:2: ( rulePointOrientation )
+            // InternalRailSL.g:4529:3: rulePointOrientation
             {
              before(grammarAccess.getPointStatementAccess().getOrientationPointOrientationEnumRuleCall_5_0()); 
             pushFollow(FOLLOW_2);
@@ -14707,17 +14842,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeWaitStatement__TimeAssignment_2"
-    // InternalRailSL.g:4508:1: rule__TimeWaitStatement__TimeAssignment_2 : ( RULE_INT ) ;
+    // InternalRailSL.g:4538:1: rule__TimeWaitStatement__TimeAssignment_2 : ( RULE_INT ) ;
     public final void rule__TimeWaitStatement__TimeAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4512:1: ( ( RULE_INT ) )
-            // InternalRailSL.g:4513:2: ( RULE_INT )
+            // InternalRailSL.g:4542:1: ( ( RULE_INT ) )
+            // InternalRailSL.g:4543:2: ( RULE_INT )
             {
-            // InternalRailSL.g:4513:2: ( RULE_INT )
-            // InternalRailSL.g:4514:3: RULE_INT
+            // InternalRailSL.g:4543:2: ( RULE_INT )
+            // InternalRailSL.g:4544:3: RULE_INT
             {
              before(grammarAccess.getTimeWaitStatementAccess().getTimeINTTerminalRuleCall_2_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -14744,17 +14879,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__ContactAssignment_2"
-    // InternalRailSL.g:4523:1: rule__ContactWaitStatement__ContactAssignment_2 : ( ruleContactPosition ) ;
+    // InternalRailSL.g:4553:1: rule__ContactWaitStatement__ContactAssignment_2 : ( ruleContactPosition ) ;
     public final void rule__ContactWaitStatement__ContactAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4527:1: ( ( ruleContactPosition ) )
-            // InternalRailSL.g:4528:2: ( ruleContactPosition )
+            // InternalRailSL.g:4557:1: ( ( ruleContactPosition ) )
+            // InternalRailSL.g:4558:2: ( ruleContactPosition )
             {
-            // InternalRailSL.g:4528:2: ( ruleContactPosition )
-            // InternalRailSL.g:4529:3: ruleContactPosition
+            // InternalRailSL.g:4558:2: ( ruleContactPosition )
+            // InternalRailSL.g:4559:3: ruleContactPosition
             {
              before(grammarAccess.getContactWaitStatementAccess().getContactContactPositionEnumRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -14785,17 +14920,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__SegmentAssignment_5"
-    // InternalRailSL.g:4538:1: rule__ContactWaitStatement__SegmentAssignment_5 : ( ruleRailSegment ) ;
+    // InternalRailSL.g:4568:1: rule__ContactWaitStatement__SegmentAssignment_5 : ( ruleRailSegment ) ;
     public final void rule__ContactWaitStatement__SegmentAssignment_5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4542:1: ( ( ruleRailSegment ) )
-            // InternalRailSL.g:4543:2: ( ruleRailSegment )
+            // InternalRailSL.g:4572:1: ( ( ruleRailSegment ) )
+            // InternalRailSL.g:4573:2: ( ruleRailSegment )
             {
-            // InternalRailSL.g:4543:2: ( ruleRailSegment )
-            // InternalRailSL.g:4544:3: ruleRailSegment
+            // InternalRailSL.g:4573:2: ( ruleRailSegment )
+            // InternalRailSL.g:4574:3: ruleRailSegment
             {
              before(grammarAccess.getContactWaitStatementAccess().getSegmentRailSegmentEnumRuleCall_5_0()); 
             pushFollow(FOLLOW_2);
@@ -14826,17 +14961,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactWaitStatement__EventAssignment_7"
-    // InternalRailSL.g:4553:1: rule__ContactWaitStatement__EventAssignment_7 : ( ruleContactEvent ) ;
+    // InternalRailSL.g:4583:1: rule__ContactWaitStatement__EventAssignment_7 : ( ruleContactEvent ) ;
     public final void rule__ContactWaitStatement__EventAssignment_7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4557:1: ( ( ruleContactEvent ) )
-            // InternalRailSL.g:4558:2: ( ruleContactEvent )
+            // InternalRailSL.g:4587:1: ( ( ruleContactEvent ) )
+            // InternalRailSL.g:4588:2: ( ruleContactEvent )
             {
-            // InternalRailSL.g:4558:2: ( ruleContactEvent )
-            // InternalRailSL.g:4559:3: ruleContactEvent
+            // InternalRailSL.g:4588:2: ( ruleContactEvent )
+            // InternalRailSL.g:4589:3: ruleContactEvent
             {
              before(grammarAccess.getContactWaitStatementAccess().getEventContactEventEnumRuleCall_7_0()); 
             pushFollow(FOLLOW_2);
@@ -14867,17 +15002,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__CrossingStatement__ModeAssignment_0"
-    // InternalRailSL.g:4568:1: rule__CrossingStatement__ModeAssignment_0 : ( ruleCrossingMode ) ;
+    // InternalRailSL.g:4598:1: rule__CrossingStatement__ModeAssignment_0 : ( ruleCrossingMode ) ;
     public final void rule__CrossingStatement__ModeAssignment_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4572:1: ( ( ruleCrossingMode ) )
-            // InternalRailSL.g:4573:2: ( ruleCrossingMode )
+            // InternalRailSL.g:4602:1: ( ( ruleCrossingMode ) )
+            // InternalRailSL.g:4603:2: ( ruleCrossingMode )
             {
-            // InternalRailSL.g:4573:2: ( ruleCrossingMode )
-            // InternalRailSL.g:4574:3: ruleCrossingMode
+            // InternalRailSL.g:4603:2: ( ruleCrossingMode )
+            // InternalRailSL.g:4604:3: ruleCrossingMode
             {
              before(grammarAccess.getCrossingStatementAccess().getModeCrossingModeEnumRuleCall_0_0()); 
             pushFollow(FOLLOW_2);
@@ -14908,17 +15043,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__LightsAssignment_2"
-    // InternalRailSL.g:4583:1: rule__LightStatement__LightsAssignment_2 : ( RULE_INT ) ;
+    // InternalRailSL.g:4613:1: rule__LightStatement__LightsAssignment_2 : ( RULE_INT ) ;
     public final void rule__LightStatement__LightsAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4587:1: ( ( RULE_INT ) )
-            // InternalRailSL.g:4588:2: ( RULE_INT )
+            // InternalRailSL.g:4617:1: ( ( RULE_INT ) )
+            // InternalRailSL.g:4618:2: ( RULE_INT )
             {
-            // InternalRailSL.g:4588:2: ( RULE_INT )
-            // InternalRailSL.g:4589:3: RULE_INT
+            // InternalRailSL.g:4618:2: ( RULE_INT )
+            // InternalRailSL.g:4619:3: RULE_INT
             {
              before(grammarAccess.getLightStatementAccess().getLightsINTTerminalRuleCall_2_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -14945,17 +15080,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__LightsAssignment_3_1"
-    // InternalRailSL.g:4598:1: rule__LightStatement__LightsAssignment_3_1 : ( RULE_INT ) ;
+    // InternalRailSL.g:4628:1: rule__LightStatement__LightsAssignment_3_1 : ( RULE_INT ) ;
     public final void rule__LightStatement__LightsAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4602:1: ( ( RULE_INT ) )
-            // InternalRailSL.g:4603:2: ( RULE_INT )
+            // InternalRailSL.g:4632:1: ( ( RULE_INT ) )
+            // InternalRailSL.g:4633:2: ( RULE_INT )
             {
-            // InternalRailSL.g:4603:2: ( RULE_INT )
-            // InternalRailSL.g:4604:3: RULE_INT
+            // InternalRailSL.g:4633:2: ( RULE_INT )
+            // InternalRailSL.g:4634:3: RULE_INT
             {
              before(grammarAccess.getLightStatementAccess().getLightsINTTerminalRuleCall_3_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -14982,17 +15117,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__LightStatement__StateAssignment_4"
-    // InternalRailSL.g:4613:1: rule__LightStatement__StateAssignment_4 : ( ruleLightMode ) ;
+    // InternalRailSL.g:4643:1: rule__LightStatement__StateAssignment_4 : ( ruleLightMode ) ;
     public final void rule__LightStatement__StateAssignment_4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4617:1: ( ( ruleLightMode ) )
-            // InternalRailSL.g:4618:2: ( ruleLightMode )
+            // InternalRailSL.g:4647:1: ( ( ruleLightMode ) )
+            // InternalRailSL.g:4648:2: ( ruleLightMode )
             {
-            // InternalRailSL.g:4618:2: ( ruleLightMode )
-            // InternalRailSL.g:4619:3: ruleLightMode
+            // InternalRailSL.g:4648:2: ( ruleLightMode )
+            // InternalRailSL.g:4649:3: ruleLightMode
             {
              before(grammarAccess.getLightStatementAccess().getStateLightModeEnumRuleCall_4_0()); 
             pushFollow(FOLLOW_2);
@@ -15023,17 +15158,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__BellStatement__MuterAssignment_0"
-    // InternalRailSL.g:4628:1: rule__BellStatement__MuterAssignment_0 : ( ruleMuteOP ) ;
+    // InternalRailSL.g:4658:1: rule__BellStatement__MuterAssignment_0 : ( ruleMuteOP ) ;
     public final void rule__BellStatement__MuterAssignment_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4632:1: ( ( ruleMuteOP ) )
-            // InternalRailSL.g:4633:2: ( ruleMuteOP )
+            // InternalRailSL.g:4662:1: ( ( ruleMuteOP ) )
+            // InternalRailSL.g:4663:2: ( ruleMuteOP )
             {
-            // InternalRailSL.g:4633:2: ( ruleMuteOP )
-            // InternalRailSL.g:4634:3: ruleMuteOP
+            // InternalRailSL.g:4663:2: ( ruleMuteOP )
+            // InternalRailSL.g:4664:3: ruleMuteOP
             {
              before(grammarAccess.getBellStatementAccess().getMuterMuteOPEnumRuleCall_0_0()); 
             pushFollow(FOLLOW_2);
@@ -15064,17 +15199,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalStatement__LinesAssignment_2"
-    // InternalRailSL.g:4643:1: rule__ConditionalStatement__LinesAssignment_2 : ( ruleConditionalLine ) ;
+    // InternalRailSL.g:4673:1: rule__ConditionalStatement__LinesAssignment_2 : ( ruleConditionalLine ) ;
     public final void rule__ConditionalStatement__LinesAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4647:1: ( ( ruleConditionalLine ) )
-            // InternalRailSL.g:4648:2: ( ruleConditionalLine )
+            // InternalRailSL.g:4677:1: ( ( ruleConditionalLine ) )
+            // InternalRailSL.g:4678:2: ( ruleConditionalLine )
             {
-            // InternalRailSL.g:4648:2: ( ruleConditionalLine )
-            // InternalRailSL.g:4649:3: ruleConditionalLine
+            // InternalRailSL.g:4678:2: ( ruleConditionalLine )
+            // InternalRailSL.g:4679:3: ruleConditionalLine
             {
              before(grammarAccess.getConditionalStatementAccess().getLinesConditionalLineParserRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -15105,17 +15240,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__ContactAssignment_1"
-    // InternalRailSL.g:4658:1: rule__ContactConditionalLine__ContactAssignment_1 : ( ruleContactPosition ) ;
+    // InternalRailSL.g:4688:1: rule__ContactConditionalLine__ContactAssignment_1 : ( ruleContactPosition ) ;
     public final void rule__ContactConditionalLine__ContactAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4662:1: ( ( ruleContactPosition ) )
-            // InternalRailSL.g:4663:2: ( ruleContactPosition )
+            // InternalRailSL.g:4692:1: ( ( ruleContactPosition ) )
+            // InternalRailSL.g:4693:2: ( ruleContactPosition )
             {
-            // InternalRailSL.g:4663:2: ( ruleContactPosition )
-            // InternalRailSL.g:4664:3: ruleContactPosition
+            // InternalRailSL.g:4693:2: ( ruleContactPosition )
+            // InternalRailSL.g:4694:3: ruleContactPosition
             {
              before(grammarAccess.getContactConditionalLineAccess().getContactContactPositionEnumRuleCall_1_0()); 
             pushFollow(FOLLOW_2);
@@ -15146,17 +15281,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__SegmentAssignment_4"
-    // InternalRailSL.g:4673:1: rule__ContactConditionalLine__SegmentAssignment_4 : ( ruleRailSegment ) ;
+    // InternalRailSL.g:4703:1: rule__ContactConditionalLine__SegmentAssignment_4 : ( ruleRailSegment ) ;
     public final void rule__ContactConditionalLine__SegmentAssignment_4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4677:1: ( ( ruleRailSegment ) )
-            // InternalRailSL.g:4678:2: ( ruleRailSegment )
+            // InternalRailSL.g:4707:1: ( ( ruleRailSegment ) )
+            // InternalRailSL.g:4708:2: ( ruleRailSegment )
             {
-            // InternalRailSL.g:4678:2: ( ruleRailSegment )
-            // InternalRailSL.g:4679:3: ruleRailSegment
+            // InternalRailSL.g:4708:2: ( ruleRailSegment )
+            // InternalRailSL.g:4709:3: ruleRailSegment
             {
              before(grammarAccess.getContactConditionalLineAccess().getSegmentRailSegmentEnumRuleCall_4_0()); 
             pushFollow(FOLLOW_2);
@@ -15187,17 +15322,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ContactConditionalLine__EventAssignment_6"
-    // InternalRailSL.g:4688:1: rule__ContactConditionalLine__EventAssignment_6 : ( ruleContactEvent ) ;
+    // InternalRailSL.g:4718:1: rule__ContactConditionalLine__EventAssignment_6 : ( ruleContactEvent ) ;
     public final void rule__ContactConditionalLine__EventAssignment_6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4692:1: ( ( ruleContactEvent ) )
-            // InternalRailSL.g:4693:2: ( ruleContactEvent )
+            // InternalRailSL.g:4722:1: ( ( ruleContactEvent ) )
+            // InternalRailSL.g:4723:2: ( ruleContactEvent )
             {
-            // InternalRailSL.g:4693:2: ( ruleContactEvent )
-            // InternalRailSL.g:4694:3: ruleContactEvent
+            // InternalRailSL.g:4723:2: ( ruleContactEvent )
+            // InternalRailSL.g:4724:3: ruleContactEvent
             {
              before(grammarAccess.getContactConditionalLineAccess().getEventContactEventEnumRuleCall_6_0()); 
             pushFollow(FOLLOW_2);
@@ -15228,17 +15363,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TimeConditionalLine__TimeAssignment_1"
-    // InternalRailSL.g:4703:1: rule__TimeConditionalLine__TimeAssignment_1 : ( RULE_INT ) ;
+    // InternalRailSL.g:4733:1: rule__TimeConditionalLine__TimeAssignment_1 : ( RULE_INT ) ;
     public final void rule__TimeConditionalLine__TimeAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4707:1: ( ( RULE_INT ) )
-            // InternalRailSL.g:4708:2: ( RULE_INT )
+            // InternalRailSL.g:4737:1: ( ( RULE_INT ) )
+            // InternalRailSL.g:4738:2: ( RULE_INT )
             {
-            // InternalRailSL.g:4708:2: ( RULE_INT )
-            // InternalRailSL.g:4709:3: RULE_INT
+            // InternalRailSL.g:4738:2: ( RULE_INT )
+            // InternalRailSL.g:4739:3: RULE_INT
             {
              before(grammarAccess.getTimeConditionalLineAccess().getTimeINTTerminalRuleCall_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -15264,32 +15399,32 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
     // $ANTLR end "rule__TimeConditionalLine__TimeAssignment_1"
 
 
-    // $ANTLR start "rule__ConditionalLine__ConditionAssignment_0"
-    // InternalRailSL.g:4718:1: rule__ConditionalLine__ConditionAssignment_0 : ( ( rule__ConditionalLine__ConditionAlternatives_0_0 ) ) ;
-    public final void rule__ConditionalLine__ConditionAssignment_0() throws RecognitionException {
+    // $ANTLR start "rule__ConditionalLine__ConditionsAssignment_0"
+    // InternalRailSL.g:4748:1: rule__ConditionalLine__ConditionsAssignment_0 : ( ( rule__ConditionalLine__ConditionsAlternatives_0_0 ) ) ;
+    public final void rule__ConditionalLine__ConditionsAssignment_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4722:1: ( ( ( rule__ConditionalLine__ConditionAlternatives_0_0 ) ) )
-            // InternalRailSL.g:4723:2: ( ( rule__ConditionalLine__ConditionAlternatives_0_0 ) )
+            // InternalRailSL.g:4752:1: ( ( ( rule__ConditionalLine__ConditionsAlternatives_0_0 ) ) )
+            // InternalRailSL.g:4753:2: ( ( rule__ConditionalLine__ConditionsAlternatives_0_0 ) )
             {
-            // InternalRailSL.g:4723:2: ( ( rule__ConditionalLine__ConditionAlternatives_0_0 ) )
-            // InternalRailSL.g:4724:3: ( rule__ConditionalLine__ConditionAlternatives_0_0 )
+            // InternalRailSL.g:4753:2: ( ( rule__ConditionalLine__ConditionsAlternatives_0_0 ) )
+            // InternalRailSL.g:4754:3: ( rule__ConditionalLine__ConditionsAlternatives_0_0 )
             {
-             before(grammarAccess.getConditionalLineAccess().getConditionAlternatives_0_0()); 
-            // InternalRailSL.g:4725:3: ( rule__ConditionalLine__ConditionAlternatives_0_0 )
-            // InternalRailSL.g:4725:4: rule__ConditionalLine__ConditionAlternatives_0_0
+             before(grammarAccess.getConditionalLineAccess().getConditionsAlternatives_0_0()); 
+            // InternalRailSL.g:4755:3: ( rule__ConditionalLine__ConditionsAlternatives_0_0 )
+            // InternalRailSL.g:4755:4: rule__ConditionalLine__ConditionsAlternatives_0_0
             {
             pushFollow(FOLLOW_2);
-            rule__ConditionalLine__ConditionAlternatives_0_0();
+            rule__ConditionalLine__ConditionsAlternatives_0_0();
 
             state._fsp--;
 
 
             }
 
-             after(grammarAccess.getConditionalLineAccess().getConditionAlternatives_0_0()); 
+             after(grammarAccess.getConditionalLineAccess().getConditionsAlternatives_0_0()); 
 
             }
 
@@ -15308,21 +15443,21 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
         }
         return ;
     }
-    // $ANTLR end "rule__ConditionalLine__ConditionAssignment_0"
+    // $ANTLR end "rule__ConditionalLine__ConditionsAssignment_0"
 
 
     // $ANTLR start "rule__ConditionalLine__StatementsAssignment_1"
-    // InternalRailSL.g:4733:1: rule__ConditionalLine__StatementsAssignment_1 : ( ruleStatement ) ;
+    // InternalRailSL.g:4763:1: rule__ConditionalLine__StatementsAssignment_1 : ( ruleStatement ) ;
     public final void rule__ConditionalLine__StatementsAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4737:1: ( ( ruleStatement ) )
-            // InternalRailSL.g:4738:2: ( ruleStatement )
+            // InternalRailSL.g:4767:1: ( ( ruleStatement ) )
+            // InternalRailSL.g:4768:2: ( ruleStatement )
             {
-            // InternalRailSL.g:4738:2: ( ruleStatement )
-            // InternalRailSL.g:4739:3: ruleStatement
+            // InternalRailSL.g:4768:2: ( ruleStatement )
+            // InternalRailSL.g:4769:3: ruleStatement
             {
              before(grammarAccess.getConditionalLineAccess().getStatementsStatementParserRuleCall_1_0()); 
             pushFollow(FOLLOW_2);
@@ -15353,17 +15488,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ConditionalLine__EndAssignment_2"
-    // InternalRailSL.g:4748:1: rule__ConditionalLine__EndAssignment_2 : ( ruleConditionalEnd ) ;
+    // InternalRailSL.g:4778:1: rule__ConditionalLine__EndAssignment_2 : ( ruleConditionalEnd ) ;
     public final void rule__ConditionalLine__EndAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4752:1: ( ( ruleConditionalEnd ) )
-            // InternalRailSL.g:4753:2: ( ruleConditionalEnd )
+            // InternalRailSL.g:4782:1: ( ( ruleConditionalEnd ) )
+            // InternalRailSL.g:4783:2: ( ruleConditionalEnd )
             {
-            // InternalRailSL.g:4753:2: ( ruleConditionalEnd )
-            // InternalRailSL.g:4754:3: ruleConditionalEnd
+            // InternalRailSL.g:4783:2: ( ruleConditionalEnd )
+            // InternalRailSL.g:4784:3: ruleConditionalEnd
             {
              before(grammarAccess.getConditionalLineAccess().getEndConditionalEndEnumRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -15394,17 +15529,17 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__ParallelStatement__BlocksAssignment_2"
-    // InternalRailSL.g:4763:1: rule__ParallelStatement__BlocksAssignment_2 : ( ruleBlock ) ;
+    // InternalRailSL.g:4793:1: rule__ParallelStatement__BlocksAssignment_2 : ( ruleBlock ) ;
     public final void rule__ParallelStatement__BlocksAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:4767:1: ( ( ruleBlock ) )
-            // InternalRailSL.g:4768:2: ( ruleBlock )
+            // InternalRailSL.g:4797:1: ( ( ruleBlock ) )
+            // InternalRailSL.g:4798:2: ( ruleBlock )
             {
-            // InternalRailSL.g:4768:2: ( ruleBlock )
-            // InternalRailSL.g:4769:3: ruleBlock
+            // InternalRailSL.g:4798:2: ( ruleBlock )
+            // InternalRailSL.g:4799:3: ruleBlock
             {
              before(grammarAccess.getParallelStatementAccess().getBlocksBlockParserRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -15440,36 +15575,36 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
     public static final BitSet FOLLOW_1 = new BitSet(new long[]{0x0000000000000000L});
     public static final BitSet FOLLOW_2 = new BitSet(new long[]{0x0000000000000002L});
-    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x0000000000000000L,0x0000010000000000L});
+    public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x0000000000000000L,0x0000200000000000L});
     public static final BitSet FOLLOW_4 = new BitSet(new long[]{0x00007F8033333000L});
     public static final BitSet FOLLOW_5 = new BitSet(new long[]{0x000000000000C000L});
     public static final BitSet FOLLOW_6 = new BitSet(new long[]{0x00007F8033333002L});
-    public static final BitSet FOLLOW_7 = new BitSet(new long[]{0x0000000000000000L,0x0000020000000000L});
-    public static final BitSet FOLLOW_8 = new BitSet(new long[]{0x0000000000000000L,0x0000040000000000L});
-    public static final BitSet FOLLOW_9 = new BitSet(new long[]{0x00E0000000000000L});
-    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x00000000000C0000L,0x0000080000000000L});
+    public static final BitSet FOLLOW_7 = new BitSet(new long[]{0x0000000000000000L,0x0000400000000000L});
+    public static final BitSet FOLLOW_8 = new BitSet(new long[]{0x0000000000000000L,0x0000800000000000L});
+    public static final BitSet FOLLOW_9 = new BitSet(new long[]{0x1FE0000000000000L});
+    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x00000000000C0000L,0x0001000000000000L});
     public static final BitSet FOLLOW_11 = new BitSet(new long[]{0x00000000000C0002L});
     public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x0000000300000800L});
-    public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000000000000000L,0x0020000000000000L});
-    public static final BitSet FOLLOW_14 = new BitSet(new long[]{0x0000000000000000L,0x0000100000000000L});
-    public static final BitSet FOLLOW_15 = new BitSet(new long[]{0xFF00000000000000L,0x000000FFFFFFFFFFL});
-    public static final BitSet FOLLOW_16 = new BitSet(new long[]{0x0000000000000000L,0x0000200000000000L});
+    public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000000000000000L,0x0400000000000000L});
+    public static final BitSet FOLLOW_14 = new BitSet(new long[]{0x0000000000000000L,0x0002000000000000L});
+    public static final BitSet FOLLOW_15 = new BitSet(new long[]{0xE000000000000000L,0x00001FFFFFFFFFFFL});
+    public static final BitSet FOLLOW_16 = new BitSet(new long[]{0x0000000000000000L,0x0004000000000000L});
     public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x0000000000000010L});
     public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000000C00000000L});
-    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000000000000010L,0x0000400000000000L});
+    public static final BitSet FOLLOW_19 = new BitSet(new long[]{0x0000000000000010L,0x0008000000000000L});
     public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0000000000C00000L});
     public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x0000000008000000L});
     public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x0000004000800000L});
-    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000000000000L,0x0000800000000000L});
-    public static final BitSet FOLLOW_24 = new BitSet(new long[]{0xFF00000000000000L,0x000100FFFFFFFFFFL});
-    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000000000000000L,0x0002000000000000L});
+    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000000000000L,0x0010000000000000L});
+    public static final BitSet FOLLOW_24 = new BitSet(new long[]{0xE000000000000000L,0x00201FFFFFFFFFFFL});
+    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000000000000000L,0x0040000000000000L});
     public static final BitSet FOLLOW_26 = new BitSet(new long[]{0x0000003000000000L});
-    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x0000000000000000L,0x0004000000000000L});
-    public static final BitSet FOLLOW_28 = new BitSet(new long[]{0x0000000000000000L,0x0008000000000000L});
+    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x0000000000000000L,0x0080000000000000L});
+    public static final BitSet FOLLOW_28 = new BitSet(new long[]{0x0000000000000000L,0x0100000000000000L});
     public static final BitSet FOLLOW_29 = new BitSet(new long[]{0x00018000000C0000L});
-    public static final BitSet FOLLOW_30 = new BitSet(new long[]{0x0000000000000000L,0x0010000000000000L});
-    public static final BitSet FOLLOW_31 = new BitSet(new long[]{0x000000000C000010L,0x0000400000000000L});
-    public static final BitSet FOLLOW_32 = new BitSet(new long[]{0x000000000C000012L,0x0000400000000000L});
+    public static final BitSet FOLLOW_30 = new BitSet(new long[]{0x0000000000000000L,0x0200000000000000L});
+    public static final BitSet FOLLOW_31 = new BitSet(new long[]{0x000000000C000010L,0x0008000000000000L});
+    public static final BitSet FOLLOW_32 = new BitSet(new long[]{0x000000000C000012L,0x0008000000000000L});
     public static final BitSet FOLLOW_33 = new BitSet(new long[]{0x001E000000000000L});
     public static final BitSet FOLLOW_34 = new BitSet(new long[]{0x00000000C0000000L});
 

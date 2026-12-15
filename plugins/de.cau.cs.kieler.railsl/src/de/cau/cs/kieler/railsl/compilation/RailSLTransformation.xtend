@@ -15,31 +15,45 @@ package de.cau.cs.kieler.railsl.compilation
 
 import com.google.inject.Inject
 import de.cau.cs.kieler.annotations.extensions.AnnotationsExtensions
+import de.cau.cs.kieler.kexpressions.Expression
+import de.cau.cs.kieler.kexpressions.KExpressionsFactory
+import de.cau.cs.kieler.kexpressions.OperatorType
 import de.cau.cs.kieler.kexpressions.PriorityProtocol
+import de.cau.cs.kieler.kexpressions.ValueType
 import de.cau.cs.kieler.kexpressions.ValuedObject
+import de.cau.cs.kieler.kexpressions.ValuedObjectReference
 import de.cau.cs.kieler.kexpressions.extensions.KExpressionsCreateExtensions
 import de.cau.cs.kieler.kexpressions.extensions.KExpressionsDeclarationExtensions
 import de.cau.cs.kieler.kexpressions.extensions.KExpressionsValuedObjectExtensions
+import de.cau.cs.kieler.kexpressions.keffects.KEffectsFactory
 import de.cau.cs.kieler.kexpressions.keffects.extensions.KEffectsExtensions
 import de.cau.cs.kieler.kicool.compilation.Processor
 import de.cau.cs.kieler.kicool.compilation.ProcessorType
 import de.cau.cs.kieler.kicool.kitt.tracing.Traceable
 import de.cau.cs.kieler.railsl.extensions.RailSLExtensions
+import de.cau.cs.kieler.railsl.railSL.BellStatement
 import de.cau.cs.kieler.railsl.railSL.Block
-import de.cau.cs.kieler.railsl.railSL.BlockEnd
+import de.cau.cs.kieler.railsl.railSL.ConditionalEnd
+import de.cau.cs.kieler.railsl.railSL.ConditionalLine
 import de.cau.cs.kieler.railsl.railSL.ConditionalStatement
+import de.cau.cs.kieler.railsl.railSL.ContactConditionalLine
 import de.cau.cs.kieler.railsl.railSL.ContactEvent
 import de.cau.cs.kieler.railsl.railSL.ContactWaitStatement
 import de.cau.cs.kieler.railsl.railSL.CrossingStatement
 import de.cau.cs.kieler.railsl.railSL.LightStatement
+import de.cau.cs.kieler.railsl.railSL.LineStatement
+import de.cau.cs.kieler.railsl.railSL.MuteOP
 import de.cau.cs.kieler.railsl.railSL.ParallelStatement
 import de.cau.cs.kieler.railsl.railSL.PointStatement
+import de.cau.cs.kieler.railsl.railSL.RailLine
 import de.cau.cs.kieler.railsl.railSL.RailProgram
 import de.cau.cs.kieler.railsl.railSL.RailSegment
 import de.cau.cs.kieler.railsl.railSL.Statement
+import de.cau.cs.kieler.railsl.railSL.TimeConditionalLine
 import de.cau.cs.kieler.railsl.railSL.TimeWaitStatement
 import de.cau.cs.kieler.railsl.railSL.TrackStatement
 import de.cau.cs.kieler.sccharts.ControlflowRegion
+import de.cau.cs.kieler.sccharts.DelayType
 import de.cau.cs.kieler.sccharts.SCCharts
 import de.cau.cs.kieler.sccharts.SCChartsFactory
 import de.cau.cs.kieler.sccharts.State
@@ -48,16 +62,8 @@ import de.cau.cs.kieler.sccharts.extensions.SCChartsControlflowRegionExtensions
 import de.cau.cs.kieler.sccharts.extensions.SCChartsStateExtensions
 import de.cau.cs.kieler.sccharts.extensions.SCChartsTransitionExtensions
 import java.util.HashMap
-import de.cau.cs.kieler.kexpressions.KExpressionsFactory
-import de.cau.cs.kieler.kexpressions.ValueType
-import de.cau.cs.kieler.kexpressions.OperatorType
-import de.cau.cs.kieler.kexpressions.ValuedObjectReference
 import org.eclipse.emf.ecore.util.EcoreUtil
-import de.cau.cs.kieler.sccharts.DelayType
-import de.cau.cs.kieler.kexpressions.Expression
-import de.cau.cs.kieler.railsl.railSL.ConditionalEnd
-import de.cau.cs.kieler.railsl.railSL.ConditionalLine
-import de.cau.cs.kieler.kexpressions.keffects.KEffectsFactory
+import de.cau.cs.kieler.railsl.railSL.TrackSpeed
 
 /**
  * Transforms a RailSL model to an SCChart.
@@ -84,7 +90,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     override process() {
         val model = getModel
         val state = model.railSLtoSCChart
-        var test = valObjects
         val scc = SCChartsFactory.eINSTANCE.createSCCharts
         scc.rootStates += state
         
@@ -123,7 +128,9 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     /**
      * Maps variable names in the top-level SCChart to their corresponding @code{ValuedObjects}.
      */
-    static var valObjects = new HashMap<String, ValuedObject>()
+    static val valObjects = new HashMap<String, ValuedObject>()
+    
+    static val lineTrackMap = new HashMap<RailLine, RailSegment[]>()
 
     /**
      * The number of segments that exist in the railway installation.
@@ -256,6 +263,27 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         valObjects.put("closeGate", closeGate);
 
         // C O N S T A N T S
+        val KH_STTracks = #[RailSegment.KH_ST_0, RailSegment.KH_ST_6]
+        val KH_LNTracks = #[RailSegment.KH_LN_0, RailSegment.KH_LN_1, RailSegment.KH_LN_2, RailSegment.KH_LN_3, RailSegment.KH_LN_4, RailSegment.KH_LN_4, RailSegment.KH_LN_6, RailSegment.KH_LN_7, RailSegment.KH_LN_8]
+        val OC_STTracks = #[RailSegment.OC_ST_0, RailSegment.OC_ST_4]
+        val OC_LNTracks = #[RailSegment.OC_LN_0, RailSegment.OC_LN_1, RailSegment.OC_LN_2, RailSegment.OC_LN_3, RailSegment.OC_LN_4, RailSegment.OC_LN_5, RailSegment.OC_JCT_0]
+        val IC_STTracks = #[RailSegment.IC_ST_0, RailSegment.IC_ST_4]
+        val IC_LNTracks = #[RailSegment.IC_LN_0, RailSegment.IC_LN_1, RailSegment.IC_LN_2, RailSegment.IC_LN_3, RailSegment.IC_LN_4, RailSegment.IC_LN_5, RailSegment.IC_JCT_0]
+        val IO_Tracks = #[RailSegment.IO_LN_0, RailSegment.IO_LN_1, RailSegment.IO_LN_2]
+        val OI_Tracks = #[RailSegment.OI_LN_0, RailSegment.OI_LN_1, RailSegment.OI_LN_2]
+        
+        val KHTracks = KH_STTracks + KH_LNTracks
+        val OCTracks = OC_STTracks + OC_LNTracks
+        val ICTracks = IC_STTracks + IC_LNTracks
+        
+        lineTrackMap.put(RailLine.KH, KHTracks)
+        lineTrackMap.put(RailLine.KH_LN, KH_LNTracks)
+        lineTrackMap.put(RailLine.OC, OCTracks)
+        lineTrackMap.put(RailLine.OC_LN, OC_LNTracks)
+        lineTrackMap.put(RailLine.IC, ICTracks)
+        lineTrackMap.put(RailLine.IC_LN, IC_LNTracks)
+        lineTrackMap.put(RailLine.IO, IO_Tracks)
+        lineTrackMap.put(RailLine.OI, OI_Tracks)
         
         // track name constants
         var i = 0
@@ -322,14 +350,13 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         // A C T U A L   D I A G R A M   S Y N T H E S I S
         nextStateID = 0
         
-        //TODO top level loops might now work.
         val region = chart.createControlflowRegion("Controller")
         val initalState = region.createInitialState("init")
         val lastState = block.compile(region, initalState)
         if (lastState !== null) {
             lastState.setConnector(false)
             lastState.setFinal
-            lastState.label = "Done"
+            lastState.label = "done"
         }
         
         
@@ -389,12 +416,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
 
             lastState = newState
         }
-
-        if (block.end.equals(BlockEnd.LOOP)) {
-            lastState.setConnector(false)
-            lastState.createTransitionTo(startConnector)
-            return null // we shouldn't connect anything here
-        }
         
         return lastState
     }
@@ -426,6 +447,8 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             return lastState.makeContactWaitStatement(region, statement as ContactWaitStatement)
         } else if (statement instanceof TrackStatement) {
             return lastState.makeTrackStatement(region, statement as TrackStatement)
+        } else if (statement instanceof LineStatement) {
+            return lastState.makeLineStatement(region, statement as LineStatement)
         } else if (statement instanceof PointStatement) {
             return lastState.makePointStatement(region, statement as PointStatement)
         } else if (statement instanceof LightStatement) {
@@ -436,11 +459,26 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
             return lastState.makeParallelStatement(region, statement as ParallelStatement)  
         } else if (statement instanceof CrossingStatement) {
             return lastState.makeCrossingStatement(region, statement as CrossingStatement)
+        } else if (statement instanceof BellStatement) {
+            return lastState.makeMuteBellStatemen(region, statement as BellStatement)
         } else if (statement instanceof Block) {
             return compile(statement as Block, region, lastState)
         } else {
             throw new IllegalArgumentException("Statement needs to be one of the legal options, but is " + statement)
         }
+    }
+    
+    def State makeMuteBellStatemen(State startConnector, ControlflowRegion region, BellStatement bStatement) {
+        val muteBell = valObjects.get("muteBell")
+        
+        val finalConnector = region.createState("_MB" + getStateID())
+        finalConnector.setConnector(true)
+        val transition = startConnector.createImmediateTransitionTo(finalConnector)
+        transition.addEffect(
+            muteBell.createAssignment(createBoolValue(bStatement.muter.equals(MuteOP.MUTE)))
+        )
+        
+        return finalConnector
     }
 
     def State makeCrossingStatement(State startConnector, ControlflowRegion region, CrossingStatement cStatement) {
@@ -470,12 +508,12 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         val regionState = startConnector
         regionState.setConnector(false)
         
+        //TODO: set to initial connector
         val branchRegion = regionState.createControlflowRegion("BRANCH_" + getRegionID())
         regionState.label = "BRANCH"
         
-        var lastSetConnector = branchRegion.createInitialState("init")
+        var lastInitConnector = branchRegion.createInitialState("init")
         val waitState = branchRegion.createState("wait")
-        //TODO: set to initial connector
         val doneState = branchRegion.createFinalState("done")
         
         // startContactValue state var
@@ -485,54 +523,85 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         startContactDecl.attach(EcoreUtil.copy(startContactCountObject))
         branchRegion.declarations.add(startContactDecl)
         
+        val clock = KExpressionsFactory.eINSTANCE.createValuedObject => [
+            name = "clk"
+        ]
+        val clockDeclaration = KExpressionsFactory.eINSTANCE.createVariableDeclaration => [
+            type = ValueType.CLOCK
+            valuedObjects += clock
+        ]
+        branchRegion.declarations.add(clockDeclaration)
+        
         // create states for each line and connect them accordingly
         var j = 0
         for (line : cStatement.lines) {
-            val contactRef = contacts.reference => [
-                    indices += valObjects.get(line.segment.toString()).reference
-                    indices += valObjects.get(line.contact + "Cont").reference
+            var Expression waitExpression
+            if (line.conditions instanceof ContactConditionalLine) {
+                val contactCondition = line.conditions as ContactConditionalLine
+                val contactRef = contacts.reference => [
+                    indices += valObjects.get(contactCondition.segment.toString()).reference
+                    indices += valObjects.get(contactCondition.contact + "Cont").reference
                     indices += createIntValue(1)
                 ]
              
-            val setCountConnector = branchRegion.createState("_SetCounter" + getStateID())
-            setCountConnector.setConnector(true)
-            val setTrans = lastSetConnector.createImmediateTransitionTo(setCountConnector)
-            
-            val i = j // lambda requires j to be immutable, so we use val
-            val startContactCountRef = startContactCountObject.reference => [
-                indices += createIntValue(i)
-            ]
-            
-            val assignment = KEffectsFactory.eINSTANCE.createAssignment
-            assignment.reference = startContactCountRef
-            assignment.expression = EcoreUtil.copy(contactRef)
-            setTrans.addEffect(assignment)
+                val setCountConnector = branchRegion.createState("_SetCounter" + getStateID())
+                setCountConnector.setConnector(true)
+                val setTrans = lastInitConnector.createImmediateTransitionTo(setCountConnector)
+                
+                val i = j // lambda requires j to be immutable, so we use val
+                val startContactCountRef = startContactCountObject.reference => [
+                    indices += createIntValue(i)
+                ]
+                
+                val assignment = KEffectsFactory.eINSTANCE.createAssignment
+                assignment.reference = startContactCountRef
+                assignment.expression = EcoreUtil.copy(contactRef)
+                setTrans.addEffect(assignment)
+                
+                lastInitConnector = setCountConnector
+                
+                waitExpression = createContactWaitExpression(true, contactRef, EcoreUtil.copy(startContactCountRef))
+                
+            } else if (line.conditions instanceof TimeConditionalLine) {
+                val timeCondition = line.conditions as TimeConditionalLine
+                
+                waitExpression = KExpressionsFactory.eINSTANCE.createOperatorExpression => [
+                operator = OperatorType.GEQ
+                    subExpressions += clock.reference
+                    subExpressions += KExpressionsFactory.eINSTANCE.createIntValue => [
+                        value = timeCondition.time * 1000
+                    ]
+                ]
+            } else {
+                throw new IllegalArgumentException("Illegal wait type " + line)
+            }
 
             
-            lastSetConnector = setCountConnector
+            
                 
             val alternativeConnector = branchRegion.createState("Alternative_" + j)
             alternativeConnector.setConnector(true)
             
             val altTrans = waitState.createTransitionTo(alternativeConnector)
-            altTrans.trigger = createContactWaitExpression(true, contactRef, EcoreUtil.copy(startContactCountRef))
+            altTrans.trigger = waitExpression
             altTrans.specificPriority = j + 1
             
             val finalBranchConnector = line.compile(branchRegion, alternativeConnector)
             
-            if (finalBranchConnector !== null) { // no infinite loop is inside this block (and why doesn't xtend support continue/break????
-                if (line.end.equals(ConditionalEnd.CONTINUE)) {
-                    finalBranchConnector.createImmediateTransitionTo(waitState)
-                } else { // DONE, meaning the branching terminates
-                    finalBranchConnector.createImmediateTransitionTo(doneState)
-                }
+            if (line.end.equals(ConditionalEnd.CONTINUE)) {
+                val loopTransition = finalBranchConnector.createImmediateTransitionTo(waitState)
+                loopTransition.addEffect(
+                    clock.createAssignment(createIntValue(0))
+                )
+                
+            } else { // DONE, meaning the branching terminates
+                finalBranchConnector.createImmediateTransitionTo(doneState)
             }
-            
             
             j++
         }
         
-        lastSetConnector.createImmediateTransitionTo(waitState)
+        lastInitConnector.createImmediateTransitionTo(waitState)
         
         val finalConnector = region.createState("done" + getStateID())
         finalConnector.setConnector(true)
@@ -588,16 +657,10 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         }
         return lastConnector
     }
-
-    /**
-     * Transforms an empty state into a track statement state.
-     * 
-     * This state sets one or multiple tracks to a certain setting.
-     * It will also update their signals accordingly.
-     */
-    def State makeTrackStatement(State startConnector, ControlflowRegion region, TrackStatement stStatement) {
+    
+    def State buildTrackStates(State startConnector, ControlflowRegion region, RailSegment[] segments, TrackSpeed tSpeed, boolean forward) {
         var speed = 0
-        switch (stStatement.speed) {
+        switch (tSpeed) {
         	case FULL: {
                 speed = SPEED_FULL
         	}
@@ -609,18 +672,17 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         	}
         }
         
-        val direction = parseDirection(stStatement)
         // Fetch variables tracks and signals from root SCChart
         val tracks = valObjects.get("trackSpeeds")
         var lastConnector = startConnector
         // Create a state for each segment to be set and connect them with immediate transitions
         // Each transition will trigger one field of each of the arrays to be set
-        for (segment : stStatement.segments) {
+        for (segment : segments) {
             var nextConnector = region.createState("_T" + getStateID())
             nextConnector.setConnector(true)
             var transition = lastConnector.createImmediateTransitionTo(nextConnector)
             // Set the track speed and direction
-            transition.addEffect(tracks.createAssignment(createIntValue((direction == 1 ? 1 : -1) * speed)) => [
+            transition.addEffect(tracks.createAssignment(createIntValue((forward ? 1 : -1) * speed)) => [
                 indices += valObjects.get(segment.toString()).reference
             ])
 
@@ -628,6 +690,31 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         }
         
         return lastConnector
+    }
+    
+    /**
+     * Transforms an empty state into a track statement state.
+     * 
+     * This state sets one or multiple tracks to a certain setting.
+     */
+    def State makeTrackStatement(State startConnector, ControlflowRegion region, TrackStatement stStatement) {
+        buildTrackStates(startConnector, region, stStatement.segments, stStatement.speed, stStatement.reverse)
+    }
+    
+    /**
+     * Transforms a railline to multiple set track connectors.
+     */
+    def State makeLineStatement(State startConnector, ControlflowRegion region, LineStatement lineStatement) {
+        var finalConnector = startConnector
+        
+        for (railLine : lineStatement.railLines) {
+            print(railLine.toString)
+            val segments = lineTrackMap.get(railLine)
+            finalConnector = buildTrackStates(finalConnector, region, segments, lineStatement.speed, lineStatement.reverse)
+            
+        }
+        
+        return finalConnector
     }
 
     /**

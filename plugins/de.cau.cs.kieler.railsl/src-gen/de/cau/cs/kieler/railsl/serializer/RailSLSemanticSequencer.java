@@ -139,7 +139,7 @@ public class RailSLSemanticSequencer extends AbstractDelegatingSemanticSequencer
 	 *     ConditionalLine returns ConditionalLine
 	 *
 	 * Constraint:
-	 *     ((condition=ContactConditionalLine | condition=TimeConditionalLine) statements+=Statement+ end=ConditionalEnd)
+	 *     ((conditions=ContactConditionalLine | conditions=TimeConditionalLine) statements+=Statement+ end=ConditionalEnd)
 	 * </pre>
 	 */
 	protected void sequence_ConditionalLine(ISerializationContext context, ConditionalLine semanticObject) {

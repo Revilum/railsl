@@ -31,6 +31,16 @@ public enum RailLine implements Enumerator
   KH(0, "KH", "KH"),
 
   /**
+   * The '<em><b>KH LN</b></em>' literal object.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #KH_LN_VALUE
+   * @generated
+   * @ordered
+   */
+  KH_LN(1, "KH_LN", "KH_LN"),
+
+  /**
    * The '<em><b>OC</b></em>' literal object.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -38,7 +48,17 @@ public enum RailLine implements Enumerator
    * @generated
    * @ordered
    */
-  OC(1, "OC", "OC"),
+  OC(2, "OC", "OC"),
+
+  /**
+   * The '<em><b>OC LN</b></em>' literal object.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #OC_LN_VALUE
+   * @generated
+   * @ordered
+   */
+  OC_LN(3, "OC_LN", "OC_LN"),
 
   /**
    * The '<em><b>IC</b></em>' literal object.
@@ -48,7 +68,37 @@ public enum RailLine implements Enumerator
    * @generated
    * @ordered
    */
-  IC(2, "IC", "IC");
+  IC(4, "IC", "IC"),
+
+  /**
+   * The '<em><b>IC LN</b></em>' literal object.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #IC_LN_VALUE
+   * @generated
+   * @ordered
+   */
+  IC_LN(5, "IC_LN", "IC_LN"),
+
+  /**
+   * The '<em><b>OI</b></em>' literal object.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #OI_VALUE
+   * @generated
+   * @ordered
+   */
+  OI(6, "OI", "OI"),
+
+  /**
+   * The '<em><b>IO</b></em>' literal object.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #IO_VALUE
+   * @generated
+   * @ordered
+   */
+  IO(7, "IO", "IO");
 
   /**
    * The '<em><b>KH</b></em>' literal value.
@@ -62,6 +112,17 @@ public enum RailLine implements Enumerator
   public static final int KH_VALUE = 0;
 
   /**
+   * The '<em><b>KH LN</b></em>' literal value.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #KH_LN
+   * @model
+   * @generated
+   * @ordered
+   */
+  public static final int KH_LN_VALUE = 1;
+
+  /**
    * The '<em><b>OC</b></em>' literal value.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -70,7 +131,18 @@ public enum RailLine implements Enumerator
    * @generated
    * @ordered
    */
-  public static final int OC_VALUE = 1;
+  public static final int OC_VALUE = 2;
+
+  /**
+   * The '<em><b>OC LN</b></em>' literal value.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #OC_LN
+   * @model
+   * @generated
+   * @ordered
+   */
+  public static final int OC_LN_VALUE = 3;
 
   /**
    * The '<em><b>IC</b></em>' literal value.
@@ -81,7 +153,40 @@ public enum RailLine implements Enumerator
    * @generated
    * @ordered
    */
-  public static final int IC_VALUE = 2;
+  public static final int IC_VALUE = 4;
+
+  /**
+   * The '<em><b>IC LN</b></em>' literal value.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #IC_LN
+   * @model
+   * @generated
+   * @ordered
+   */
+  public static final int IC_LN_VALUE = 5;
+
+  /**
+   * The '<em><b>OI</b></em>' literal value.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #OI
+   * @model
+   * @generated
+   * @ordered
+   */
+  public static final int OI_VALUE = 6;
+
+  /**
+   * The '<em><b>IO</b></em>' literal value.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #IO
+   * @model
+   * @generated
+   * @ordered
+   */
+  public static final int IO_VALUE = 7;
 
   /**
    * An array of all the '<em><b>Rail Line</b></em>' enumerators.
@@ -93,8 +198,13 @@ public enum RailLine implements Enumerator
     new RailLine[]
     {
       KH,
+      KH_LN,
       OC,
+      OC_LN,
       IC,
+      IC_LN,
+      OI,
+      IO,
     };
 
   /**
@@ -160,8 +270,13 @@ public enum RailLine implements Enumerator
     switch (value)
     {
       case KH_VALUE: return KH;
+      case KH_LN_VALUE: return KH_LN;
       case OC_VALUE: return OC;
+      case OC_LN_VALUE: return OC_LN;
       case IC_VALUE: return IC;
+      case IC_LN_VALUE: return IC_LN;
+      case OI_VALUE: return OI;
+      case IO_VALUE: return IO;
     }
     return null;
   }
