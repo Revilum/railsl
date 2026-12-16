@@ -118,12 +118,12 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     /**
      * The speed value for slow driving
      */
-    public static val SPEED_SLOW = 45;
+    public static val SPEED_SLOW = 90;
 
     /**
      * The speed value for full speed driving
      */
-    public static val SPEED_FULL = 120;
+    public static val SPEED_FULL = 240;
 
     /**
      * Maps variable names in the top-level SCChart to their corresponding @code{ValuedObjects}.
@@ -698,7 +698,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
      * This state sets one or multiple tracks to a certain setting.
      */
     def State makeTrackStatement(State startConnector, ControlflowRegion region, TrackStatement stStatement) {
-        buildTrackStates(startConnector, region, stStatement.segments, stStatement.speed, stStatement.reverse)
+        buildTrackStates(startConnector, region, stStatement.segments, stStatement.speed, !stStatement.reverse)
     }
     
     /**
@@ -708,9 +708,8 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         var finalConnector = startConnector
         
         for (railLine : lineStatement.railLines) {
-            print(railLine.toString)
             val segments = lineTrackMap.get(railLine)
-            finalConnector = buildTrackStates(finalConnector, region, segments, lineStatement.speed, lineStatement.reverse)
+            finalConnector = buildTrackStates(finalConnector, region, segments, lineStatement.speed, !lineStatement.reverse)
             
         }
         
