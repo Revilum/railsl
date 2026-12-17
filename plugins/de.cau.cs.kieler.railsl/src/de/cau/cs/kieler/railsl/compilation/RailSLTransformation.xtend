@@ -30,7 +30,6 @@ import de.cau.cs.kieler.kexpressions.keffects.extensions.KEffectsExtensions
 import de.cau.cs.kieler.kicool.compilation.Processor
 import de.cau.cs.kieler.kicool.compilation.ProcessorType
 import de.cau.cs.kieler.kicool.kitt.tracing.Traceable
-import de.cau.cs.kieler.railsl.extensions.RailSLExtensions
 import de.cau.cs.kieler.railsl.railSL.BellStatement
 import de.cau.cs.kieler.railsl.railSL.Block
 import de.cau.cs.kieler.railsl.railSL.ConditionalEnd
@@ -64,6 +63,7 @@ import de.cau.cs.kieler.sccharts.extensions.SCChartsTransitionExtensions
 import java.util.HashMap
 import org.eclipse.emf.ecore.util.EcoreUtil
 import de.cau.cs.kieler.railsl.railSL.TrackSpeed
+import de.cau.cs.kieler.railsl.railSL.CrossingMode
 
 /**
  * Transforms a RailSL model to an SCChart.
@@ -105,7 +105,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     @Inject extension KExpressionsValuedObjectExtensions
     @Inject extension KEffectsExtensions
     @Inject extension AnnotationsExtensions
-    @Inject extension RailSLExtensions
     @Inject extension SCChartsControlflowRegionExtensions
     @Inject extension SCChartsStateExtensions
     @Inject extension SCChartsActionExtensions
@@ -488,9 +487,11 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
 
         // Fetch variable closeGate from root SCChart
         val crossing = valObjects.get("closeGate")
+        
+        val closeGate = cStatement.mode.equals(CrossingMode.CLOSE)
 
         transition.addEffect(
-            crossing.createAssignment(createBoolValue(cStatement.parseCrossingSetting))
+            crossing.createAssignment(createBoolValue(closeGate))
         )
         
         return done
