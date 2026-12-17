@@ -23,7 +23,7 @@ import org.eclipse.ui.handlers.HandlerUtil
  */
 class RailslDeployHandler extends RailStartHandler {
     
-    val systemId = "de.cau.cs.kieler.railsl.netlist.deploy"
+    val systemId = "de.cau.cs.kieler.railsl.json"
     var Process process
     
     override Object execute(ExecutionEvent event) throws ExecutionException {
@@ -34,10 +34,14 @@ class RailslDeployHandler extends RailStartHandler {
         var shell = HandlerUtil.getActiveWorkbenchWindow(event).getShell()
         var confirmation = MessageDialog.openConfirm(shell, "Ausführen auf der Modellbahn", "Soll das Programm wirklich auf der realen Modellbahn ausgeführt werden?");
         if (confirmation) {
-            val exe = compile(systemId)
-            if (exe !== null) {
-                launch(exe)
+            val jsonContainer = compile(systemId)
+            val jsonFile = jsonContainer.filesMap.values.lastOrNull
+            if (jsonFile === null) {
+                MessageDialog.openError(shell, "Nils du bist dumm und kannst nicht programmieren. (für alle anderen: Das ist eine Fehlermeldung)")
+                return null;
             }
+            
+            val jsonFileName = jsonFile.fileName
         }
         return null;
     }

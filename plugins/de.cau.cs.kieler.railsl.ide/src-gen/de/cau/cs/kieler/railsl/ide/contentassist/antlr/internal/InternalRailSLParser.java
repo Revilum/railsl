@@ -22,7 +22,7 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalRailSLParser extends AbstractInternalContentAssistParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'stop'", "'Start'", "'start'", "'End'", "'end'", "'Set'", "'set'", "','", "'and'", "'Wait'", "'wait'", "'seconds'", "'second'", "'Turn'", "'turn'", "'Until'", "'until'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'full'", "'slow'", "'straight'", "'branch'", "'reached'", "'passed'", "'first'", "'Open'", "'open'", "'Close'", "'close'", "'mute'", "'Mute'", "'unmute'", "'Unmute'", "'on'", "'off'", "'Done'", "'done'", "'Continue'", "'continue'", "'KH'", "'KH_LN'", "'OC'", "'OC_LN'", "'IC'", "'IC_LN'", "'OI'", "'IO'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_JCT_0'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'", "':'", "'.'", "'line'", "'to'", "'track'", "'point'", "'for'", "'contact'", "'of'", "'is'", "'crossing'", "'light'", "'bell'", "'reverse'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'stop'", "'Start'", "'start'", "'End'", "'end'", "'Set'", "'set'", "','", "'and'", "'Wait'", "'wait'", "'seconds'", "'second'", "'Turn'", "'turn'", "'Until'", "'until'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'fast'", "'slow'", "'straight'", "'branch'", "'reached'", "'passed'", "'first'", "'Open'", "'open'", "'Close'", "'close'", "'mute'", "'Mute'", "'unmute'", "'Unmute'", "'on'", "'off'", "'Done'", "'done'", "'Continue'", "'continue'", "'KH'", "'KH_LN'", "'OC'", "'OC_LN'", "'IC'", "'IC_LN'", "'OI'", "'IO'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_JCT_0'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'", "':'", "'.'", "'line'", "'to'", "'track'", "'point'", "'for'", "'contact'", "'of'", "'is'", "'crossing'", "'light'", "'bell'", "'reverse'"
     };
     public static final int T__50=50;
     public static final int T__59=59;
@@ -4347,13 +4347,13 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
 
 
     // $ANTLR start "rule__TrackSpeedDrive__Alternatives"
-    // InternalRailSL.g:1289:1: rule__TrackSpeedDrive__Alternatives : ( ( ( 'full' ) ) | ( ( 'slow' ) ) );
+    // InternalRailSL.g:1289:1: rule__TrackSpeedDrive__Alternatives : ( ( ( 'fast' ) ) | ( ( 'slow' ) ) );
     public final void rule__TrackSpeedDrive__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalRailSL.g:1293:1: ( ( ( 'full' ) ) | ( ( 'slow' ) ) )
+            // InternalRailSL.g:1293:1: ( ( ( 'fast' ) ) | ( ( 'slow' ) ) )
             int alt26=2;
             int LA26_0 = input.LA(1);
 
@@ -4371,20 +4371,20 @@ public class InternalRailSLParser extends AbstractInternalContentAssistParser {
             }
             switch (alt26) {
                 case 1 :
-                    // InternalRailSL.g:1294:2: ( ( 'full' ) )
+                    // InternalRailSL.g:1294:2: ( ( 'fast' ) )
                     {
-                    // InternalRailSL.g:1294:2: ( ( 'full' ) )
-                    // InternalRailSL.g:1295:3: ( 'full' )
+                    // InternalRailSL.g:1294:2: ( ( 'fast' ) )
+                    // InternalRailSL.g:1295:3: ( 'fast' )
                     {
-                     before(grammarAccess.getTrackSpeedDriveAccess().getFULLEnumLiteralDeclaration_0()); 
-                    // InternalRailSL.g:1296:3: ( 'full' )
-                    // InternalRailSL.g:1296:4: 'full'
+                     before(grammarAccess.getTrackSpeedDriveAccess().getFASTEnumLiteralDeclaration_0()); 
+                    // InternalRailSL.g:1296:3: ( 'fast' )
+                    // InternalRailSL.g:1296:4: 'fast'
                     {
                     match(input,32,FOLLOW_2); 
 
                     }
 
-                     after(grammarAccess.getTrackSpeedDriveAccess().getFULLEnumLiteralDeclaration_0()); 
+                     after(grammarAccess.getTrackSpeedDriveAccess().getFASTEnumLiteralDeclaration_0()); 
 
                     }
 

@@ -662,7 +662,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     def State buildTrackStates(State startConnector, ControlflowRegion region, RailSegment[] segments, TrackSpeed tSpeed, boolean forward) {
         var speed = 0
         switch (tSpeed) {
-        	case FULL: {
+        	case FAST: {
                 speed = SPEED_FULL
         	}
             case SLOW: {

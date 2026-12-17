@@ -25,7 +25,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="TrackSpeed">
     <eLiterals name="STOP" literal="stop"/>
-    <eLiterals name="FULL" value="1" literal="full"/>
+    <eLiterals name="FAST" value="1" literal="fast"/>
     <eLiterals name="SLOW" value="2" literal="slow"/>
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EClass" name="PointStatement" eSuperTypes="#//SetStatement">

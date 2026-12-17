@@ -1154,7 +1154,7 @@ public class RailSLPackageImpl extends EPackageImpl implements RailSLPackage
     // Initialize enums and add enum literals
     initEEnum(trackSpeedEEnum, TrackSpeed.class, "TrackSpeed");
     addEEnumLiteral(trackSpeedEEnum, TrackSpeed.STOP);
-    addEEnumLiteral(trackSpeedEEnum, TrackSpeed.FULL);
+    addEEnumLiteral(trackSpeedEEnum, TrackSpeed.FAST);
     addEEnumLiteral(trackSpeedEEnum, TrackSpeed.SLOW);
 
     initEEnum(pointOrientationEEnum, PointOrientation.class, "PointOrientation");

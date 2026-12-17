@@ -1,7 +1,7 @@
-public system de.cau.cs.kieler.railsl.netlist.deploy
-    label "RailSL Deploy"
+public system de.cau.cs.kieler.railsl.run
+    label "run RailSL"
 
-system de.cau.cs.kieler.railsl.netlist.c
+system de.cau.cs.kieler.railsl.^json
 
 de.cau.cs.kieler.kicool.deploy.setup config {
     "de.cau.cs.kieler.kicool.deploy.setup.copy": {

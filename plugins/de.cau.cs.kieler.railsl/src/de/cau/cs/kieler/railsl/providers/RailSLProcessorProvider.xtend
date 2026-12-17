@@ -24,7 +24,7 @@ class RailSLProcessorProvider implements IProcessorProvider {
     override getProcessors() {
         #[
             de.cau.cs.kieler.railsl.processor.RailwayAPIProcessor,
-            de.cau.cs.kieler.railsl.processor.ScadeSimulationProcessor,
+            de.cau.cs.kieler.railsl.processor.SimulationProcessor,
             de.cau.cs.kieler.railsl.compilation.RailSLTransformation
         ]
     }

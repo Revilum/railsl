@@ -23,7 +23,7 @@ import java.io.File
  * @author als
  *
  */
-class ScadeSimulationProcessor extends AbstractSystemCompilerProcessor<Object, ExecutableContainer> {
+class SimulationProcessor extends AbstractSystemCompilerProcessor<Object, ExecutableContainer> {
     
     public static val IProperty<String> FOLDER = 
         new Property<String>("de.cau.cs.kieler.railsl.compile.sim.scade.dir", "simulation")
@@ -71,13 +71,13 @@ class ScadeSimulationProcessor extends AbstractSystemCompilerProcessor<Object, E
         }
         
         // Create model
-        model = new RailScadeSiumlationExecutable(scade)
+        model = new RailSiumlationExecutable(scade)
         
         logger.closeLog("railsl-scade.log").snapshot
         
     }
     
-    static class RailScadeSiumlationExecutable extends ExecutableContainer {
+    static class RailSiumlationExecutable extends ExecutableContainer {
         
         static var Process gui
         val File scade
