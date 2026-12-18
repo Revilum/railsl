@@ -1053,23 +1053,23 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	public class TrackSpeedDriveElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "de.cau.cs.kieler.railsl.RailSL.TrackSpeedDrive");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
-		private final EnumLiteralDeclaration cFASTEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
-		private final Keyword cFASTFastKeyword_0_0 = (Keyword)cFASTEnumLiteralDeclaration_0.eContents().get(0);
+		private final EnumLiteralDeclaration cFULLEnumLiteralDeclaration_0 = (EnumLiteralDeclaration)cAlternatives.eContents().get(0);
+		private final Keyword cFULLFullKeyword_0_0 = (Keyword)cFULLEnumLiteralDeclaration_0.eContents().get(0);
 		private final EnumLiteralDeclaration cSLOWEnumLiteralDeclaration_1 = (EnumLiteralDeclaration)cAlternatives.eContents().get(1);
 		private final Keyword cSLOWSlowKeyword_1_0 = (Keyword)cSLOWEnumLiteralDeclaration_1.eContents().get(0);
 		
 		//enum TrackSpeedDrive returns TrackSpeed:
-		//    FAST='fast' | SLOW='slow';
+		//    FULL='full' | SLOW='slow';
 		public EnumRule getRule() { return rule; }
 		
-		//FAST='fast' | SLOW='slow'
+		//FULL='full' | SLOW='slow'
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
-		//FAST='fast'
-		public EnumLiteralDeclaration getFASTEnumLiteralDeclaration_0() { return cFASTEnumLiteralDeclaration_0; }
+		//FULL='full'
+		public EnumLiteralDeclaration getFULLEnumLiteralDeclaration_0() { return cFULLEnumLiteralDeclaration_0; }
 		
-		//'fast'
-		public Keyword getFASTFastKeyword_0_0() { return cFASTFastKeyword_0_0; }
+		//'full'
+		public Keyword getFULLFullKeyword_0_0() { return cFULLFullKeyword_0_0; }
 		
 		//SLOW='slow'
 		public EnumLiteralDeclaration getSLOWEnumLiteralDeclaration_1() { return cSLOWEnumLiteralDeclaration_1; }
@@ -2038,7 +2038,7 @@ public class RailSLGrammarAccess extends AbstractElementFinder.AbstractGrammarEl
 	}
 	
 	//enum TrackSpeedDrive returns TrackSpeed:
-	//    FAST='fast' | SLOW='slow';
+	//    FULL='full' | SLOW='slow';
 	public TrackSpeedDriveElements getTrackSpeedDriveAccess() {
 		return eTrackSpeedDrive;
 	}

@@ -27,7 +27,6 @@ import org.eclipse.debug.core.ILaunchManager
 import org.eclipse.debug.ui.DebugUITools
 import org.eclipse.ui.PlatformUI
 import org.eclipse.ui.statushandlers.StatusManager
-import de.cau.cs.kieler.kicool.compilation.CodeContainer
 
 /**
  * @author als
@@ -60,7 +59,7 @@ abstract class RailStartHandler extends AbstractHandler {
             return null
         }
         
-        return result.model as CodeContainer
+        return result.model as ExecutableContainer
     }
     
     def launch(ExecutableContainer exe) {

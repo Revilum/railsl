@@ -503,7 +503,7 @@
           name="RailDeploy">
     </command>
     <command
-          defaultHandler="de.cau.cs.kieler.railsl.ui.commands.RailSimulationhandler"
+          defaultHandler="de.cau.cs.kieler.railsl.ui.commands.RaillsSimulationhandler"
           id="de.cau.cs.kieler.railsl.ui.commands.RailSimulation"
           name="RailSimulation">
     </command>

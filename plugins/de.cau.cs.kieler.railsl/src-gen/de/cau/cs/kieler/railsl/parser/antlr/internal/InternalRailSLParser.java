@@ -22,7 +22,7 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalRailSLParser extends AbstractInternalAntlrParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'Start'", "'start'", "':'", "'.'", "'End'", "'end'", "'Set'", "'set'", "'line'", "','", "'and'", "'to'", "'reverse'", "'track'", "'point'", "'Wait'", "'wait'", "'for'", "'seconds'", "'second'", "'until'", "'contact'", "'of'", "'is'", "'crossing'", "'Turn'", "'turn'", "'light'", "'bell'", "'Until'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'stop'", "'fast'", "'slow'", "'straight'", "'branch'", "'reached'", "'passed'", "'first'", "'Open'", "'open'", "'Close'", "'close'", "'mute'", "'Mute'", "'unmute'", "'Unmute'", "'on'", "'off'", "'Done'", "'done'", "'Continue'", "'continue'", "'KH'", "'KH_LN'", "'OC'", "'OC_LN'", "'IC'", "'IC_LN'", "'OI'", "'IO'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_JCT_0'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'Start'", "'start'", "':'", "'.'", "'End'", "'end'", "'Set'", "'set'", "'line'", "','", "'and'", "'to'", "'reverse'", "'track'", "'point'", "'Wait'", "'wait'", "'for'", "'seconds'", "'second'", "'until'", "'contact'", "'of'", "'is'", "'crossing'", "'Turn'", "'turn'", "'light'", "'bell'", "'Until'", "'Parallel'", "'parallel'", "'Join'", "'join'", "'stop'", "'full'", "'slow'", "'straight'", "'branch'", "'reached'", "'passed'", "'first'", "'Open'", "'open'", "'Close'", "'close'", "'mute'", "'Mute'", "'unmute'", "'Unmute'", "'on'", "'off'", "'Done'", "'done'", "'Continue'", "'continue'", "'KH'", "'KH_LN'", "'OC'", "'OC_LN'", "'IC'", "'IC_LN'", "'OI'", "'IO'", "'KH_ST_0'", "'KH_ST_1'", "'KH_ST_2'", "'KH_ST_3'", "'KH_ST_4'", "'KH_ST_5'", "'KH_ST_6'", "'KH_LN_0'", "'KH_LN_1'", "'KH_LN_2'", "'KH_LN_3'", "'KH_LN_4'", "'KH_LN_5'", "'KH_LN_6'", "'KH_LN_7'", "'KH_LN_8'", "'KIO_LN_0'", "'KIO_LN_1'", "'OC_ST_0'", "'OC_ST_1'", "'OC_ST_2'", "'OC_ST_3'", "'OC_ST_4'", "'OC_LN_0'", "'OC_LN_1'", "'OC_LN_2'", "'OC_LN_3'", "'OC_LN_4'", "'OC_LN_5'", "'OC_JCT_0'", "'IC_JCT_0'", "'IC_LN_0'", "'IC_LN_1'", "'IC_LN_2'", "'IC_LN_3'", "'IC_LN_4'", "'IC_LN_5'", "'IC_ST_0'", "'IC_ST_1'", "'IC_ST_2'", "'IC_ST_3'", "'IC_ST_4'", "'IO_LN_0'", "'IO_LN_1'", "'IO_LN_2'", "'OI_LN_0'", "'OI_LN_1'", "'OI_LN_2'"
     };
     public static final int T__50=50;
     public static final int T__59=59;
@@ -4571,7 +4571,7 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleTrackSpeedDrive"
-    // InternalRailSL.g:1589:1: ruleTrackSpeedDrive returns [Enumerator current=null] : ( (enumLiteral_0= 'fast' ) | (enumLiteral_1= 'slow' ) ) ;
+    // InternalRailSL.g:1589:1: ruleTrackSpeedDrive returns [Enumerator current=null] : ( (enumLiteral_0= 'full' ) | (enumLiteral_1= 'slow' ) ) ;
     public final Enumerator ruleTrackSpeedDrive() throws RecognitionException {
         Enumerator current = null;
 
@@ -4582,10 +4582,10 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalRailSL.g:1595:2: ( ( (enumLiteral_0= 'fast' ) | (enumLiteral_1= 'slow' ) ) )
-            // InternalRailSL.g:1596:2: ( (enumLiteral_0= 'fast' ) | (enumLiteral_1= 'slow' ) )
+            // InternalRailSL.g:1595:2: ( ( (enumLiteral_0= 'full' ) | (enumLiteral_1= 'slow' ) ) )
+            // InternalRailSL.g:1596:2: ( (enumLiteral_0= 'full' ) | (enumLiteral_1= 'slow' ) )
             {
-            // InternalRailSL.g:1596:2: ( (enumLiteral_0= 'fast' ) | (enumLiteral_1= 'slow' ) )
+            // InternalRailSL.g:1596:2: ( (enumLiteral_0= 'full' ) | (enumLiteral_1= 'slow' ) )
             int alt40=2;
             int LA40_0 = input.LA(1);
 
@@ -4603,15 +4603,15 @@ public class InternalRailSLParser extends AbstractInternalAntlrParser {
             }
             switch (alt40) {
                 case 1 :
-                    // InternalRailSL.g:1597:3: (enumLiteral_0= 'fast' )
+                    // InternalRailSL.g:1597:3: (enumLiteral_0= 'full' )
                     {
-                    // InternalRailSL.g:1597:3: (enumLiteral_0= 'fast' )
-                    // InternalRailSL.g:1598:4: enumLiteral_0= 'fast'
+                    // InternalRailSL.g:1597:3: (enumLiteral_0= 'full' )
+                    // InternalRailSL.g:1598:4: enumLiteral_0= 'full'
                     {
                     enumLiteral_0=(Token)match(input,46,FOLLOW_2); 
 
-                    				current = grammarAccess.getTrackSpeedDriveAccess().getFASTEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
-                    				newLeafNode(enumLiteral_0, grammarAccess.getTrackSpeedDriveAccess().getFASTEnumLiteralDeclaration_0());
+                    				current = grammarAccess.getTrackSpeedDriveAccess().getFULLEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
+                    				newLeafNode(enumLiteral_0, grammarAccess.getTrackSpeedDriveAccess().getFULLEnumLiteralDeclaration_0());
                     			
 
                     }

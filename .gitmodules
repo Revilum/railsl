@@ -1,3 +1,0 @@
-[submodule "plugins/de.cau.cs.kieler.railsl/ressources"]
-	path = plugins/de.cau.cs.kieler.railsl/resources/interface
-	url = git@github.com:Revilum/model-railway-interface.git

@@ -2,7 +2,7 @@ package de.cau.cs.kieler.railsl.ui.commands
 
 import org.eclipse.core.commands.ExecutionEvent
 import org.eclipse.core.commands.ExecutionException
-import de.cau.cs.kieler.railsl.processor.SimulationProcessor.RailSiumlationExecutable
+import de.cau.cs.kieler.railsl.processor.ScadeSimulationProcessor.RailScadeSiumlationExecutable
 import org.eclipse.core.runtime.jobs.Job
 import org.eclipse.core.runtime.IProgressMonitor
 import org.eclipse.core.runtime.Status
@@ -14,7 +14,7 @@ import java.nio.file.Files
  * @author sdo, als
  * 
  */
-class RailSimulationhandler extends RailStartHandler {
+class RaillsSimulationhandler extends RailStartHandler {
 
     static val charset = StandardCharsets.UTF_8;
     static val systemId = "de.cau.cs.kieler.railsl.netlist.sim.scade"
@@ -78,7 +78,7 @@ class RailSimulationhandler extends RailStartHandler {
                 Files.write(guiConfPath, content.getBytes(charset))
                 
                 // start
-                gui = (exe as RailSiumlationExecutable).GUIProcessBuilder.start()
+                gui = (exe as RailScadeSiumlationExecutable).GUIProcessBuilder.start()
                 controller = Runtime.getRuntime().exec("./" + exe.file.name, null, exe.file.parentFile)
             }
         }
