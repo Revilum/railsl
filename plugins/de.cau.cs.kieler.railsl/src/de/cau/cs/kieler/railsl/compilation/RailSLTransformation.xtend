@@ -130,6 +130,8 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     static val valObjects = new HashMap<String, ValuedObject>()
     
     static val lineTrackMap = new HashMap<RailLine, RailSegment[]>()
+    
+    public static val NUM_GATES = 2
 
     /**
      * The number of segments that exist in the railway installation.
@@ -237,9 +239,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
 
         // clk clock
         // annotation for the clock so that it works across regions. Not sure if we need it.
-       /*val clocksUseSD = AnnotationsFactory.eINSTANCE.createTagAnnotation
-        clocksUseSD.name = "ClocksUseSD"
-        chart.annotations += clocksUseSD*/
         val clock = KExpressionsFactory.eINSTANCE.createValuedObject => [
             name = "clk"
         ]
@@ -250,15 +249,26 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         chart.declarations.add(clockDeclaration)
         valObjects.put("clk", clock)
 
-        // output bool closeGate
+        // output bool closeGates[2]
         val closeGateDecl = createBoolDeclaration
         closeGateDecl.output = true
-        val closeGate = createValuedObject("closeGate")
-        closeGateDecl.attach(closeGate)
-        closeGateDecl.annotations.add(createStringAnnotation("Wrapper", "closeGate"))
-
+        val closeGates = createValuedObject("closeGates")
+        closeGates.cardinalities.add(createIntValue(NUM_GATES))
+        closeGateDecl.attach(closeGates)
+        closeGateDecl.annotations.add(createStringAnnotation("Wrapper", "closeGates"))
+        
         chart.declarations.add(closeGateDecl)
-        valObjects.put("closeGate", closeGate);
+        valObjects.put("closeGates", closeGates);
+        
+        // output bool ringBell
+        val ringBellDecl = createBoolDeclaration
+        ringBellDecl.output = true
+        val ringBell = createValuedObject("ringBell")
+        ringBellDecl.attach(ringBell)
+        ringBellDecl.annotations.add(createStringAnnotation("Wrapper", "ringBell"))
+
+        chart.declarations.add(ringBellDecl)
+        valObjects.put("ringBell", ringBell);
 
         // C O N S T A N T S
         val KH_STTracks = #[RailSegment.KH_ST_0, RailSegment.KH_ST_6]
@@ -482,15 +492,40 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     def State makeCrossingStatement(State startConnector, ControlflowRegion region, CrossingStatement cStatement) {
         var done = region.createState("_Crossing" + getStateID())
         done.setConnector(true)
-        var transition = startConnector.createImmediateTransitionTo(done)
 
         // Fetch variable closeGate from root SCChart
-        val crossing = valObjects.get("closeGate")
+        val closeGates = valObjects.get("closeGates")
+        val ringBell = valObjects.get("ringBell")
         
-        val closeGate = cStatement.mode.equals(CrossingMode.CLOSE)
+        val close = cStatement.mode.equals(CrossingMode.CLOSE)
+        
+        val firstGateRef = closeGates.reference => [
+            indices += createIntValue(0)
+        ]
+        val firstGateAssignment = KEffectsFactory.eINSTANCE.createAssignment
+        firstGateAssignment.reference = firstGateRef
+        firstGateAssignment.expression = createBoolValue(close)
+        
+        val firstbufState = region.createState("_1Crossing" + getStateID())
+        firstbufState.setConnector(true)
+        val firstTrans = startConnector.createImmediateTransitionTo(firstbufState)
+        firstTrans.addAssignment(firstGateAssignment)
+        
+        val secondGateRef = closeGates.reference => [
+            indices += createIntValue(0)
+        ]
+        val secondGateAssignment = KEffectsFactory.eINSTANCE.createAssignment
+        secondGateAssignment.reference = secondGateRef
+        secondGateAssignment.expression = createBoolValue(close)
+        
+        val secondbufState = region.createState("_2Crossing" + getStateID())
+        secondbufState.setConnector(true)
+        val secondTrans = firstbufState.createImmediateTransitionTo(firstbufState)
+        secondTrans.addAssignment(secondGateAssignment)
 
-        transition.addEffect(
-            crossing.createAssignment(createBoolValue(closeGate))
+        val finalTrans = secondbufState.createImmediateTransitionTo(done)
+        finalTrans.addEffect(
+            ringBell.createAssignment(createBoolValue(close))
         )
         
         return done
