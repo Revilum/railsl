@@ -173,8 +173,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
     def State generateSCChart(Block block) {
 
         var chart = createState
-        // TODO: maybe rename this if Daniel finally adds chart renaming in KiCoOO
-        chart.name = "Interface"
+        chart.name = "Controller"
         // I N T E R F A C E
         // input int contacts[48][2][2];
         val contactsDecl = createIntDeclaration
