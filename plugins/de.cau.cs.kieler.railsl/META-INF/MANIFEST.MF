@@ -20,7 +20,6 @@ Require-Bundle: org.eclipse.xtext,
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Export-Package: de.cau.cs.kieler.railsl,
  de.cau.cs.kieler.railsl.compilation,
- de.cau.cs.kieler.railsl.extensions,
  de.cau.cs.kieler.railsl.parser.antlr,
  de.cau.cs.kieler.railsl.parser.antlr.internal,
  de.cau.cs.kieler.railsl.processor,

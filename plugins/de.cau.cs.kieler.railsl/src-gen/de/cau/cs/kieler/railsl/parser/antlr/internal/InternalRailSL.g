@@ -1595,10 +1595,10 @@ ruleTrackSpeedDrive returns [Enumerator current=null]
 }:
 	(
 		(
-			enumLiteral_0='full'
+			enumLiteral_0='fast'
 			{
-				$current = grammarAccess.getTrackSpeedDriveAccess().getFULLEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
-				newLeafNode(enumLiteral_0, grammarAccess.getTrackSpeedDriveAccess().getFULLEnumLiteralDeclaration_0());
+				$current = grammarAccess.getTrackSpeedDriveAccess().getFASTEnumLiteralDeclaration_0().getEnumLiteral().getInstance();
+				newLeafNode(enumLiteral_0, grammarAccess.getTrackSpeedDriveAccess().getFASTEnumLiteralDeclaration_0());
 			}
 		)
 		    |

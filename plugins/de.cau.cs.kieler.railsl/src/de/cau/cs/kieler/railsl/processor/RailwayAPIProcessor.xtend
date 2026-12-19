@@ -18,6 +18,7 @@ import de.cau.cs.kieler.kicool.compilation.ExecutableContainer
 import de.cau.cs.kieler.kicool.deploy.ProjectInfrastructure
 import de.cau.cs.kieler.kicool.deploy.processor.AbstractSystemCompilerProcessor
 import java.io.File
+import de.cau.cs.kieler.kicool.compilation.CodeContainer
 
 /**
  * @author als
@@ -26,7 +27,10 @@ import java.io.File
 class RailwayAPIProcessor extends AbstractSystemCompilerProcessor<Object, ExecutableContainer> {
     
     public static val IProperty<String> FOLDER = 
-        new Property<String>("de.cau.cs.kieler.railsl.railway.api.dir", "railway")
+        new Property<String>("de.cau.cs.kieler.railsl.railway.api.dir", "interface")
+        
+    public static val IProperty<String> CONTROLLER = 
+        new Property<String>("de.cau.cs.kieler.railsl.compile.controller", "controller.json")
     
     override getId() {
         return "de.cau.cs.kieler.railsl.railway.api"
@@ -42,25 +46,31 @@ class RailwayAPIProcessor extends AbstractSystemCompilerProcessor<Object, Execut
         val base = infra.generatedCodeFolder
         val api = new File(base, environment.getProperty(FOLDER))
         
-        // Move sources
-//        logger.println("== Moving souce files ==")
-//        val dst = new File(scade, "RailwayControllerC")
-//        for (file : infra.sourceCodeFiles) {
-//            ProjectInfrastructure.copyFile(file, new File(dst, file.name), logger, true)
-//        }
-//        ProjectInfrastructure.copyFile(new File(base, environment.getProperty(CONTROLLER)), new File(dst, "RailController.c"), logger, true)
-        
         logger.println
         logger.println("== Build API ==")
         
-        val make = newArrayList("make")
-        make += "-f"
-        make += "Makefile.make"
+        val compileChartCommand = newArrayList("bash")
+        compileChartCommand += "compile_json.sh"
+        val jsonFile = new File(base, environment.getProperty(CONTROLLER))
+        compileChartCommand += jsonFile.getPath
         
-        // Run make
-        var success = make.invoke(api)?:-1 == 0
-        if (!success) {
-            environment.errors.add("Make did not return success (exit value != 0)")
+        logger.println("compiling " + jsonFile.getPath)
+        
+        // Run compile_json.sh
+        val jsonSuccess = compileChartCommand.invoke(api)?:-1 == 0
+        if (!jsonSuccess) {
+            environment.errors.add("running compile_json.sh was not successful (exit value != 0)")
+            logger.println("Compilation failed")
+        }
+        
+        val compileInterfaceCommand = newArrayList("mvn")
+        compileInterfaceCommand += "install"
+        
+        // Run mvn compile
+        logger.println("running mvn install")
+        val compileSuccess = compileChartCommand.invoke(api)?:-1 == 0
+        if (!compileSuccess) {
+            environment.errors.add("mvn install was not successful (exit value != 0)")
             logger.println("Compilation failed")
         }
         

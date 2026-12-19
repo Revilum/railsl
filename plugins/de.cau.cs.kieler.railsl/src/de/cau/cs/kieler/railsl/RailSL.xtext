@@ -36,7 +36,7 @@ enum TrackSpeedStop returns TrackSpeed:
     STOP='stop';
 
 enum TrackSpeedDrive returns TrackSpeed:
-    FULL='full' | SLOW='slow';
+    FAST='fast' | SLOW='slow';
 
 PointStatement:
     ('Set' | 'set') 'point'

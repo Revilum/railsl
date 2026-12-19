@@ -8,7 +8,7 @@
       fileExtensions="railsl" ecorePackage="RailSL.ecore#/">
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//TrackSpeed">
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//TrackSpeed/STOP"/>
-      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//TrackSpeed/FULL"/>
+      <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//TrackSpeed/FAST"/>
       <genEnumLiterals ecoreEnumLiteral="RailSL.ecore#//TrackSpeed/SLOW"/>
     </genEnums>
     <genEnums typeSafeEnumCompatible="false" ecoreEnum="RailSL.ecore#//PointOrientation">

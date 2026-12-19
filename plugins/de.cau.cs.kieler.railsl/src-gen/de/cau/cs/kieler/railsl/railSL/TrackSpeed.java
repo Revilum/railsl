@@ -31,14 +31,14 @@ public enum TrackSpeed implements Enumerator
   STOP(0, "STOP", "stop"),
 
   /**
-   * The '<em><b>FULL</b></em>' literal object.
+   * The '<em><b>FAST</b></em>' literal object.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #FULL_VALUE
+   * @see #FAST_VALUE
    * @generated
    * @ordered
    */
-  FULL(1, "FULL", "full"),
+  FAST(1, "FAST", "fast"),
 
   /**
    * The '<em><b>SLOW</b></em>' literal object.
@@ -62,15 +62,15 @@ public enum TrackSpeed implements Enumerator
   public static final int STOP_VALUE = 0;
 
   /**
-   * The '<em><b>FULL</b></em>' literal value.
+   * The '<em><b>FAST</b></em>' literal value.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #FULL
-   * @model literal="full"
+   * @see #FAST
+   * @model literal="fast"
    * @generated
    * @ordered
    */
-  public static final int FULL_VALUE = 1;
+  public static final int FAST_VALUE = 1;
 
   /**
    * The '<em><b>SLOW</b></em>' literal value.
@@ -93,7 +93,7 @@ public enum TrackSpeed implements Enumerator
     new TrackSpeed[]
     {
       STOP,
-      FULL,
+      FAST,
       SLOW,
     };
 
@@ -160,7 +160,7 @@ public enum TrackSpeed implements Enumerator
     switch (value)
     {
       case STOP_VALUE: return STOP;
-      case FULL_VALUE: return FULL;
+      case FAST_VALUE: return FAST;
       case SLOW_VALUE: return SLOW;
     }
     return null;

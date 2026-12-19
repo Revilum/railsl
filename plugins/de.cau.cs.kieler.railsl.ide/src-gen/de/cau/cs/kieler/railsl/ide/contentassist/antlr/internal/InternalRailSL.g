@@ -1292,9 +1292,9 @@ rule__TrackSpeedDrive__Alternatives
 	}
 :
 	(
-		{ before(grammarAccess.getTrackSpeedDriveAccess().getFULLEnumLiteralDeclaration_0()); }
-		('full')
-		{ after(grammarAccess.getTrackSpeedDriveAccess().getFULLEnumLiteralDeclaration_0()); }
+		{ before(grammarAccess.getTrackSpeedDriveAccess().getFASTEnumLiteralDeclaration_0()); }
+		('fast')
+		{ after(grammarAccess.getTrackSpeedDriveAccess().getFASTEnumLiteralDeclaration_0()); }
 	)
 	|
 	(
