@@ -583,14 +583,11 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         startContactsCountObject.cardinalities.add(createIntValue(cStatement.lines.length))
         startContactsDecl.attach(EcoreUtil.copy(startContactsCountObject))
         branchRegion.declarations.add(startContactsDecl)
-        
-        val oldStartContactDecl = valObjects.get("startContactCount")
+
         val oldClock = valObjects.get("clock")
-                
-        val startContactDecl = createStartContactCountDecl()
-        branchRegion.declarations.add(startContactDecl)
-        valObjects.put("startContactCount", startContactDecl.valuedObjects.first)
-                
+        
+        
+        // we abuse the hashmap as a clock stack, since each region should have its own clock. (maybe solve this using rescursive params)
         val clockDecl = createClock()
         branchRegion.declarations.add(clockDecl)
         valObjects.put("clock", clockDecl.valuedObjects.first)
@@ -672,7 +669,6 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         val termTrans = regionState.createTerminationTo(finalConnector)
         termTrans.setDelay(DelayType.DELAYED)
         
-        valObjects.put("startContactCount", oldStartContactDecl)
         valObjects.put("clock", oldClock)
         
         return finalConnector
@@ -865,6 +861,7 @@ class RailSLTransformation extends Processor<RailProgram, SCCharts> implements T
         for (blockIdx : pStatement.blocks.indexed) {
             val parallelRegion = startState.createControlflowRegion("_P" + getRegionID())
             
+            // we abuse the hashmap as a stack for the clock and startContactCount, since these are variables that need to be redeclared per region.
             val oldStartContactDecl = valObjects.get("startContactCount")
             val oldClock = valObjects.get("clock")
             
