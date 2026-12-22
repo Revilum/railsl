@@ -24,7 +24,7 @@ import de.cau.cs.kieler.kicool.compilation.CodeContainer
  * @author als
  *
  */
-class RailwayAPIProcessor extends AbstractSystemCompilerProcessor<Object, ExecutableContainer> {
+class RailwayAPIProcessor extends AbstractSystemCompilerProcessor<CodeContainer, ExecutableContainer> {
     
     public static val IProperty<String> FOLDER = 
         new Property<String>("de.cau.cs.kieler.railsl.railway.api.dir", "interface")
@@ -74,7 +74,8 @@ class RailwayAPIProcessor extends AbstractSystemCompilerProcessor<Object, Execut
             logger.println("Compilation failed")
         }
         
-        logger.closeLog("railsl-api.log").snapshot
+        val buf = logger.closeLog("railsl-api.log").snapshot
+        logger.saveIntermediateLog(environment, "railsl-api.log")
         
     }
     

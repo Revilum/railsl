@@ -1,0 +1,5 @@
+public system de.cau.cs.kieler.railsl.^json.deploy
+    label "Deploy RailSL JSON"
+
+system de.cau.cs.kieler.railsl.^json
+de.cau.cs.kieler.railsl.railway.api

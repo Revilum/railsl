@@ -23,7 +23,7 @@ import org.eclipse.ui.handlers.HandlerUtil
  */
 class RailslDeployHandler extends RailStartHandler {
     
-    val systemId = "de.cau.cs.kieler.railsl.json"
+    val systemId = "de.cau.cs.kieler.railsl.json.deploy"
     var Process process
     
     override Object execute(ExecutionEvent event) throws ExecutionException {
